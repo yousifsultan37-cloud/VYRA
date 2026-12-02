@@ -1,0 +1,24 @@
+{
+  // Root Wrangler configuration for the Nitro `cloudflare_module` (Cloudflare Workers) build.
+  // Nitro reads this file and merges it into the generated `.output/server/wrangler.json` at
+  // build time, and redirects Wrangler to that generated file through
+  // `.wrangler/deploy/config.json` (same project root, so there is no user/deploy conflict).
+  // `main`, `assets`, `no_bundle` and `rules` mirror the generated Nitro output so the Worker
+  // resolves correctly even when this file is used directly.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vyra-store",
+  "compatibility_date": "2026-11-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": ".output/server/index.mjs",
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".output/public"
+  },
+  "no_bundle": true,
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": ["**/*.mjs", "**/*.js"]
+    }
+  ]
+}
