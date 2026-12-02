@@ -1,0 +1,485 @@
+import { useEffect, useId, useState, type ReactNode } from "react";
+import { Link, useLocation } from "@tanstack/react-router";
+import * as Dialog from "@radix-ui/react-dialog";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faArrowRight,
+  faBagShopping,
+  faBars,
+  faChevronRight,
+  faCircleCheck,
+  faHeart,
+  faMagnifyingGlass,
+  faMinus,
+  faMoon,
+  faPlus,
+  faStar,
+  faSun,
+  faTrashCan,
+  faXmark,
+} from "@fortawesome/free-solid-svg-icons";
+import { faUser } from "@fortawesome/free-regular-svg-icons";
+import { faInstagram, faTwitch, faYoutube } from "@fortawesome/free-brands-svg-icons";
+import { Button } from "@/components/ui/button";
+import { games, money, searchGames, subtotal } from "@/data/catalog";
+import { GameImage, ProductActions } from "./game-card";
+import { useStore } from "./store-context";
+const nav = [
+  { to: "/playstation" as const, label: "PlayStation" },
+  { to: "/xbox" as const, label: "Xbox" },
+  { to: "/offers" as const, label: "Offers" },
+  { to: "/contact" as const, label: "Contact" },
+];
+export function Logo() {
+  const location = useLocation();
+  return (
+    <Link
+      to="/"
+      className="brand"
+      aria-label="VYRA home"
+      onClick={(e) => {
+        if (location.pathname === "/" && typeof window !== "undefined" && window.scrollY > 0) {
+          e.preventDefault();
+          const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+        }
+      }}
+    >
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M3.5 5.5H10.2L16 19.5L12.7 26.5L3.5 5.5Z" fill="currentColor" />
+        <path d="M21.8 5.5H28.5L17.6 26.5H14.4L21.8 5.5Z" fill="currentColor" />
+        <path d="M13.3 5.5H18.7L16 11.8L13.3 5.5Z" fill="currentColor" opacity="0.72" />
+      </svg>
+      <span className="brand-wordmark">VYRA</span>
+    </Link>
+  );
+}
+function SearchBox() {
+  const [query, setQuery] = useState("");
+  const [focus, setFocus] = useState(false);
+  const [active, setActive] = useState(0);
+  const store = useStore();
+  const uid = useId();
+  const listId = `${uid}-suggestions`;
+  const optionId = (id: string) => `${uid}-suggestion-${id}`;
+  const results = searchGames(query).slice(0, 5);
+  const activeResult = results[active];
+  return (
+    <div className="search-wrap">
+      <div className="search-field">
+        <FontAwesomeIcon icon={faMagnifyingGlass} />
+        <input
+          aria-label="Search games"
+          placeholder="Search games..."
+          value={query}
+          role="combobox"
+          aria-expanded={focus && query.length > 0}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          aria-activedescendant={focus && activeResult ? optionId(activeResult.id) : undefined}
+          onFocus={() => setFocus(true)}
+          onBlur={() => setTimeout(() => setFocus(false), 180)}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setActive(0);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              if (!results.length) return;
+              setActive((a) => Math.min(a + 1, results.length - 1));
+            }
+            if (e.key === "ArrowUp") {
+              e.preventDefault();
+              if (!results.length) return;
+              setActive((a) => Math.max(a - 1, 0));
+            }
+            if (e.key === "Escape") setFocus(false);
+            if (e.key === "Enter" && activeResult) {
+              e.preventDefault();
+              e.stopPropagation();
+              store.setQuick(activeResult);
+              setFocus(false);
+              setQuery("");
+            }
+          }}
+        />
+      </div>
+      {focus && query && (
+        <div className="search-results" id={listId} role="listbox">
+          {results.length ? (
+            results.map((g, i) => (
+              <Button
+                key={g.id}
+                id={optionId(g.id)}
+                role="option"
+                aria-selected={active === i}
+                variant={active === i ? "secondary" : "ghost"}
+                className="search-result"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => {
+                  store.setQuick(g);
+                  setQuery("");
+                  setFocus(false);
+                }}
+              >
+                <GameImage game={g} sizes="36px" />
+                <span>
+                  {g.title}
+                  <small>
+                    {g.platform} · {money(g.price)}
+                  </small>
+                </span>
+                <FontAwesomeIcon icon={faChevronRight} className="ml-auto" />
+              </Button>
+            ))
+          ) : (
+            <p className="p-4 text-xs text-muted-foreground">
+              No games found. Try another title or platform.
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+function Header() {
+  const store = useStore();
+  const location = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const scroll = () => setScrolled(window.scrollY > 40);
+    scroll();
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => window.removeEventListener("scroll", scroll);
+  }, []);
+  useEffect(() => setMobile(false), [location.pathname]);
+  return (
+    <header
+      className={`site-header ${scrolled ? "scrolled" : ""} ${location.pathname !== "/" ? "inner" : ""}`}
+    >
+      <div className="container-store header-content">
+        <Logo />
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {nav.map((n) => (
+            <Link key={n.to} to={n.to} activeProps={{ className: "active" }}>
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="nav-actions">
+          <SearchBox />
+          <Button variant="ghost" size="icon" asChild className="icon-control" title="Wishlist">
+            <Link to="/wishlist" aria-label={`Wishlist, ${store.wishlist.length} items`}>
+              <FontAwesomeIcon icon={faHeart} />
+              {store.wishlist.length > 0 && <span className="count">{store.wishlist.length}</span>}
+            </Link>
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            asChild
+            className="icon-control"
+            title="Shopping cart"
+          >
+            <Link
+              to="/cart"
+              aria-label={`Shopping cart, ${store.cart.reduce((n, i) => n + i.quantity, 0)} items`}
+            >
+              <FontAwesomeIcon icon={faBagShopping} />
+              {store.cart.length > 0 && (
+                <span className="count">{store.cart.reduce((n, i) => n + i.quantity, 0)}</span>
+              )}
+            </Link>
+          </Button>
+          <span className="h-5 border-l border-border mx-1" />
+          <Button variant="ghost" size="icon" asChild className="login-control" title="Sign in">
+            <Link to="/login" aria-label="Sign in">
+              <FontAwesomeIcon icon={faUser} />
+            </Link>
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            title={store.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            aria-label={store.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            onClick={store.toggleTheme}
+          >
+            <FontAwesomeIcon icon={store.theme === "dark" ? faSun : faMoon} />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="mobile-toggle"
+            aria-label={mobile ? "Close menu" : "Open menu"}
+            aria-expanded={mobile}
+            onClick={() => setMobile(!mobile)}
+          >
+            <FontAwesomeIcon icon={mobile ? faXmark : faBars} />
+          </Button>
+        </div>
+      </div>
+      {mobile && (
+        <nav className="mobile-menu" aria-label="Mobile navigation">
+          <SearchBox />
+          {nav.map((n) => (
+            <Link key={n.to} to={n.to}>
+              {n.label}
+            </Link>
+          ))}
+          <Link to="/login">Sign in / Register</Link>
+        </nav>
+      )}
+    </header>
+  );
+}
+function Footer() {
+  return (
+    <footer className="site-footer container-store">
+      <div className="footer-grid">
+        <div>
+          <Logo />
+          <p>
+            New worlds. Unforgettable adventures.
+            <br />
+            Your next great game starts here.
+          </p>
+          <div className="socials">
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+            >
+              <FontAwesomeIcon icon={faInstagram} />
+            </a>
+            <a
+              href="https://www.youtube.com/gaming"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="YouTube Gaming"
+            >
+              <FontAwesomeIcon icon={faYoutube} />
+            </a>
+            <a href="https://www.twitch.tv/" target="_blank" rel="noreferrer" aria-label="Twitch">
+              <FontAwesomeIcon icon={faTwitch} />
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <div className="footer-links">
+            <Link to="/">Home</Link>
+            <Link to="/offers">Special offers</Link>
+            <Link to="/wishlist">Your wishlist</Link>
+          </div>
+        </div>
+        <div>
+          <h4>Platforms</h4>
+          <div className="footer-links">
+            <Link to="/playstation" search={{ platform: "PS5" }}>
+              PlayStation 5
+            </Link>
+            <Link to="/playstation" search={{ platform: "PS4" }}>
+              PlayStation 4
+            </Link>
+            <Link to="/xbox" search={{ platform: "Xbox Series X|S" }}>
+              Xbox Series X|S
+            </Link>
+            <Link to="/xbox" search={{ platform: "Xbox One" }}>
+              Xbox One
+            </Link>
+          </div>
+        </div>
+        <div>
+          <h4>Here to help</h4>
+          <div className="footer-links">
+            <Link to="/contact">Contact us</Link>
+            <Link to="/contact">Order support</Link>
+            <Link to="/login">Your account</Link>
+          </div>
+        </div>
+      </div>
+      <div className="footer-base">
+        <span>© {new Date().getFullYear()} VYRA. All rights reserved.</span>
+        <span>Frontend demo · Sample prices & ratings · No real purchases</span>
+        <span>Made for the love of gaming.</span>
+      </div>
+    </footer>
+  );
+}
+function StoreOverlays() {
+  const store = useStore();
+  const [checkout, setCheckout] = useState(false);
+  useEffect(() => {
+    if (!store.cartOpen) setCheckout(false);
+  }, [store.cartOpen]);
+  return (
+    <>
+      <Dialog.Root
+        open={store.quick !== null}
+        onOpenChange={(open) => {
+          if (!open) store.setQuick(null);
+        }}
+      >
+        <Dialog.Portal>
+          <Dialog.Overlay className="modal-overlay" />
+          <Dialog.Content className="store-modal">
+            <Dialog.Close asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="modal-close"
+                aria-label="Close quick view"
+              >
+                <FontAwesomeIcon icon={faXmark} />
+              </Button>
+            </Dialog.Close>
+            {store.quick && (
+              <div className="quick-grid">
+                <GameImage game={store.quick} eager sizes="(max-width: 900px) 100vw, 440px" />
+                <div>
+                  <span className="eyebrow">Your next adventure</span>
+                  <Dialog.Title>{store.quick.title}</Dialog.Title>
+                  <Dialog.Description>{store.quick.description}</Dialog.Description>
+                  <div className="card-rating">
+                    <FontAwesomeIcon icon={faStar} />
+                    <span>
+                      {store.quick.rating.toFixed(1)} · {store.quick.reviewCount} demo ratings
+                    </span>
+                  </div>
+                  <div className="mt-5">
+                    <ProductActions game={store.quick} />
+                  </div>
+                  <Button asChild variant="link" className="mt-5 px-0">
+                    <Link
+                      to="/game/$slug"
+                      params={{ slug: store.quick.slug }}
+                      onClick={() => store.setQuick(null)}
+                    >
+                      View full details <FontAwesomeIcon icon={faArrowRight} />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            )}
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+      <Dialog.Root open={store.cartOpen} onOpenChange={store.setCartOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="modal-overlay" />
+          <Dialog.Content className="store-modal drawer">
+            <Dialog.Close asChild>
+              <Button variant="ghost" size="icon" className="modal-close" aria-label="Close cart">
+                <FontAwesomeIcon icon={faXmark} />
+              </Button>
+            </Dialog.Close>
+            <Dialog.Title>
+              Your cart{" "}
+              <span className="text-muted-foreground text-base">
+                ({store.cart.reduce((n, i) => n + i.quantity, 0)})
+              </span>
+            </Dialog.Title>
+            <Dialog.Description className="demo-note">
+              A little closer to your next adventure.
+            </Dialog.Description>
+            {checkout ? (
+              <div className="empty-state">
+                <FontAwesomeIcon icon={faCircleCheck} />
+                <h3>You’re all set to explore.</h3>
+                <p>This is a demo checkout. No payment was taken and no order was placed.</p>
+                <Button onClick={() => setCheckout(false)} variant="outline">
+                  Back to your cart
+                </Button>
+              </div>
+            ) : store.cart.length ? (
+              <>
+                <div className="cart-lines">
+                  {store.cart.map((item) => {
+                    const game = games.find((g) => g.id === item.id);
+                    if (!game) return null;
+                    return (
+                      <div className="cart-line" key={item.id}>
+                        <GameImage game={game} sizes="62px" />
+                        <div>
+                          <h3>{game.title}</h3>
+                          <p>{money(game.price)}</p>
+                          <div className="quantity-controls">
+                            <Button
+                              variant="outline"
+                              size="icon"
+                              className="h-6 w-6"
+                              disabled={item.quantity <= 1}
+                              aria-label={`Decrease ${game.title} quantity`}
+                              onClick={() => store.quantity(item.id, item.quantity - 1)}
+                            >
+                              <FontAwesomeIcon icon={faMinus} />
+                            </Button>
+                            <span aria-label={`${game.title} quantity`}>{item.quantity}</span>
+                            <Button
+                              variant="outline"
+                              size="icon"
+                              className="h-6 w-6"
+                              aria-label={`Increase ${game.title} quantity`}
+                              onClick={() => store.quantity(item.id, item.quantity + 1)}
+                            >
+                              <FontAwesomeIcon icon={faPlus} />
+                            </Button>
+                          </div>
+                        </div>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          title="Remove game"
+                          aria-label={`Remove ${game.title} from cart`}
+                          onClick={() => store.remove(item.id)}
+                        >
+                          <FontAwesomeIcon icon={faTrashCan} />
+                        </Button>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div>
+                  <div className="cart-total">
+                    <span>Subtotal</span>
+                    <strong>{money(subtotal(store.cart))}</strong>
+                  </div>
+                  <Button variant="cinematic" className="w-full" onClick={() => setCheckout(true)}>
+                    Demo checkout <FontAwesomeIcon icon={faArrowRight} />
+                  </Button>
+                  <p className="demo-note text-center mt-3">
+                    Demo only. No real payments or orders.
+                  </p>
+                </div>
+              </>
+            ) : (
+              <div className="empty-state">
+                <FontAwesomeIcon icon={faBagShopping} />
+                <h3>Your next adventure is waiting.</h3>
+                <p>Find a game you love and add it here.</p>
+                <Dialog.Close asChild>
+                  <Button variant="cinematic">
+                    Keep exploring <FontAwesomeIcon icon={faArrowRight} />
+                  </Button>
+                </Dialog.Close>
+              </div>
+            )}
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+    </>
+  );
+}
+export function StoreShell({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <Header />
+      <main>{children}</main>
+      <Footer />
+      <StoreOverlays />
+    </>
+  );
+}

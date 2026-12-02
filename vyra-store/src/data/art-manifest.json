@@ -1,0 +1,842 @@
+{
+  "/images/games/assassins-creed-shadows-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/assassins-creed-shadows-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/baldurs-gate-3-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/baldurs-gate-3-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/clair-obscur-expedition-33-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/clair-obscur-expedition-33-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/cyberpunk-2077-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/cyberpunk-2077-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/doom-the-dark-ages-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/doom-the-dark-ages-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/elden-ring-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/elden-ring-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/final-fantasy-vii-rebirth-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/final-fantasy-vii-rebirth-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/forza-horizon-5-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/forza-horizon-5-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/gears-5-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/gears-5-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/ghost-of-tsushima-directors-cut-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/ghost-of-tsushima-directors-cut-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/god-of-war-ragnarök-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/god-of-war-ragnarök-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/grand-theft-auto-v-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/grand-theft-auto-v-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/grounded-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/grounded-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/halo-infinite-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/halo-infinite-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/hi-fi-rush-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/hi-fi-rush-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/hogwarts-legacy-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/hogwarts-legacy-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/horizon-forbidden-west-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/horizon-forbidden-west-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      1920
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/indiana-jones-and-the-great-circle-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/indiana-jones-and-the-great-circle-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/marvels-spider-man-2-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/marvels-spider-man-2-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/microsoft-flight-simulator-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/microsoft-flight-simulator-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/mortal-kombat-1-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/mortal-kombat-1-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/ori-and-the-will-of-the-wisps-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/ori-and-the-will-of-the-wisps-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      1920
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/ratchet-and-clank-rift-apart-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/ratchet-and-clank-rift-apart-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/red-dead-redemption-2-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/red-dead-redemption-2-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/resident-evil-4-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/resident-evil-4-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/resident-evil-requiem-cover.webp": {
+    "w": 460,
+    "h": 215,
+    "avif": [
+      300,
+      460
+    ],
+    "webp": [
+      300,
+      460
+    ]
+  },
+  "/images/games/resident-evil-requiem-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/returnal-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/returnal-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/sea-of-thieves-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/sea-of-thieves-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/senuas-saga-hellblade-ii-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/senuas-saga-hellblade-ii-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/split-fiction-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/split-fiction-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/starfield-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/starfield-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/stellar-blade-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/stellar-blade-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/the-last-of-us-part-i-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/the-last-of-us-part-i-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/the-last-of-us-part-ii-remastered-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/the-last-of-us-part-ii-remastered-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  },
+  "/images/games/uncharted-legacy-of-thieves-collection-cover.webp": {
+    "w": 600,
+    "h": 900,
+    "avif": [
+      300,
+      600
+    ],
+    "webp": [
+      300,
+      600
+    ]
+  },
+  "/images/games/uncharted-legacy-of-thieves-collection-hero.webp": {
+    "w": 1920,
+    "h": 620,
+    "avif": [
+      1280,
+      2560
+    ],
+    "webp": [
+      1280,
+      1920
+    ]
+  }
+}

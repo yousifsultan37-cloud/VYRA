@@ -1,0 +1,66 @@
+import catalog from "./games.json";
+export interface Game {
+  id: string;
+  title: string;
+  slug: string;
+  description: string;
+  image: string;
+  backgroundImage: string;
+  platform: string;
+  supportedPlatforms: string[];
+  price: number;
+  originalPrice: number;
+  discountPercentage: number;
+  rating: number;
+  reviewCount: number;
+  releaseDate: string;
+  category: string;
+  isNew: boolean;
+  isTrending: boolean;
+  isBestSeller: boolean;
+  isOnSale: boolean;
+  screenshots: string[];
+}
+export const games: Game[] = catalog;
+// One reusable formatter: constructing Intl.NumberFormat is expensive and money() is called
+// for every price on every render.
+const usdFormatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+export const money = (value: number) => usdFormatter.format(value);
+export type CartItem = { id: string; quantity: number };
+export function addCartItem(cart: CartItem[], id: string): CartItem[] {
+  return cart.some((item) => item.id === id)
+    ? cart.map((item) => (item.id === id ? { ...item, quantity: item.quantity + 1 } : item))
+    : [...cart, { id, quantity: 1 }];
+}
+export function subtotal(cart: CartItem[], products: Game[] = games) {
+  return cart.reduce(
+    (sum, item) => sum + (products.find((game) => game.id === item.id)?.price ?? 0) * item.quantity,
+    0,
+  );
+}
+export function searchGames(query: string) {
+  const term = query.trim().toLowerCase();
+  return games.filter((game) =>
+    [game.title, game.category, ...game.supportedPlatforms].some((value) =>
+      value.toLowerCase().includes(term),
+    ),
+  );
+}
+export function pageHead(title: string, description: string, image?: string) {
+  return {
+    meta: [
+      { title: `${title} | VYRA` },
+      { name: "description", content: description },
+      { property: "og:title", content: `${title} | VYRA` },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      ...(image?.startsWith("https://")
+        ? [
+            { property: "og:image", content: image },
+            { name: "twitter:image", content: image },
+          ]
+        : []),
+    ],
+  };
+}
