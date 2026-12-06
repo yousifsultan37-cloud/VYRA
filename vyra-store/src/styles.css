@@ -360,6 +360,16 @@ textarea {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 50%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 50%,
+    transparent 100%
+  );
   animation: art-in 0.8s ease;
 }
 .hero:after {
@@ -1117,24 +1127,21 @@ textarea {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  clip-path: inset(0 0 300px 0);
+  clip-path: inset(0 0 295px 0);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 50%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 50%,
+    transparent 100%
+  );
   transform: none;
   transform-style: flat;
   animation: art-in 0.8s ease;
   pointer-events: none;
-}
-.details-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    0deg,
-    var(--background) 0%,
-    var(--background) 300px,
-    transparent 410px
-  );
 }
 .details-hero-content {
   position: relative;
@@ -1186,32 +1193,31 @@ textarea {
 .details-info {
   padding: 32px 36px;
   border-radius: 16px;
-  background: rgba(18, 20, 24, 0.26);
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(
+    to bottom,
+    rgba(25, 28, 22, 0.55) 0%,
+    rgba(12, 12, 12, 0.85) 45%,
+    #0a0a0a 75%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
-    0 20px 48px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+    0 20px 48px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: var(--cinematic);
+  --foreground: var(--cinematic);
+  --muted-foreground: var(--cinematic-muted);
+  --border: rgba(255, 255, 255, 0.16);
   transform: perspective(1200px) rotateX(var(--panel-tilt-x, 0deg)) rotateY(var(--panel-tilt-y, 0deg));
   transform-origin: center center;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
-:root[data-theme="light"] .details-info {
-  background: rgba(255, 255, 255, 0.42);
-  border-color: rgba(255, 255, 255, 0.58);
-  box-shadow:
-    0 20px 48px rgba(15, 18, 24, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  text-shadow: none;
-}
-:root[data-theme="light"] .details-info .eyebrow {
-  color: var(--primary);
-}
-:root[data-theme="light"] .details-info .eyebrow:before {
-  background: var(--primary);
+.details-info .platform-tags .tag {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 .wishlist-btn,
 .wishlist-heart {
@@ -1357,17 +1363,6 @@ textarea {
   .hero {
     height: 710px;
     min-height: 650px;
-  }
-  .details-hero-bg {
-    clip-path: inset(0 0 180px 0);
-  }
-  .details-hero::after {
-    background: linear-gradient(
-      0deg,
-      var(--background) 0%,
-      var(--background) 180px,
-      transparent 270px
-    );
   }
   .details-layout {
     gap: 36px;
@@ -1596,17 +1591,6 @@ textarea {
   }
   .drawer {
     padding: 24px;
-  }
-  .details-hero-bg {
-    clip-path: inset(0 0 120px 0);
-  }
-  .details-hero::after {
-    background: linear-gradient(
-      0deg,
-      var(--background) 0%,
-      var(--background) 120px,
-      transparent 200px
-    );
   }
   .details-layout {
     grid-template-columns: 1fr;
