@@ -275,12 +275,13 @@ export function ProductActions({ game }: { game: Game }) {
         )}
       </div>
       <div className="flex flex-wrap gap-3">
-        <Button variant="cinematic" onClick={() => store.add(game)}>
+        <Button variant="cinematic" className="details-buy" onClick={() => store.add(game)}>
           <FontAwesomeIcon icon={faBagShopping} /> Add to cart
         </Button>
         <Button
           variant="outline"
           size="icon"
+          className="details-wish"
           aria-label={`${isSaved ? "Remove from" : "Add to"} wishlist`}
           aria-pressed={isSaved}
           onClick={() => store.wish(game)}

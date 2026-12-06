@@ -16,6 +16,8 @@ import { games, money } from "@/data/catalog";
 import { GameImage, GameSection } from "./game-card";
 import { useStore } from "./store-context";
 const heroIds = ["2322010", "3764200", "1245620"];
+// Bright hero artwork reads best with dark text; dark artwork keeps the default light text.
+const darkTextHeroIds = new Set(["2322010", "3764200"]);
 function Hero() {
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -33,6 +35,7 @@ function Hero() {
   return (
     <section
       className="hero"
+      data-contrast={darkTextHeroIds.has(game.id) ? "dark" : undefined}
       aria-roledescription="carousel"
       aria-label="Featured games"
       onMouseEnter={() => setPaused(true)}
@@ -89,10 +92,10 @@ function Hero() {
           {game.isOnSale && <span className="discount">SAVE {game.discountPercentage}%</span>}
         </div>
         <div className="hero-cta">
-          <Button variant="cinematic" onClick={() => store.add(game)}>
+          <Button variant="cinematic" className="hero-buy" onClick={() => store.add(game)}>
             <FontAwesomeIcon icon={faBagShopping} /> Buy now <FontAwesomeIcon icon={faArrowRight} />
           </Button>
-          <Button variant="glass" asChild>
+          <Button variant="glass" className="hero-view" asChild>
             <Link to="/game/$slug" params={{ slug: game.slug }}>
               View game
             </Link>

@@ -67,18 +67,15 @@ function Page() {
                 <strong>{game.rating.toFixed(1)}</strong>
                 <span>({game.reviewCount.toLocaleString()} sample reviews)</span>
               </div>
-              <p>{game.description}</p>
               <ProductActions game={game} />
-              <div className="mt-8 border-t border-border pt-5">
-                <p className="demo-note">
+              <div className="details-meta">
+                <p className="details-release">
                   Released{" "}
                   {new Date(`${game.releaseDate}T12:00:00`).toLocaleDateString("en-US", {
                     month: "long",
                     day: "numeric",
                     year: "numeric",
                   })}
-                  <br />
-                  Sample pricing and ratings. This is a demo store, not a real game retailer.
                 </p>
               </div>
             </div>
