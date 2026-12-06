@@ -57,7 +57,7 @@ function Page() {
               sizes="(max-width: 760px) 240px, (max-width: 1150px) 300px, 340px"
               className="details-art"
             />
-            <div>
+            <div className="details-info">
               <span className="eyebrow">
                 {game.category} · {game.isNew ? "New release" : "A world worth exploring"}
               </span>
@@ -67,7 +67,6 @@ function Page() {
                 <strong>{game.rating.toFixed(1)}</strong>
                 <span>({game.reviewCount.toLocaleString()} sample reviews)</span>
               </div>
-              <p>{game.description}</p>
               <ProductActions game={game} />
               <div className="mt-8 border-t border-border pt-5">
                 <p className="demo-note">

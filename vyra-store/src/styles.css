@@ -1121,6 +1121,8 @@ textarea {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  transform: none;
+  transform-style: flat;
   animation: art-in 0.8s ease;
   pointer-events: none;
 }
@@ -1177,9 +1179,28 @@ textarea {
     6px 10px 20px rgba(18, 10, 15, 0.26),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
+.details-info {
+  padding: 32px 34px;
+  border-radius: 14px;
+  background: rgba(30, 18, 24, 0.56);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(245, 237, 239, 0.14);
+  box-shadow:
+    0 20px 48px rgba(8, 4, 7, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
 .details-layout h1 {
-  font-size: 42px;
-  line-height: 1.15;
+  font-family: var(--font-sans);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin-top: 10px;
+}
+.details-info .card-rating {
+  margin-top: 10px;
+  margin-bottom: 18px;
 }
 .details-layout p {
   font-size: 13px;
@@ -1310,6 +1331,9 @@ textarea {
   }
   .details-art {
     width: min(100%, 290px);
+  }
+  .details-info {
+    padding: 26px;
   }
 }
 @media (max-width: 760px) {
@@ -1550,8 +1574,11 @@ textarea {
     object-position: center;
     transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
   }
+  .details-info {
+    padding: 22px 20px;
+  }
   .details-layout h1 {
-    font-size: 32px;
+    font-size: 26px;
   }
   .hero-labels {
     margin-top: 23px;
