@@ -33,13 +33,27 @@ export function GameImage({
   sizes?: string;
 }) {
   const [failed, setFailed] = useState(false);
-  const art = artFor(hero ? game.backgroundImage : game.image);
-  if (failed || !art) {
+  const src = hero ? game.backgroundImage : game.image;
+  const art = artFor(src);
+  if (failed || (!art && !src.startsWith("https://"))) {
     return (
       <div className={`image-fallback ${className}`} role="img" aria-label={game.title}>
         <FontAwesomeIcon icon={faGamepad} />
         <span>{game.title}</span>
       </div>
+    );
+  }
+  if (!art) {
+    return (
+      <img
+        className={className}
+        src={src}
+        alt={`${game.title} artwork`}
+        decoding="async"
+        loading={eager ? "eager" : "lazy"}
+        {...(eager ? { fetchPriority: "high" as const } : {})}
+        onError={() => setFailed(true)}
+      />
     );
   }
   return (

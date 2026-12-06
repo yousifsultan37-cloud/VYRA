@@ -1,3 +1,4 @@
+import { useRef, type MouseEvent } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faStar } from "@fortawesome/free-solid-svg-icons";
@@ -32,7 +33,32 @@ function GameNotFound() {
 function Page() {
   const { slug } = Route.useParams();
   const game = games.find((g) => g.slug === slug);
+  const infoRef = useRef<HTMLDivElement>(null);
   if (!game) return <GameNotFound />;
+  const handleInfoMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    const panel = infoRef.current;
+    if (
+      !panel ||
+      typeof window === "undefined" ||
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const rect = panel.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const tiltY = ((x - 0.5) * 6).toFixed(2);
+    const tiltX = ((0.5 - y) * 6).toFixed(2);
+    panel.style.setProperty("--panel-tilt-x", `${tiltX}deg`);
+    panel.style.setProperty("--panel-tilt-y", `${tiltY}deg`);
+  };
+  const handleInfoMouseLeave = () => {
+    const panel = infoRef.current;
+    if (!panel) return;
+    panel.style.setProperty("--panel-tilt-x", "0deg");
+    panel.style.setProperty("--panel-tilt-y", "0deg");
+  };
   return (
     <>
       <section className="details-hero">
@@ -54,10 +80,15 @@ function Page() {
               key={`cover-${game.id}`}
               game={game}
               eager
-              sizes="(max-width: 760px) 260px, (max-width: 1150px) 330px, 390px"
+              sizes="(max-width: 760px) 255px, (max-width: 1150px) 330px, 395px"
               className="details-art"
             />
-            <div className="details-info">
+            <div
+              ref={infoRef}
+              className="details-info"
+              onMouseMove={handleInfoMouseMove}
+              onMouseLeave={handleInfoMouseLeave}
+            >
               <span className="eyebrow">
                 {game.category} · {game.isNew ? "New release" : "A world worth exploring"}
               </span>
