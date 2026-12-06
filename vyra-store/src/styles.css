@@ -1107,11 +1107,14 @@ textarea {
 .details-hero {
   position: relative;
   overflow: hidden;
-  background: var(--background);
+  background: #120D10;
   color: var(--cinematic);
   --foreground: var(--cinematic);
   --muted-foreground: var(--cinematic-muted);
   --border: rgba(245, 237, 239, 0.16);
+}
+:root[data-theme="light"] .details-hero {
+  background: #F5EDEF;
 }
 .details-hero-bg {
   position: absolute;
@@ -1122,12 +1125,26 @@ textarea {
   object-position: center;
   animation: art-in 0.8s ease;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+:root[data-theme="light"] .details-hero-bg {
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
 }
 .details-hero-content {
   position: relative;
   z-index: 2;
+}
+.details-hero-content .section-link {
+  width: fit-content;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(18, 13, 16, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--cinematic);
 }
 .details-layout {
   display: grid;
@@ -1167,9 +1184,20 @@ textarea {
   line-height: 1.9;
 }
 .details-info {
-  background: linear-gradient(360deg, rgb(39, 39, 39) 0%, rgba(39, 39, 39, 0) 70%);
-  -webkit-backdrop-filter: blur(60px) saturate(1);
-  backdrop-filter: blur(60px) saturate(1);
+  padding: 32px 34px;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 13, 16, 0.30) 0%,
+    rgba(18, 13, 16, 0.72) 100%
+  );
+  backdrop-filter: blur(32px) saturate(135%);
+  -webkit-backdrop-filter: blur(32px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  text-shadow: 0 1px 4px rgba(18, 13, 16, 0.38);
 }
 .mobile-toggle {
   display: none !important;
@@ -1295,6 +1323,9 @@ textarea {
   }
   .details-art {
     width: min(100%, 290px);
+  }
+  .details-info {
+    padding: 26px;
   }
 }
 @media (max-width: 760px) {
@@ -1525,6 +1556,11 @@ textarea {
     aspect-ratio: 2 / 3;
     object-position: center;
     transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
+  }
+  .details-info {
+    padding: 22px 20px;
+    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
   }
   .details-layout h1 {
     font-size: 32px;
