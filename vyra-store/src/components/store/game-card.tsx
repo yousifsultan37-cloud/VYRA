@@ -285,10 +285,7 @@ export function ProductActions({ game }: { game: Game }) {
           aria-pressed={isSaved}
           onClick={() => store.wish(game)}
         >
-          <FontAwesomeIcon
-            icon={isSaved ? faHeartSolid : faHeartRegular}
-            className={isSaved ? "text-rose" : ""}
-          />
+          <FontAwesomeIcon icon={isSaved ? faHeartSolid : faHeartRegular} className="wish-heart" />
         </Button>
       </div>
     </>

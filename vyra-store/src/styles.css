@@ -351,7 +351,7 @@ textarea {
   height: min(780px, 90vh);
   overflow: hidden;
   color: var(--cinematic);
-  background: var(--secondary);
+  background: var(--background);
 }
 .hero-art {
   position: absolute;
@@ -361,13 +361,8 @@ textarea {
   object-fit: cover;
   object-position: center;
   animation: art-in 0.8s ease;
-}
-.hero:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--hero-shade);
-  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
 }
 .hero-content {
   position: relative;
@@ -678,7 +673,7 @@ textarea {
   top: 8px;
   z-index: 3;
   background: var(--overlay) !important;
-  color: var(--cinematic) !important;
+  color: #D65A78 !important;
   border: 1px solid var(--border);
   transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
@@ -687,8 +682,12 @@ textarea {
   border-color: var(--card-edge);
 }
 .card-wish.saved svg {
-  fill: var(--rose);
-  color: var(--rose);
+  fill: #D65A78;
+  color: #D65A78;
+}
+.wish-heart {
+  color: #D65A78;
+  fill: #D65A78;
 }
 .quick-action {
   position: absolute;
@@ -1108,7 +1107,7 @@ textarea {
 .details-hero {
   position: relative;
   overflow: hidden;
-  background: var(--secondary);
+  background: var(--background);
   color: var(--cinematic);
   --foreground: var(--cinematic);
   --muted-foreground: var(--cinematic-muted);
@@ -1123,27 +1122,8 @@ textarea {
   object-position: center;
   animation: art-in 0.8s ease;
   pointer-events: none;
-}
-.details-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(18, 13, 16, 0.72) 0%,
-      rgba(18, 13, 16, 0.45) 42%,
-      rgba(18, 13, 16, 0.82) 84%,
-      var(--background) 100%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(26, 14, 20, 0.36) 0%,
-      rgba(18, 13, 16, 0.68) 48%,
-      rgba(18, 13, 16, 0.88) 100%
-    );
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
 }
 .details-hero-content {
   position: relative;
@@ -1529,15 +1509,6 @@ textarea {
   }
   .drawer {
     padding: 24px;
-  }
-  .details-hero::after {
-    background: linear-gradient(
-      180deg,
-      rgba(18, 13, 16, 0.72) 0%,
-      rgba(18, 13, 16, 0.56) 36%,
-      rgba(18, 13, 16, 0.88) 76%,
-      var(--background) 100%
-    );
   }
   .details-layout {
     grid-template-columns: 1fr;
