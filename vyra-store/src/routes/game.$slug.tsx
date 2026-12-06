@@ -57,7 +57,7 @@ function Page() {
               sizes="(max-width: 760px) 240px, (max-width: 1150px) 300px, 340px"
               className="details-art"
             />
-            <div>
+            <div className="details-info">
               <span className="eyebrow">
                 {game.category} · {game.isNew ? "New release" : "A world worth exploring"}
               </span>
