@@ -1105,31 +1105,77 @@ textarea {
 .form-status svg {
   color: var(--rose);
 }
+.details-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--secondary);
+  color: var(--cinematic);
+  --foreground: var(--cinematic);
+  --muted-foreground: var(--cinematic-muted);
+  --border: rgba(245, 237, 239, 0.16);
+}
+.details-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: art-in 0.8s ease;
+  pointer-events: none;
+}
+.details-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(18, 13, 16, 0.72) 0%,
+      rgba(18, 13, 16, 0.45) 42%,
+      rgba(18, 13, 16, 0.82) 84%,
+      var(--background) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(26, 14, 20, 0.36) 0%,
+      rgba(18, 13, 16, 0.68) 48%,
+      rgba(18, 13, 16, 0.88) 100%
+    );
+}
+.details-hero-content {
+  position: relative;
+  z-index: 2;
+}
 .details-layout {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 65px;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 56px;
   align-items: center;
 }
 .details-art {
-  width: 100%;
-  max-height: 600px;
+  width: min(100%, 340px);
+  height: auto;
+  aspect-ratio: 2 / 3;
+  justify-self: center;
   object-fit: cover;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   transform: perspective(1200px) rotateY(-8deg) rotateX(3deg) scale(0.98);
   transform-origin: center center;
   box-shadow:
-    22px 28px 55px rgba(8, 4, 7, 0.55),
-    8px 10px 22px rgba(8, 4, 7, 0.35),
+    22px 28px 55px rgba(8, 4, 7, 0.62),
+    8px 10px 22px rgba(8, 4, 7, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 :root[data-theme="light"] .details-art {
-  border: 1px solid rgba(58, 30, 44, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow:
-    20px 26px 50px rgba(45, 20, 32, 0.22),
-    6px 10px 20px rgba(45, 20, 32, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    20px 26px 50px rgba(18, 10, 15, 0.42),
+    6px 10px 20px rgba(18, 10, 15, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 .details-layout h1 {
   font-size: 42px;
@@ -1258,6 +1304,12 @@ textarea {
   .hero {
     height: 710px;
     min-height: 650px;
+  }
+  .details-layout {
+    gap: 36px;
+  }
+  .details-art {
+    width: min(100%, 290px);
   }
 }
 @media (max-width: 760px) {
@@ -1478,13 +1530,24 @@ textarea {
   .drawer {
     padding: 24px;
   }
+  .details-hero::after {
+    background: linear-gradient(
+      180deg,
+      rgba(18, 13, 16, 0.72) 0%,
+      rgba(18, 13, 16, 0.56) 36%,
+      rgba(18, 13, 16, 0.88) 76%,
+      var(--background) 100%
+    );
+  }
   .details-layout {
     grid-template-columns: 1fr;
-    gap: 25px;
+    gap: 24px;
   }
   .details-art {
-    height: 360px;
-    object-position: center 25%;
+    width: min(100%, 230px);
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-position: center;
     transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
   }
   .details-layout h1 {

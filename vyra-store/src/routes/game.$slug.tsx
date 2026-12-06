@@ -35,41 +35,52 @@ function Page() {
   if (!game) return <GameNotFound />;
   return (
     <>
-      <section className="container-store page-content">
-        <Link to="/playstation" className="section-link mb-8">
-          <FontAwesomeIcon icon={faArrowLeft} />
-          Back to games
-        </Link>
-        <div className="details-layout">
-          <GameImage
-            game={game}
-            eager
-            sizes="(max-width: 900px) 100vw, 580px"
-            className="details-art"
-          />
-          <div>
-            <span className="eyebrow">
-              {game.category} · {game.isNew ? "New release" : "A world worth exploring"}
-            </span>
-            <h1>{game.title}</h1>
-            <div className="card-rating">
-              <FontAwesomeIcon icon={faStar} />
-              <strong>{game.rating.toFixed(1)}</strong>
-              <span>({game.reviewCount.toLocaleString()} sample reviews)</span>
-            </div>
-            <p>{game.description}</p>
-            <ProductActions game={game} />
-            <div className="mt-8 border-t border-border pt-5">
-              <p className="demo-note">
-                Released{" "}
-                {new Date(`${game.releaseDate}T12:00:00`).toLocaleDateString("en-US", {
-                  month: "long",
-                  day: "numeric",
-                  year: "numeric",
-                })}
-                <br />
-                Sample pricing and ratings. This is a demo store, not a real game retailer.
-              </p>
+      <section className="details-hero">
+        <GameImage
+          key={`bg-${game.id}`}
+          game={game}
+          hero
+          eager
+          sizes="100vw"
+          className="details-hero-bg"
+        />
+        <div className="container-store page-content details-hero-content">
+          <Link to="/playstation" className="section-link mb-8">
+            <FontAwesomeIcon icon={faArrowLeft} />
+            Back to games
+          </Link>
+          <div className="details-layout">
+            <GameImage
+              key={`cover-${game.id}`}
+              game={game}
+              eager
+              sizes="(max-width: 760px) 240px, (max-width: 1150px) 300px, 340px"
+              className="details-art"
+            />
+            <div>
+              <span className="eyebrow">
+                {game.category} · {game.isNew ? "New release" : "A world worth exploring"}
+              </span>
+              <h1>{game.title}</h1>
+              <div className="card-rating">
+                <FontAwesomeIcon icon={faStar} />
+                <strong>{game.rating.toFixed(1)}</strong>
+                <span>({game.reviewCount.toLocaleString()} sample reviews)</span>
+              </div>
+              <p>{game.description}</p>
+              <ProductActions game={game} />
+              <div className="mt-8 border-t border-border pt-5">
+                <p className="demo-note">
+                  Released{" "}
+                  {new Date(`${game.releaseDate}T12:00:00`).toLocaleDateString("en-US", {
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                  <br />
+                  Sample pricing and ratings. This is a demo store, not a real game retailer.
+                </p>
+              </div>
             </div>
           </div>
         </div>
