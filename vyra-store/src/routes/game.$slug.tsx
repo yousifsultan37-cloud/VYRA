@@ -54,7 +54,7 @@ function Page() {
               key={`cover-${game.id}`}
               game={game}
               eager
-              sizes="(max-width: 760px) 240px, (max-width: 1150px) 300px, 340px"
+              sizes="(max-width: 760px) 260px, (max-width: 1150px) 330px, 390px"
               className="details-art"
             />
             <div className="details-info">

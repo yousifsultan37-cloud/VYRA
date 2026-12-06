@@ -281,13 +281,14 @@ export function ProductActions({ game }: { game: Game }) {
         <Button
           variant="outline"
           size="icon"
+          className="wishlist-btn"
           aria-label={`${isSaved ? "Remove from" : "Add to"} wishlist`}
           aria-pressed={isSaved}
           onClick={() => store.wish(game)}
         >
           <FontAwesomeIcon
             icon={isSaved ? faHeartSolid : faHeartRegular}
-            className={isSaved ? "text-rose" : ""}
+            className="wishlist-heart"
           />
         </Button>
       </div>

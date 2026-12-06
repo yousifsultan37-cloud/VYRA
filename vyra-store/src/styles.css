@@ -1108,11 +1108,7 @@ textarea {
 .details-hero {
   position: relative;
   overflow: hidden;
-  background: var(--secondary);
-  color: var(--cinematic);
-  --foreground: var(--cinematic);
-  --muted-foreground: var(--cinematic-muted);
-  --border: rgba(245, 237, 239, 0.16);
+  background: var(--background);
 }
 .details-hero-bg {
   position: absolute;
@@ -1121,35 +1117,30 @@ textarea {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  clip-path: inset(0 0 295px 0);
   transform: none;
   transform-style: flat;
   animation: art-in 0.8s ease;
   pointer-events: none;
 }
-.details-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(18, 13, 16, 0.72) 0%,
-      rgba(18, 13, 16, 0.45) 42%,
-      rgba(18, 13, 16, 0.82) 84%,
-      var(--background) 100%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(26, 14, 20, 0.36) 0%,
-      rgba(18, 13, 16, 0.68) 48%,
-      rgba(18, 13, 16, 0.88) 100%
-    );
-}
 .details-hero-content {
   position: relative;
   z-index: 2;
+}
+.details-hero-content .section-link {
+  width: fit-content;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(24, 14, 19, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(245, 237, 239, 0.16);
+  color: var(--cinematic);
+}
+:root[data-theme="light"] .details-hero-content .section-link {
+  background: rgba(252, 246, 248, 0.72);
+  border-color: rgba(90, 42, 62, 0.16);
+  color: var(--foreground);
 }
 .details-layout {
   display: grid;
@@ -1158,7 +1149,7 @@ textarea {
   align-items: center;
 }
 .details-art {
-  width: min(100%, 340px);
+  width: min(100%, 390px);
   height: auto;
   aspect-ratio: 2 / 3;
   justify-self: center;
@@ -1173,22 +1164,44 @@ textarea {
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 :root[data-theme="light"] .details-art {
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(58, 30, 44, 0.18);
   box-shadow:
-    20px 26px 50px rgba(18, 10, 15, 0.42),
-    6px 10px 20px rgba(18, 10, 15, 0.26),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    20px 26px 50px rgba(45, 20, 32, 0.28),
+    6px 10px 20px rgba(45, 20, 32, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 .details-info {
-  padding: 32px 34px;
-  border-radius: 14px;
-  background: rgba(30, 18, 24, 0.56);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(245, 237, 239, 0.14);
+  padding: 32px 36px;
+  border-radius: 16px;
+  background: rgba(24, 14, 19, 0.34);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  border: 1px solid rgba(245, 237, 239, 0.18);
   box-shadow:
-    0 20px 48px rgba(8, 4, 7, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 18px 42px rgba(8, 4, 7, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+:root[data-theme="light"] .details-info {
+  background: rgba(252, 246, 248, 0.62);
+  border-color: rgba(90, 42, 62, 0.16);
+  box-shadow:
+    0 18px 42px rgba(45, 20, 32, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+:root[data-theme="light"] .details-info .eyebrow {
+  color: var(--primary);
+}
+:root[data-theme="light"] .details-info .eyebrow:before {
+  background: var(--primary);
+}
+.wishlist-btn,
+.wishlist-heart {
+  color: var(--primary);
+}
+.wishlist-btn:hover {
+  background: rgba(214, 90, 120, 0.14);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 .details-layout h1 {
   font-family: var(--font-sans);
@@ -1326,11 +1339,14 @@ textarea {
     height: 710px;
     min-height: 650px;
   }
+  .details-hero-bg {
+    clip-path: inset(0 0 180px 0);
+  }
   .details-layout {
     gap: 36px;
   }
   .details-art {
-    width: min(100%, 290px);
+    width: min(100%, 330px);
   }
   .details-info {
     padding: 26px;
@@ -1554,21 +1570,15 @@ textarea {
   .drawer {
     padding: 24px;
   }
-  .details-hero::after {
-    background: linear-gradient(
-      180deg,
-      rgba(18, 13, 16, 0.72) 0%,
-      rgba(18, 13, 16, 0.56) 36%,
-      rgba(18, 13, 16, 0.88) 76%,
-      var(--background) 100%
-    );
+  .details-hero-bg {
+    clip-path: inset(0 0 120px 0);
   }
   .details-layout {
     grid-template-columns: 1fr;
     gap: 24px;
   }
   .details-art {
-    width: min(100%, 230px);
+    width: min(100%, 260px);
     height: auto;
     aspect-ratio: 2 / 3;
     object-position: center;
