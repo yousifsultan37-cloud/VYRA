@@ -158,15 +158,15 @@ textarea {
   z-index: 40;
   /* Slide (top) + glass/blur/border/shadow all ease together on the state change. */
   transition:
-    top 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    backdrop-filter 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    top 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    left 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    backdrop-filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   color: var(--cinematic);
   height: 88px;
   /* Transparent 1px frame + zero-alpha shadow + zero blur so the scrolled
@@ -480,18 +480,18 @@ textarea {
    .site-header:not(.scrolled):not(.inner) so the scrolled glass state, geometry,
    transparency and all other behaviour stay untouched. */
 .site-header:not(.scrolled):not(.inner) {
-  /* Same easing/duration as the base so scrolling up reverses the slide + glass
-     symmetrically; colour (adaptive contrast) keeps its own gentler timing. */
+  /* Same 700ms easing/duration as the base so scrolling up reverses the slide +
+     glass symmetrically; colour (adaptive contrast) keeps its own gentler timing. */
   transition:
-    top 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    backdrop-filter 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    left 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    backdrop-filter 0.7s cubic-bezier(0.16, 1, 0.3, 1),
     color 0.45s ease;
 }
 :root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) {
