@@ -8,6 +8,7 @@ import {
   faBars,
   faChevronRight,
   faCircleCheck,
+  faDesktop,
   faHeart,
   faMagnifyingGlass,
   faMinus,
@@ -19,15 +20,23 @@ import {
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { faUser } from "@fortawesome/free-regular-svg-icons";
-import { faInstagram, faTwitch, faYoutube } from "@fortawesome/free-brands-svg-icons";
+import {
+  faInstagram,
+  faPlaystation,
+  faTwitch,
+  faXbox,
+  faYoutube,
+} from "@fortawesome/free-brands-svg-icons";
 import { Button } from "@/components/ui/button";
 import { games, money, searchGames, subtotal } from "@/data/catalog";
 import { GameImage, ProductActions } from "./game-card";
 import { useStore } from "./store-context";
+const platforms = [
+  { to: "/playstation" as const, label: "PlayStation", icon: faPlaystation },
+  { to: "/xbox" as const, label: "Xbox", icon: faXbox },
+  { to: "/pc" as const, label: "PC", icon: faDesktop },
+];
 const nav = [
-  { to: "/playstation" as const, label: "PlayStation" },
-  { to: "/xbox" as const, label: "Xbox" },
-  { to: "/pc" as const, label: "PC" },
   { to: "/offers" as const, label: "Offers" },
   { to: "/contact" as const, label: "Contact" },
 ];
@@ -163,6 +172,20 @@ function Header() {
       <div className="container-store header-content">
         <Logo />
         <nav className="desktop-nav" aria-label="Main navigation">
+          {platforms.map((p) => (
+            <Link
+              key={p.to}
+              to={p.to}
+              className="nav-platform"
+              activeProps={{ className: "active" }}
+              aria-label={p.label}
+            >
+              <FontAwesomeIcon icon={p.icon} aria-hidden="true" />
+              <span className="nav-tip" aria-hidden="true">
+                {p.label}
+              </span>
+            </Link>
+          ))}
           {nav.map((n) => (
             <Link key={n.to} to={n.to} activeProps={{ className: "active" }}>
               {n.label}
@@ -224,6 +247,22 @@ function Header() {
       {mobile && (
         <nav className="mobile-menu" aria-label="Mobile navigation">
           <SearchBox />
+          <div className="mobile-platforms">
+            {platforms.map((p) => (
+              <Link
+                key={p.to}
+                to={p.to}
+                className="nav-platform"
+                activeProps={{ className: "active" }}
+                aria-label={p.label}
+              >
+                <FontAwesomeIcon icon={p.icon} aria-hidden="true" />
+                <span className="nav-tip" aria-hidden="true">
+                  {p.label}
+                </span>
+              </Link>
+            ))}
+          </div>
           {nav.map((n) => (
             <Link key={n.to} to={n.to}>
               {n.label}
