@@ -1685,6 +1685,29 @@ textarea {
   padding: 28px;
   animation: page-in 0.25s;
 }
+/* Quick View only (the cart drawer keeps its dark glass): premium white frosted
+   glass that reads the same in dark and light mode. The scrim behind it is dark
+   in both themes, so the surface stays a consistent white frost and the copy
+   inside sits on a light surface either way. */
+.store-modal:not(.drawer) {
+  --qv-ink: #1f1016;
+  --qv-muted: #3f232c;
+  --qv-accent: #7d1f3c;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: linear-gradient(
+    152deg,
+    rgba(255, 255, 255, 0.64) 0%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+  backdrop-filter: blur(26px) saturate(155%);
+  box-shadow:
+    0 28px 70px rgba(6, 3, 5, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 1px 0 0 rgba(255, 255, 255, 0.24),
+    inset -1px 0 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+  color: var(--qv-ink);
+}
 .modal-close {
   position: absolute !important;
   right: 12px;
@@ -1701,7 +1724,16 @@ textarea {
   width: 100%;
   aspect-ratio: 2/3;
   object-fit: cover;
-  border-radius: 5px;
+  object-position: center;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  /* Same permanent 3D treatment as the Game Details cover (.details-art). */
+  transform: perspective(1200px) rotateY(-8deg) rotateX(3deg) scale(0.98);
+  transform-origin: center center;
+  box-shadow:
+    22px 28px 55px rgba(8, 4, 7, 0.62),
+    8px 10px 22px rgba(8, 4, 7, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 .quick-grid h2 {
   font-size: 28px;
@@ -1711,6 +1743,121 @@ textarea {
   color: var(--muted-foreground);
   font-size: 12px;
   line-height: 1.8;
+}
+/* Dark, readable copy on the white glass (both themes). */
+.store-modal:not(.drawer) .quick-grid p,
+.store-modal:not(.drawer) .card-rating {
+  color: var(--qv-muted);
+}
+.store-modal:not(.drawer) .quick-grid .eyebrow {
+  color: var(--qv-accent);
+}
+.store-modal:not(.drawer) .quick-grid .eyebrow:before {
+  background: var(--qv-accent);
+}
+.store-modal:not(.drawer) .modal-close {
+  color: var(--qv-ink);
+}
+.store-modal:not(.drawer) .modal-close:hover,
+.store-modal:not(.drawer) .modal-close:focus-visible {
+  background: rgba(31, 16, 22, 0.1);
+  color: var(--qv-ink);
+}
+.store-modal:not(.drawer) .quick-details-link {
+  color: var(--qv-accent);
+}
+.store-modal:not(.drawer) .quick-details-link:hover {
+  color: #5f1329;
+}
+/* Rating — larger score, visible stars, clearer spacing and hierarchy. */
+.quick-rating {
+  gap: 10px;
+  margin: 16px 0 2px;
+  font-size: 13px;
+}
+.quick-rating .quick-rating-score {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--qv-ink);
+}
+.quick-rating .quick-rating-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.quick-rating .quick-rating-stars svg {
+  width: 15px;
+  height: 15px;
+  fill: var(--qv-accent);
+  color: var(--qv-accent);
+}
+.quick-rating .quick-rating-meta {
+  font-size: 12px;
+  color: var(--qv-muted);
+}
+/* Action row — Add to Cart ≈75%, Wishlist ≈25%, equal height, aligned edges. */
+.quick-actions .product-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.quick-actions .details-buy {
+  width: 100%;
+  height: 46px;
+  padding-inline: 20px;
+  font-weight: 600;
+  border: 1px solid var(--primary);
+  box-shadow: 0 8px 18px -10px rgba(214, 90, 120, 0.55);
+  transition:
+    background 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    transform 0.28s ease;
+}
+.quick-actions .details-buy:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  box-shadow: 0 16px 28px -12px rgba(214, 90, 120, 0.72);
+  transform: translateY(-1px);
+}
+.quick-actions .details-buy:active {
+  transform: translateY(0);
+}
+.quick-actions .details-wish {
+  width: 100%;
+  height: 46px;
+  border: 1px solid rgba(31, 16, 22, 0.2);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--qv-ink);
+  transition:
+    background 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    transform 0.28s ease;
+}
+.quick-actions .details-wish:hover {
+  border-color: rgba(214, 90, 120, 0.6);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(214, 90, 120, 0.28);
+  transform: translateY(-1px);
+}
+.quick-actions .details-wish:active {
+  transform: translateY(0);
+}
+.quick-actions .details-wish[aria-pressed="true"] {
+  border-color: rgba(214, 90, 120, 0.7);
+  background: rgba(214, 90, 120, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(214, 90, 120, 0.35);
+}
+.quick-actions .details-wish .wish-heart {
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.quick-actions .details-wish:hover .wish-heart {
+  transform: scale(1.16);
 }
 .platform-tags {
   display: flex;
@@ -2373,6 +2520,7 @@ textarea {
     height: 210px;
     aspect-ratio: auto;
     object-position: center 25%;
+    transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
   }
   .quick-grid h2 {
     font-size: 24px;
