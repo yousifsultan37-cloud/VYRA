@@ -15,9 +15,9 @@ import { Button } from "@/components/ui/button";
 import { games, money } from "@/data/catalog";
 import { GameImage, GameSection } from "./game-card";
 import { useStore } from "./store-context";
-const heroIds = ["2322010", "3764200", "1245620"];
+const heroIds = ["3764200", "4115450", "vyra-gta-vi"];
 // Bright hero artwork reads best with dark text; dark artwork keeps the default light text.
-const darkTextHeroIds = new Set(["2322010", "3764200"]);
+const darkTextHeroIds = new Set(["3764200"]);
 function Hero() {
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -54,10 +54,10 @@ function Hero() {
       <div className="container-store hero-content" key={`text-${game.id}`}>
         <div className="eyebrow">
           {slide === 0
-            ? "The nine realms are calling"
+            ? "Requiem for the dead."
             : slide === 1
-              ? "Requiem for the dead."
-              : "Rise, tarnished."}
+              ? "66 days to live."
+              : "Welcome to Leonida."}
         </div>
         <div className="hero-labels">
           <span className="tag">
@@ -69,22 +69,24 @@ function Hero() {
         <h1 className="hero-title">
           {slide === 0 ? (
             <>
-              GOD OF WAR<span className="sub-title">RAGNARÖK</span>
+              RESIDENT EVIL<span className="sub-title">REQUIEM</span>
             </>
           ) : slide === 1 ? (
             <>
-              RESIDENT EVIL<span className="sub-title">REQUIEM</span>
+              PHANTOM BLADE<span className="sub-title">ZERO</span>
             </>
           ) : (
-            <>ELDEN RING</>
+            <>
+              GRAND THEFT AUTO<span className="sub-title">VI</span>
+            </>
           )}
         </h1>
         <p className="hero-description">
           {slide === 0
-            ? "Embark on an epic journey with Kratos and Atreus. Face the gods. Defy fate. Write your own legend."
+            ? "Nightmare for the living. Prepare to escape death in a heart-stopping survival horror experience that will chill you to your core."
             : slide === 1
-              ? "Nightmare for the living. Prepare to escape death in a heart-stopping survival horror experience that will chill you to your core."
-              : "Journey through the Lands Between. Discover a vast world, challenge legendary foes, and become the Elden Lord."}
+              ? "An elite assassin framed for murder with 66 days to live. Master lightning-fast martial arts across a grim kung-fu punk world."
+              : "Head to the state of Leonida — home to the neon-soaked streets of Vice City and beyond in the biggest evolution of the Grand Theft Auto series yet."}
         </p>
         <div className="hero-price">
           <strong>{money(game.price)}</strong>
