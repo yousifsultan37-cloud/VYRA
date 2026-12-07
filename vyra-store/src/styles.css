@@ -462,6 +462,43 @@ textarea {
 .icon-control {
   position: relative;
 }
+/* Adaptive navbar foreground for the transparent top state over the Home Hero.
+   The Home Hero already flags bright artwork with data-contrast="dark" on its
+   section (its existing per-slide state), so :has() lets the Navbar read that
+   same information without a competing state system and without flicker (it is
+   present in the server-rendered markup). Scoped to
+   .site-header:not(.scrolled):not(.inner) so the scrolled glass state, geometry,
+   transparency and all other behaviour stay untouched. */
+.site-header:not(.scrolled):not(.inner) {
+  transition:
+    width 0.4s,
+    left 0.4s,
+    top 0.4s,
+    background 0.4s,
+    border-radius 0.4s,
+    color 0.45s ease;
+}
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) {
+  color: #281620;
+}
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .desktop-nav a.active {
+  color: #281620;
+}
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .desktop-nav a.nav-platform {
+  color: rgba(40, 22, 32, 0.72);
+}
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .desktop-nav a.nav-platform:hover,
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .desktop-nav a.nav-platform:focus-visible,
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .desktop-nav a.nav-platform.active {
+  color: #281620;
+}
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-field {
+  border-color: rgba(40, 22, 32, 0.32);
+  background: rgba(255, 255, 255, 0.24);
+}
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-field input::placeholder {
+  color: rgba(40, 22, 32, 0.55);
+}
 .hero {
   position: relative;
   min-height: 690px;
