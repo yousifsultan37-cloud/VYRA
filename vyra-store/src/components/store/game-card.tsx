@@ -130,11 +130,25 @@ function GameCardComponent({
           className="card-main-link"
           aria-label={`View ${game.title}`}
         >
-          {failed || !art ? (
+          {failed || (!art && !game.image.startsWith("https://")) ? (
             <div className="image-fallback">
               <FontAwesomeIcon icon={faGamepad} />
               <span>{game.title}</span>
             </div>
+          ) : !art ? (
+            <img
+              ref={imageRef}
+              src={game.image}
+              alt={`${game.title} game cover`}
+              className="card-art"
+              decoding="async"
+              loading="lazy"
+              onLoad={() => setLoaded(true)}
+              onError={() => {
+                setLoaded(true);
+                setFailed(true);
+              }}
+            />
           ) : (
             <picture>
               <source type="image/avif" srcSet={art.avifSrcSet} sizes={CARD_SIZES} />
@@ -184,11 +198,13 @@ function GameCardComponent({
       <div className="card-body">
         <div className="card-platform">
           <FontAwesomeIcon icon={faGamepad} />
-          {game.supportedPlatforms.some((p) => p.startsWith("PS")) ? "PlayStation" : "Xbox"}
-          {game.supportedPlatforms.some((p) => p.startsWith("Xbox")) &&
-          game.supportedPlatforms.some((p) => p.startsWith("PS"))
-            ? " · Xbox"
-            : ""}
+          {[
+            game.supportedPlatforms.some((p) => p.startsWith("PS")) && "PlayStation",
+            game.supportedPlatforms.some((p) => p.startsWith("Xbox")) && "Xbox",
+            game.supportedPlatforms.includes("PC") && "PC",
+          ]
+            .filter(Boolean)
+            .join(" · ")}
         </div>
         <Link to="/game/$slug" params={{ slug: game.slug }}>
           <h3 title={game.title}>{game.title}</h3>

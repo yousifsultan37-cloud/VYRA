@@ -4,6 +4,7 @@ export interface Game {
   title: string;
   slug: string;
   description: string;
+  shortDescription?: string;
   image: string;
   backgroundImage: string;
   platform: string;
@@ -14,7 +15,14 @@ export interface Game {
   rating: number;
   reviewCount: number;
   releaseDate: string;
+  releaseStatus?: string;
   category: string;
+  secondaryCategories?: string[];
+  developer?: string;
+  publisher?: string;
+  modes?: string[];
+  ageRating?: string | null;
+  tags?: string[];
   isNew: boolean;
   isTrending: boolean;
   isBestSeller: boolean;
@@ -41,9 +49,15 @@ export function subtotal(cart: CartItem[], products: Game[] = games) {
 export function searchGames(query: string) {
   const term = query.trim().toLowerCase();
   return games.filter((game) =>
-    [game.title, game.category, ...game.supportedPlatforms].some((value) =>
-      value.toLowerCase().includes(term),
-    ),
+    [
+      game.title,
+      game.category,
+      ...(game.secondaryCategories ?? []),
+      ...(game.tags ?? []),
+      ...(game.developer ? [game.developer] : []),
+      ...(game.publisher ? [game.publisher] : []),
+      ...game.supportedPlatforms,
+    ].some((value) => value.toLowerCase().includes(term)),
   );
 }
 export function pageHead(title: string, description: string, image?: string) {

@@ -9,7 +9,7 @@ export function CatalogPage({
   kind,
   initialPlatform = "",
 }: {
-  kind: "playstation" | "xbox" | "offers" | "wishlist";
+  kind: "playstation" | "xbox" | "pc" | "offers" | "wishlist";
   initialPlatform?: string;
 }) {
   const store = useStore();
@@ -51,7 +51,11 @@ export function CatalogPage({
           : kind === "offers"
             ? g.isOnSale
             : g.supportedPlatforms.some((p) =>
-                kind === "playstation" ? p.startsWith("PS") : p.startsWith("Xbox"),
+                kind === "playstation"
+                  ? p.startsWith("PS")
+                  : kind === "xbox"
+                    ? p.startsWith("Xbox")
+                    : p === "PC",
               ),
       ),
     [kind, store.wishlist, exitingIds],
@@ -86,17 +90,21 @@ export function CatalogPage({
       ? "PlayStation games"
       : kind === "xbox"
         ? "Xbox games"
-        : kind === "offers"
-          ? "Big games. Better deals."
-          : "Your wishlist";
+        : kind === "pc"
+          ? "PC games"
+          : kind === "offers"
+            ? "Big games. Better deals."
+            : "Your wishlist";
   const collectionHeading =
     kind === "playstation"
       ? "PlayStation games available"
       : kind === "xbox"
         ? "Xbox games available"
-        : kind === "offers"
-          ? "Games currently on offer"
-          : "Games in your wishlist";
+        : kind === "pc"
+          ? "PC games available"
+          : kind === "offers"
+            ? "Games currently on offer"
+            : "Games in your wishlist";
   const clear = () => {
     setPlatform("");
     setGenre("");

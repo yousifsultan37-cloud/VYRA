@@ -219,11 +219,16 @@ export function HomePage() {
             { name: "PlayStation 4", p: "PS4", to: "/playstation" as const },
             { name: "Xbox Series X|S", p: "Xbox Series X|S", to: "/xbox" as const },
             { name: "Xbox One", p: "Xbox One", to: "/xbox" as const },
+            { name: "PC", p: "PC", to: "/pc" as const },
           ].map((p) => (
             <Link key={p.p} to={p.to} search={{ platform: p.p }} className="platform-tile">
               <FontAwesomeIcon icon={faGamepad} className="platform-symbol" />
               <span className="eyebrow mb-4">
-                {p.p.startsWith("PS") ? "Play has no limits" : "Power your dreams"}
+                {p.p.startsWith("PS")
+                  ? "Play has no limits"
+                  : p.p === "PC"
+                    ? "Uncapped performance"
+                    : "Power your dreams"}
               </span>
               <h3>{p.name}</h3>
               <span>

@@ -70,13 +70,27 @@ function Page() {
               <ProductActions game={game} />
               <div className="details-meta">
                 <p className="details-release">
-                  Released{" "}
-                  {new Date(`${game.releaseDate}T12:00:00`).toLocaleDateString("en-US", {
-                    month: "long",
-                    day: "numeric",
-                    year: "numeric",
-                  })}
+                  {game.releaseStatus === "Release date TBA" || !/^\d{4}-\d{2}-\d{2}$/.test(game.releaseDate)
+                    ? "Release date TBA"
+                    : `${game.releaseStatus === "Upcoming" ? "Releases" : "Released"} ${new Date(
+                        `${game.releaseDate}T12:00:00`,
+                      ).toLocaleDateString("en-US", {
+                        month: "long",
+                        day: "numeric",
+                        year: "numeric",
+                      })}`}
                 </p>
+                {(game.developer || game.publisher || game.ageRating) && (
+                  <p className="details-release">
+                    {[
+                      game.developer ? `Developer: ${game.developer}` : null,
+                      game.publisher ? `Publisher: ${game.publisher}` : null,
+                      game.ageRating ? `Rating: ${game.ageRating}` : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                )}
               </div>
             </div>
           </div>

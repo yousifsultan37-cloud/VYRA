@@ -27,6 +27,7 @@ import { useStore } from "./store-context";
 const nav = [
   { to: "/playstation" as const, label: "PlayStation" },
   { to: "/xbox" as const, label: "Xbox" },
+  { to: "/pc" as const, label: "PC" },
   { to: "/offers" as const, label: "Offers" },
   { to: "/contact" as const, label: "Contact" },
 ];
@@ -290,6 +291,7 @@ function Footer() {
             <Link to="/xbox" search={{ platform: "Xbox One" }}>
               Xbox One
             </Link>
+            <Link to="/pc">PC</Link>
           </div>
         </div>
         <div>

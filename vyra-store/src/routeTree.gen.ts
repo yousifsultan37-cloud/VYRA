@@ -14,6 +14,7 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as OffersRouteImport } from './routes/offers'
+import { Route as PcRouteImport } from './routes/pc'
 import { Route as PlaystationRouteImport } from './routes/playstation'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as WishlistRouteImport } from './routes/wishlist'
@@ -43,6 +44,11 @@ const LoginRoute = LoginRouteImport.update({
 const OffersRoute = OffersRouteImport.update({
   id: '/offers',
   path: '/offers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PcRoute = PcRouteImport.update({
+  id: '/pc',
+  path: '/pc',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlaystationRoute = PlaystationRouteImport.update({
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
   '/offers': typeof OffersRoute
+  '/pc': typeof PcRoute
   '/playstation': typeof PlaystationRoute
   '/register': typeof RegisterRoute
   '/wishlist': typeof WishlistRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
   '/offers': typeof OffersRoute
+  '/pc': typeof PcRoute
   '/playstation': typeof PlaystationRoute
   '/register': typeof RegisterRoute
   '/wishlist': typeof WishlistRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
   '/offers': typeof OffersRoute
+  '/pc': typeof PcRoute
   '/playstation': typeof PlaystationRoute
   '/register': typeof RegisterRoute
   '/wishlist': typeof WishlistRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/login'
     | '/offers'
+    | '/pc'
     | '/playstation'
     | '/register'
     | '/wishlist'
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/login'
     | '/offers'
+    | '/pc'
     | '/playstation'
     | '/register'
     | '/wishlist'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/login'
     | '/offers'
+    | '/pc'
     | '/playstation'
     | '/register'
     | '/wishlist'
@@ -153,6 +165,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   LoginRoute: typeof LoginRoute
   OffersRoute: typeof OffersRoute
+  PcRoute: typeof PcRoute
   PlaystationRoute: typeof PlaystationRoute
   RegisterRoute: typeof RegisterRoute
   WishlistRoute: typeof WishlistRoute
@@ -195,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: '/offers'
       fullPath: '/offers'
       preLoaderRoute: typeof OffersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pc': {
+      id: '/pc'
+      path: '/pc'
+      fullPath: '/pc'
+      preLoaderRoute: typeof PcRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/playstation': {
@@ -241,6 +261,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   LoginRoute: LoginRoute,
   OffersRoute: OffersRoute,
+  PcRoute: PcRoute,
   PlaystationRoute: PlaystationRoute,
   RegisterRoute: RegisterRoute,
   WishlistRoute: WishlistRoute,

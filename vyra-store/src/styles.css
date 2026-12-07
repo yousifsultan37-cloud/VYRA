@@ -873,7 +873,7 @@ textarea {
 }
 .platform-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 20px;
 }
 .platform-tile {
@@ -1524,9 +1524,13 @@ textarea {
   .details-art {
     width: min(100%, 290px);
   }
+  .platform-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
   .details-info {
     padding: 26px;
   }
+  
 }
 @media (max-width: 760px) {
   .container-store {
