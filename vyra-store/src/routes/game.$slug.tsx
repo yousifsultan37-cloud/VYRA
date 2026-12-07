@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faStar } from "@fortawesome/free-solid-svg-icons";
 import { games, pageHead } from "@/data/catalog";
-import { GameImage, GameSection, ProductActions } from "@/components/store/game-card";
+import { GameAbout, GameImage, GameSection, ProductActions } from "@/components/store/game-card";
 import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/game/$slug")({
   head: ({ params }) => {
@@ -97,6 +97,7 @@ function Page() {
           </div>
         </div>
       </section>
+      <GameAbout game={game} />
       <GameSection
         title="Keep exploring"
         subtitle="Your next favourite might be right here."
