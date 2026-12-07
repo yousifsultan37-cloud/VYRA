@@ -1685,53 +1685,54 @@ textarea {
   padding: 28px;
   animation: page-in 0.25s;
 }
-/* Quick View only (the cart drawer keeps its dark glass). Premium white frosted
-   glass: a soft top-left sheen layered over a translucent white gradient, a
-   strong backdrop blur and crisp edge highlights, with a restrained inner
-   shadow for depth. The scrim behind is dark in both themes, so the material
-   stays a consistent luminous frost and the copy sits on a light surface
-   either way. */
+/* Quick View only (the cart drawer keeps its own dark glass). Theme-adaptive
+   premium glass modelled on the Game Details information panel (.details-info):
+   the same translucent material, backdrop blur/saturation, hairline light
+   border, top inner highlight and soft layered depth. Dark mode uses a
+   translucent charcoal glass; light mode the equivalent translucent white
+   frost. Both let the blurred page show through, so the surface never reads as
+   a flat opaque panel. */
 .store-modal:not(.drawer) {
-  --qv-ink: #1e1015;
-  --qv-muted: #341f29;
-  --qv-accent: #7d1f3c;
-  border: 1px solid rgba(255, 255, 255, 0.62);
-  background:
-    radial-gradient(
-      140% 130% at 6% -22%,
-      rgba(255, 255, 255, 0.6) 0%,
-      rgba(255, 255, 255, 0.16) 40%,
-      rgba(255, 255, 255, 0) 66%
-    ),
-    linear-gradient(
-      152deg,
-      rgba(255, 255, 255, 0.6) 0%,
-      rgba(255, 255, 255, 0.44) 52%,
-      rgba(255, 255, 255, 0.5) 100%
-    );
-  backdrop-filter: blur(30px) saturate(145%) brightness(1.06);
-  box-shadow:
-    0 44px 90px -30px rgba(6, 3, 5, 0.6),
-    0 16px 38px -16px rgba(6, 3, 5, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.3),
-    inset 1px 0 0 rgba(255, 255, 255, 0.36),
-    inset -1px 0 0 rgba(255, 255, 255, 0.36),
-    inset 0 -28px 40px -32px rgba(30, 16, 21, 0.32);
+  /* Copy + chip tokens for the dark charcoal glass (theme default). */
+  --qv-ink: #f5edef;
+  --qv-muted: rgba(245, 237, 239, 0.78);
+  --qv-accent: #e47791;
+  --qv-accent-hover: #f2a9bd;
+  --qv-edge: rgba(255, 255, 255, 0.14);
+  --qv-chip: rgba(255, 255, 255, 0.06);
+  --qv-wish-bg: rgba(255, 255, 255, 0.06);
+  --qv-wish-border: rgba(255, 255, 255, 0.18);
   color: var(--qv-ink);
-}
-/* Same material in light mode, with a slightly stronger border and shadow so
-   the frost separates cleanly from the lighter page. */
-:root[data-theme="light"] .store-modal:not(.drawer) {
-  border-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--qv-edge);
+  background: linear-gradient(180deg, rgba(18, 13, 16, 0.32) 0%, rgba(18, 13, 16, 0.72) 100%);
+  backdrop-filter: blur(32px) saturate(135%);
   box-shadow:
-    0 40px 84px -30px oklch(0.35 0.05 345 / 0.34),
-    0 14px 34px -16px oklch(0.35 0.05 345 / 0.22),
+    0 34px 80px -28px rgba(0, 0, 0, 0.62),
+    0 14px 34px -18px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -44px 60px -52px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 1px 4px rgba(18, 13, 16, 0.4);
+}
+/* Light mode: same material identity as a translucent white frost, with a
+   brighter border and a stronger page shadow so it separates from the light
+   page without becoming an opaque card. */
+:root[data-theme="light"] .store-modal:not(.drawer) {
+  --qv-ink: #241318;
+  --qv-muted: #5a3a44;
+  --qv-accent: #a3254c;
+  --qv-accent-hover: #5f1329;
+  --qv-edge: rgba(255, 255, 255, 0.9);
+  --qv-chip: rgba(255, 255, 255, 0.55);
+  --qv-wish-bg: rgba(255, 255, 255, 0.5);
+  --qv-wish-border: rgba(31, 16, 22, 0.2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.84) 100%);
+  border-color: var(--qv-edge);
+  box-shadow:
+    0 34px 80px -28px rgba(40, 15, 25, 0.34),
+    0 14px 34px -18px rgba(40, 15, 25, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.42),
-    inset 1px 0 0 rgba(255, 255, 255, 0.5),
-    inset -1px 0 0 rgba(255, 255, 255, 0.5),
-    inset 0 -28px 40px -32px oklch(0.35 0.05 345 / 0.18);
+    inset 0 -44px 60px -56px rgba(40, 15, 25, 0.18);
+  text-shadow: none;
 }
 .modal-close {
   position: absolute !important;
@@ -1792,7 +1793,7 @@ textarea {
   color: var(--qv-accent);
 }
 .store-modal:not(.drawer) .quick-details-link:hover {
-  color: #5f1329;
+  color: var(--qv-accent-hover);
 }
 /* Rating — larger score, visible stars, clearer spacing and hierarchy. */
 .quick-rating {
@@ -1855,8 +1856,8 @@ textarea {
 .quick-actions .details-wish {
   width: 100%;
   height: 46px;
-  border: 1px solid rgba(31, 16, 22, 0.24);
-  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--qv-wish-border);
+  background: var(--qv-wish-bg);
   color: var(--qv-ink);
   transition:
     background 0.28s ease,
@@ -1872,7 +1873,7 @@ textarea {
 .quick-actions .details-wish:focus-visible {
   border-color: rgba(214, 90, 120, 0.75);
   background: rgba(214, 90, 120, 0.16);
-  color: #7d1f3c;
+  color: var(--qv-accent);
   box-shadow:
     inset 0 0 0 1px rgba(214, 90, 120, 0.34),
     0 10px 20px -13px rgba(214, 90, 120, 0.62);
@@ -1884,7 +1885,7 @@ textarea {
 .quick-actions .details-wish[aria-pressed="true"] {
   border-color: rgba(214, 90, 120, 0.7);
   background: rgba(214, 90, 120, 0.18);
-  color: #7d1f3c;
+  color: var(--qv-accent);
   box-shadow: inset 0 0 0 1px rgba(214, 90, 120, 0.35);
 }
 .quick-actions .details-wish[aria-pressed="true"]:hover {
