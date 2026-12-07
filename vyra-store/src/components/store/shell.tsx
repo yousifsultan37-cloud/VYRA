@@ -62,15 +62,41 @@ export function Logo() {
       <span className="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" fill="none">
           <defs>
-            <linearGradient id={gid} x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#F2AEC0" />
-              <stop offset="0.45" stopColor="#D65A78" />
-              <stop offset="1" stopColor="#A23950" />
+            {/* Metallic rose/burgundy face: specular top-left, deep centre, rim light. */}
+            <linearGradient id={gid} x1="5" y1="4" x2="27" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#FBD7E1" />
+              <stop offset="0.26" stopColor="#E47791" />
+              <stop offset="0.52" stopColor="#B8455F" />
+              <stop offset="0.78" stopColor="#8E2F45" />
+              <stop offset="1" stopColor="#C9586F" />
+            </linearGradient>
+            {/* Edge highlight along the top edges, falling off toward the centre. */}
+            <linearGradient
+              id={`${gid}-edge`}
+              x1="4"
+              y1="6"
+              x2="28"
+              y2="6"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.7" />
+              <stop offset="0.5" stopColor="#FFFFFF" stopOpacity="0.06" />
+              <stop offset="1" stopColor="#FFFFFF" stopOpacity="0.7" />
             </linearGradient>
           </defs>
-          <path d="M3.8 5.2H11.6L16 26.2L11.6 5.2Z" fill={`url(#${gid})`} />
-          <path d="M28.2 5.2H20.4L16 26.2L20.4 5.2Z" fill={`url(#${gid})`} />
-          <path d="M16 6.3L18.3 8.6L16 10.9L13.7 8.6Z" fill="#F5EDEF" opacity="0.9" />
+          {/* Extruded back faces give the emblem quiet, tactile depth. */}
+          <path d="M4.6 6.1H12.4L16.7 26.7L12.4 6.1Z" fill="#4A1826" />
+          <path d="M28.8 6.1H21L16.7 26.7L21 6.1Z" fill="#4A1826" />
+          {/* Faces */}
+          <path d="M3.9 5.2H11.7L16 25.8L11.7 5.2Z" fill={`url(#${gid})`} />
+          <path d="M28.1 5.2H20.3L16 25.8L20.3 5.2Z" fill={`url(#${gid})`} />
+          {/* Top edge highlights */}
+          <path d="M4.8 5.2H11.3V6.2H4.8Z" fill={`url(#${gid}-edge)`} />
+          <path d="M20.7 5.2H27.2V6.2H20.7Z" fill={`url(#${gid}-edge)`} />
+          {/* Faceted gem at the heart of the V */}
+          <path d="M16 6.3L18.2 8.6L16 10.9L13.8 8.6Z" fill="#F7DCE4" />
+          <path d="M13.8 8.6H18.2L16 10.9Z" fill="#C9586F" />
+          <path d="M15.9 6.7L17.3 8.1L15.9 8.1Z" fill="#FFFFFF" opacity="0.85" />
         </svg>
       </span>
       <span className="brand-wordmark">VYRA</span>
@@ -278,7 +304,13 @@ function Header() {
         </nav>
         <div className="nav-actions">
           <SearchBox />
-          <Button variant="ghost" size="icon" asChild className="icon-control" title="Wishlist">
+          <Button
+            variant="ghost"
+            size="icon"
+            asChild
+            className="icon-control icon-wishlist"
+            title="Wishlist"
+          >
             <Link to="/wishlist" aria-label={`Wishlist, ${store.wishlist.length} items`}>
               <FontAwesomeIcon icon={faHeart} />
               {store.wishlist.length > 0 && <span className="count">{store.wishlist.length}</span>}
@@ -288,7 +320,7 @@ function Header() {
             variant="ghost"
             size="icon"
             asChild
-            className="icon-control"
+            className="icon-control icon-cart"
             title="Shopping cart"
           >
             <Link
@@ -302,7 +334,13 @@ function Header() {
             </Link>
           </Button>
           <span className="h-5 border-l border-border mx-1" />
-          <Button variant="ghost" size="icon" asChild className="login-control" title="Sign in">
+          <Button
+            variant="ghost"
+            size="icon"
+            asChild
+            className="icon-control login-control icon-account"
+            title="Sign in"
+          >
             <Link to="/login" aria-label="Sign in">
               <FontAwesomeIcon icon={faUser} />
             </Link>
@@ -310,6 +348,7 @@ function Header() {
           <Button
             variant="ghost"
             size="icon"
+            className="icon-control icon-theme"
             title={store.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
             aria-label={store.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
             onClick={store.toggleTheme}

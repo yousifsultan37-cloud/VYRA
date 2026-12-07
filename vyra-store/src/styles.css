@@ -34,21 +34,21 @@
   --radius-xl: 8px;
 }
 :root {
-  --background: #120D10;
-  --foreground: #F5EDEF;
-  --primary: #D65A78;
-  --primary-hover: #E47791;
-  --primary-foreground: #F5EDEF;
+  --background: #120d10;
+  --foreground: #f5edef;
+  --primary: #d65a78;
+  --primary-hover: #e47791;
+  --primary-foreground: #f5edef;
   --secondary: #271820;
-  --muted: #1E1319;
-  --muted-foreground: #BDAAB0;
-  --accent: #E47791;
-  --rose: #D65A78;
+  --muted: #1e1319;
+  --muted-foreground: #bdaab0;
+  --accent: #e47791;
+  --rose: #d65a78;
   --card: #271820;
   --border: rgba(245, 237, 239, 0.12);
   --destructive: oklch(0.63 0.22 25);
-  --cinematic: #F5EDEF;
-  --cinematic-muted: #BDAAB0;
+  --cinematic: #f5edef;
+  --cinematic-muted: #bdaab0;
   --overlay: rgba(18, 13, 16, 0.8);
   --shadow-elegant: 0 20px 50px rgba(8, 4, 7, 0.55);
   --hero-shade:
@@ -58,15 +58,13 @@
       rgba(18, 13, 16, 0.78) 30%,
       rgba(18, 13, 16, 0.16) 72%
     ),
-    linear-gradient(0deg, #120D10 0%, transparent 27%);
+    linear-gradient(0deg, #120d10 0%, transparent 27%);
   --glass: rgba(39, 24, 32, 0.9);
   /* Navbar scrolled glass. Scoped tokens so the shared --glass used by the
      mobile menu, cart drawer and quick view is left untouched. */
   --nav-glass: rgba(31, 19, 26, 0.66);
   --nav-glass-border: rgba(245, 237, 239, 0.16);
-  --nav-glass-shadow:
-    0 18px 45px rgba(8, 4, 7, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --nav-glass-shadow: 0 18px 45px rgba(8, 4, 7, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07);
   --card-glow: rgba(228, 119, 145, 0.16);
   --card-edge: rgba(228, 119, 145, 0.45);
 }
@@ -89,9 +87,7 @@
   --glass: oklch(0.983 0.009 350 / 0.9);
   --nav-glass: oklch(0.99 0.006 350 / 0.74);
   --nav-glass-border: oklch(0.4 0.05 350 / 0.14);
-  --nav-glass-shadow:
-    0 16px 40px oklch(0.35 0.05 345 / 0.12),
-    inset 0 1px 0 oklch(1 0 0 / 0.6);
+  --nav-glass-shadow: 0 16px 40px oklch(0.35 0.05 345 / 0.12), inset 0 1px 0 oklch(1 0 0 / 0.6);
   --hero-shade:
     linear-gradient(
       90deg,
@@ -232,39 +228,50 @@ textarea {
   outline: 2px solid var(--primary);
   outline-offset: 4px;
 }
-/* Monogram: a geometric V with a floating gem, filled with a rose/burgundy
-   metallic gradient. The wrapper clips a restrained light sweep on hover so
-   the reflection stays on the mark instead of the wordmark. */
+/* Signature emblem: a geometric V with a faceted gem, given subtle 3D depth
+   (an extruded back face + a metallic rose/burgundy gradient + an edge
+   highlight). The wrapper clips the light sweep and carries the perspective
+   response, so the wordmark itself is never touched. */
 .brand-mark {
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
   border-radius: 6px;
   overflow: hidden;
+  /* Depth is applied to the wrapper so it renders outside the sheen clip. */
+  filter: drop-shadow(0 1px 1px rgba(8, 4, 7, 0.5));
+  transform: perspective(420px) rotateY(0deg) rotateX(0deg) translateZ(0);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.5s ease;
 }
 .brand-mark svg {
   display: block;
   width: 28px;
   height: 28px;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .brand-mark::after {
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   background: linear-gradient(
     115deg,
-    transparent 42%,
-    rgba(255, 255, 255, 0.42) 50%,
-    transparent 58%
+    transparent 40%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 60%
   );
   transform: translateX(-140%);
   opacity: 0;
   pointer-events: none;
 }
-.brand:hover .brand-mark svg,
-.brand:focus-visible .brand-mark svg {
-  transform: scale(1.06);
+/* The most distinctive hover in the navbar: the emblem tilts in perspective
+   while a light reflection sweeps across it and the metal brightens slightly.
+   Deliberately stronger than the search / nav icon reveals, never loud. */
+.brand:hover .brand-mark,
+.brand:focus-visible .brand-mark {
+  transform: perspective(420px) rotateY(-14deg) rotateX(6deg) translateZ(6px);
+  filter: drop-shadow(0 3px 7px rgba(8, 4, 7, 0.55)) brightness(1.12) saturate(1.06);
 }
 .brand:hover .brand-mark::after,
 .brand:focus-visible .brand-mark::after {
@@ -278,6 +285,12 @@ textarea {
   100% {
     opacity: 0;
     transform: translateX(140%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand:hover .brand-mark,
+  .brand:focus-visible .brand-mark {
+    transform: none;
   }
 }
 .brand .brand-wordmark {
@@ -729,8 +742,72 @@ textarea {
   display: grid;
   place-items: center;
 }
-.icon-control {
+/* Right-side action icons (wishlist, cart, account, theme) share the search
+   toggle's system — same 40px box, radius, glass hover and 0.28s easing — but
+   each icon keeps a small, purpose-appropriate variation. */
+.nav-actions .icon-control {
   position: relative;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 16px;
+  transition:
+    color 0.28s ease,
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    transform 0.28s ease;
+}
+.nav-actions .icon-control svg {
+  transition: transform 0.28s ease;
+}
+.nav-actions .icon-control:hover,
+.nav-actions .icon-control:focus-visible {
+  color: var(--foreground);
+  background-color: rgba(214, 90, 120, 0.16);
+  border-color: rgba(214, 90, 120, 0.42);
+  box-shadow:
+    0 10px 22px rgba(214, 90, 120, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transform: translateY(-3px);
+}
+/* Wishlist: the heart swells, as if it fills. */
+.nav-actions .icon-wishlist:hover svg,
+.nav-actions .icon-wishlist:focus-visible svg {
+  transform: scale(1.16);
+}
+/* Cart: the bag lifts, ready to receive. */
+.nav-actions .icon-cart:hover svg,
+.nav-actions .icon-cart:focus-visible svg {
+  transform: translateY(-2px);
+}
+/* Account: a soft rise with a slight settle. */
+.nav-actions .icon-account:hover svg,
+.nav-actions .icon-account:focus-visible svg {
+  transform: translateY(-1px) scale(1.08);
+}
+/* Theme: the glyph brightens and gains a soft inner light ring. */
+.nav-actions .icon-theme:hover svg,
+.nav-actions .icon-theme:focus-visible svg {
+  transform: scale(1.1);
+}
+.nav-actions .icon-theme::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+.nav-actions .icon-theme:hover::after,
+.nav-actions .icon-theme:focus-visible::after {
+  opacity: 1;
 }
 /* Adaptive navbar foreground for the transparent top state over the Home Hero.
    The Home Hero already flags bright artwork with data-contrast="dark" on its
@@ -757,33 +834,72 @@ textarea {
 :root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) {
   color: #281620;
 }
-:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .desktop-nav a.active {
+:root:has(.hero[data-contrast="dark"])
+  .site-header:not(.scrolled):not(.inner)
+  .desktop-nav
+  a.active {
   color: #281620;
 }
-:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .desktop-nav a.nav-platform {
+:root:has(.hero[data-contrast="dark"])
+  .site-header:not(.scrolled):not(.inner)
+  .desktop-nav
+  a.nav-platform {
   color: rgba(40, 22, 32, 0.72);
 }
-:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .desktop-nav a.nav-platform:hover,
-:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .desktop-nav a.nav-platform:focus-visible,
-:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .desktop-nav a.nav-platform.active {
+:root:has(.hero[data-contrast="dark"])
+  .site-header:not(.scrolled):not(.inner)
+  .desktop-nav
+  a.nav-platform:hover,
+:root:has(.hero[data-contrast="dark"])
+  .site-header:not(.scrolled):not(.inner)
+  .desktop-nav
+  a.nav-platform:focus-visible,
+:root:has(.hero[data-contrast="dark"])
+  .site-header:not(.scrolled):not(.inner)
+  .desktop-nav
+  a.nav-platform.active {
   color: #281620;
 }
 :root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-toggle {
   color: rgba(40, 22, 32, 0.72);
 }
 :root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-toggle:hover,
-:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-toggle:focus-visible {
+:root:has(.hero[data-contrast="dark"])
+  .site-header:not(.scrolled):not(.inner)
+  .search-toggle:focus-visible {
   color: #281620;
 }
 :root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-expand {
   border-color: rgba(40, 22, 32, 0.32);
   background: rgba(255, 255, 255, 0.24);
 }
-:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-expand input {
+:root:has(.hero[data-contrast="dark"])
+  .site-header:not(.scrolled):not(.inner)
+  .search-expand
+  input {
   color: #281620;
 }
-:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-expand input::placeholder {
+:root:has(.hero[data-contrast="dark"])
+  .site-header:not(.scrolled):not(.inner)
+  .search-expand
+  input::placeholder {
   color: rgba(40, 22, 32, 0.55);
+}
+:root:has(.hero[data-contrast="dark"])
+  .site-header:not(.scrolled):not(.inner)
+  .nav-actions
+  .icon-control {
+  color: rgba(40, 22, 32, 0.72);
+}
+:root:has(.hero[data-contrast="dark"])
+  .site-header:not(.scrolled):not(.inner)
+  .nav-actions
+  .icon-control:hover,
+:root:has(.hero[data-contrast="dark"])
+  .site-header:not(.scrolled):not(.inner)
+  .nav-actions
+  .icon-control:focus-visible {
+  color: #281620;
 }
 /* Respect reduced-motion: apply the scrolled/top states instantly. Placed after
    the header transition rules so it wins at equal specificity. */
@@ -1085,7 +1201,8 @@ textarea {
   background: var(--card);
   overflow: hidden;
   transform-style: preserve-3d;
-  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(0);
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))
+    translateY(0);
   transition:
     transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.28s ease,
@@ -1108,7 +1225,8 @@ textarea {
   z-index: 2;
 }
 .game-card:hover {
-  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-6px);
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))
+    translateY(-6px);
   border-color: var(--card-edge);
   box-shadow: var(--shadow-elegant);
   /* Promote to a compositor layer only while the tilt interaction is active, instead of
@@ -1184,25 +1302,25 @@ textarea {
 }
 .card-badge.badge-new {
   background: rgba(214, 90, 120, 0.94);
-  color: #F5EDEF;
+  color: #f5edef;
   border: 1px solid rgba(255, 255, 255, 0.25);
 }
 .card-badge.badge-best {
   background: rgba(18, 13, 16, 0.88);
-  color: #F5EDEF;
+  color: #f5edef;
   border: 1px solid rgba(228, 119, 145, 0.6);
 }
 .card-badge.badge-best svg {
-  color: #E47791;
+  color: #e47791;
 }
 :root[data-theme="light"] .card-badge.badge-best {
   background: rgba(34, 21, 28, 0.9);
-  color: #FFFFFF;
+  color: #ffffff;
   border: 1px solid rgba(214, 90, 120, 0.55);
 }
 .card-badge.badge-sale {
   background: rgba(39, 24, 32, 0.9);
-  color: #E47791;
+  color: #e47791;
   border: 1px solid rgba(228, 119, 145, 0.4);
 }
 :root[data-theme="light"] .card-badge.badge-sale {
@@ -1221,21 +1339,24 @@ textarea {
   top: 8px;
   z-index: 3;
   background: var(--overlay) !important;
-  color: #D65A78 !important;
+  color: #d65a78 !important;
   border: 1px solid var(--border);
-  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
 }
 .card-wish:hover {
   transform: scale(1.06);
   border-color: var(--card-edge);
 }
 .card-wish.saved svg {
-  fill: #D65A78;
-  color: #D65A78;
+  fill: #d65a78;
+  color: #d65a78;
 }
 .wish-heart {
-  color: #D65A78;
-  fill: #D65A78;
+  color: #d65a78;
+  fill: #d65a78;
 }
 .quick-action {
   position: absolute;
@@ -1244,7 +1365,9 @@ textarea {
   z-index: 3;
   transform: translateX(-50%) translateY(4px);
   opacity: 0;
-  transition: opacity 0.22s ease, transform 0.22s ease;
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
   background: var(--glass) !important;
   border: 1px solid var(--border);
 }
@@ -1655,14 +1778,14 @@ textarea {
 .details-hero {
   position: relative;
   overflow: hidden;
-  background: #120D10;
+  background: #120d10;
   color: var(--cinematic);
   --foreground: var(--cinematic);
   --muted-foreground: var(--cinematic-muted);
   --border: rgba(245, 237, 239, 0.16);
 }
 :root[data-theme="light"] .details-hero {
-  background: #F5EDEF;
+  background: #f5edef;
 }
 .details-hero-bg {
   position: absolute;
@@ -1739,18 +1862,14 @@ textarea {
 }
 .details-info {
   padding: 32px 34px;
-  background: linear-gradient(
-    180deg,
-    rgba(18, 13, 16, 0.30) 0%,
-    rgba(18, 13, 16, 0.72) 100%
-  );
+  background: linear-gradient(180deg, rgba(18, 13, 16, 0.3) 0%, rgba(18, 13, 16, 0.72) 100%);
   backdrop-filter: blur(32px) saturate(135%);
   -webkit-backdrop-filter: blur(32px) saturate(135%);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 18px;
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
   text-shadow: 0 1px 4px rgba(18, 13, 16, 0.38);
 }
 .details-info .card-rating {
@@ -1995,7 +2114,6 @@ textarea {
   .details-info {
     padding: 26px;
   }
-  
 }
 @media (max-width: 760px) {
   .container-store {
@@ -2018,6 +2136,7 @@ textarea {
   }
   .brand svg {
     width: 24px;
+    height: 24px;
   }
   .desktop-nav,
   .login-control {
@@ -2031,6 +2150,9 @@ textarea {
   }
   .nav-actions .icon-control {
     width: 32px;
+    height: 32px;
+    font-size: 15px;
+    border-radius: 10px;
   }
   .hero {
     height: 700px;
