@@ -63,62 +63,55 @@ export function Logo() {
         <svg viewBox="0 0 32 32" fill="none">
           <defs>
             {/* Metallic rose/burgundy face: specular top-left, deep centre, rim light. */}
-            <linearGradient id={gid} x1="5" y1="4" x2="27" y2="29" gradientUnits="userSpaceOnUse">
+            <linearGradient id={gid} x1="4" y1="5" x2="28" y2="27" gradientUnits="userSpaceOnUse">
               <stop offset="0" stopColor="#FBD7E1" />
-              <stop offset="0.28" stopColor="#E47791" />
-              <stop offset="0.55" stopColor="#B8455F" />
-              <stop offset="0.8" stopColor="#8E2F45" />
-              <stop offset="1" stopColor="#C9586F" />
+              <stop offset="0.3" stopColor="#E47791" />
+              <stop offset="0.6" stopColor="#B8455F" />
+              <stop offset="1" stopColor="#8E2F45" />
             </linearGradient>
-            {/* Edge highlight along the shoulder edges, falling off toward the centre. */}
+            {/* Gem highlight for the diamond nestled in the notch. */}
+            <linearGradient
+              id={`${gid}-gem`}
+              x1="13.3"
+              y1="5.5"
+              x2="18.7"
+              y2="11.8"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0" stopColor="#FFFFFF" />
+              <stop offset="1" stopColor="#F2C6D2" />
+            </linearGradient>
+            {/* Refined edge highlight along the symbol's shoulder edges. */}
             <linearGradient
               id={`${gid}-edge`}
-              x1="5"
+              x1="3.5"
               y1="5"
-              x2="27"
+              x2="28.5"
               y2="5"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.85" />
-              <stop offset="0.5" stopColor="#FFFFFF" stopOpacity="0.08" />
-              <stop offset="1" stopColor="#FFFFFF" stopOpacity="0.7" />
+              <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.9" />
+              <stop offset="0.5" stopColor="#FFFFFF" stopOpacity="0.1" />
+              <stop offset="1" stopColor="#FFFFFF" stopOpacity="0.75" />
             </linearGradient>
           </defs>
-          {/* Extruded body: the emblem's depth, cast down-right away from the light. */}
+          {/* Original VYRA V symbol — the exact geometry, restored and untouched.
+              Only the metallic face + hairline edge highlight are applied. */}
           <path
-            d="M5.3 8.3L7.3 6.5H12.9L16.9 22.3L20.9 6.5H26.5L28.5 8.3L16.9 28.9Z"
-            fill="#3E1521"
-          />
-          {/* A chamfered, bevelled V — bolder shoulders and a deeper notch than the
-              original mark, so the silhouette reads as a new emblem. */}
-          <path d="M4.4 6.8L6.4 5H12L16 20.8L20 5H25.6L27.6 6.8L16 27.4Z" fill={`url(#${gid})`} />
-          {/* Directional shading: the right arm turns away from the light. */}
-          <path d="M20 5H25.6L27.6 6.8L16 27.4Z" fill="#3E1521" opacity="0.22" />
-          {/* Lit shoulder edges */}
-          <path
-            d="M6.4 5H12"
+            d="M3.5 5.5H10.2L16 19.5L12.7 26.5L3.5 5.5Z"
+            fill={`url(#${gid})`}
             stroke={`url(#${gid}-edge)`}
-            strokeWidth="0.9"
-            strokeLinecap="round"
-          />
-          <path
-            d="M20 5H25.6"
-            stroke={`url(#${gid}-edge)`}
-            strokeWidth="0.9"
-            strokeLinecap="round"
-          />
-          {/* Bevel tracing the notch */}
-          <path
-            d="M12 5L16 20.8L20 5"
-            stroke="#F7DCE4"
-            strokeOpacity="0.4"
-            strokeWidth="0.7"
+            strokeWidth="0.5"
             strokeLinejoin="round"
           />
-          {/* Faceted gem nestled in the notch */}
-          <path d="M16 7.6L18.2 9.9L16 12.2L13.8 9.9Z" fill="#F7DCE4" />
-          <path d="M13.8 9.9H18.2L16 12.2Z" fill="#B8455F" />
-          <path d="M15.8 7.9L17.3 9.4L15.8 9.4Z" fill="#FFFFFF" opacity="0.9" />
+          <path
+            d="M21.8 5.5H28.5L17.6 26.5H14.4L21.8 5.5Z"
+            fill={`url(#${gid})`}
+            stroke={`url(#${gid}-edge)`}
+            strokeWidth="0.5"
+            strokeLinejoin="round"
+          />
+          <path d="M13.3 5.5H18.7L16 11.8L13.3 5.5Z" fill={`url(#${gid}-gem)`} opacity="0.72" />
         </svg>
       </span>
       <span className="brand-wordmark">VYRA</span>
