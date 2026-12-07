@@ -2049,6 +2049,32 @@ textarea {
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--cinematic);
+  transition:
+    color 0.28s ease,
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    transform 0.28s ease;
+}
+/* Back-to-games hover mirrors the Navbar nav-platform interaction (rose tint,
+   border, lift, glow, icon nudge) while keeping this link's cinematic colour so
+   it stays legible on the dark hero overlay. Scoped to the hero link only. */
+.details-hero-content .section-link svg {
+  transition: transform 0.28s ease;
+}
+.details-hero-content .section-link:hover,
+.details-hero-content .section-link:focus-visible {
+  color: var(--cinematic);
+  background-color: rgba(214, 90, 120, 0.22);
+  border-color: rgba(214, 90, 120, 0.5);
+  box-shadow:
+    0 10px 22px rgba(214, 90, 120, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transform: translateY(-3px);
+}
+.details-hero-content .section-link:hover svg,
+.details-hero-content .section-link:focus-visible svg {
+  transform: translateX(-2px);
 }
 .details-layout {
   display: grid;
@@ -2175,12 +2201,32 @@ textarea {
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.06);
   transition:
-    background 0.2s ease,
-    border-color 0.2s ease;
+    background 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    transform 0.28s ease;
 }
-.details-info .details-wish:hover {
+/* Hover mirrors the Navbar nav-platform interaction (rose tint, rose edge, a
+   small lift and a soft rose glow); the heart echoes the icon nudge. Scoped to
+   the hero wishlist control only. */
+.details-info .details-wish:hover,
+.details-info .details-wish:focus-visible {
   border-color: rgba(214, 90, 120, 0.55);
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(214, 90, 120, 0.2);
+  box-shadow:
+    0 10px 22px rgba(214, 90, 120, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transform: translateY(-3px);
+}
+.details-info .details-wish:active {
+  transform: translateY(-1px);
+}
+.details-info .details-wish .wish-heart {
+  transition: transform 0.28s ease;
+}
+.details-info .details-wish:hover .wish-heart,
+.details-info .details-wish:focus-visible .wish-heart {
+  transform: scale(1.12);
 }
 .details-meta {
   display: grid;

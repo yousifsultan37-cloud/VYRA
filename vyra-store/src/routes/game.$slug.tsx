@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowLeft, faStar } from "@fortawesome/free-solid-svg-icons";
+import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { games, pageHead } from "@/data/catalog";
 import { GameAbout, GameImage, GameSection, ProductActions } from "@/components/store/game-card";
 import { Button } from "@/components/ui/button";
@@ -63,11 +63,6 @@ function Page() {
                 {game.category} · {game.isNew ? "New release" : "A world worth exploring"}
               </span>
               <h1>{game.title}</h1>
-              <div className="card-rating">
-                <FontAwesomeIcon icon={faStar} />
-                <strong>{game.rating.toFixed(1)}</strong>
-                <span>({game.reviewCount.toLocaleString()} sample reviews)</span>
-              </div>
               <ProductActions game={game} />
               <div className="details-meta">
                 <p className="details-release">
@@ -81,17 +76,6 @@ function Page() {
                         year: "numeric",
                       })}`}
                 </p>
-                {(game.developer || game.publisher || game.ageRating) && (
-                  <p className="details-release">
-                    {[
-                      game.developer ? `Developer: ${game.developer}` : null,
-                      game.publisher ? `Publisher: ${game.publisher}` : null,
-                      game.ageRating ? `Rating: ${game.ageRating}` : null,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </p>
-                )}
               </div>
             </div>
           </div>
