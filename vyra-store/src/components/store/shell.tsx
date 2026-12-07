@@ -63,40 +63,62 @@ export function Logo() {
         <svg viewBox="0 0 32 32" fill="none">
           <defs>
             {/* Metallic rose/burgundy face: specular top-left, deep centre, rim light. */}
-            <linearGradient id={gid} x1="5" y1="4" x2="27" y2="28" gradientUnits="userSpaceOnUse">
+            <linearGradient id={gid} x1="5" y1="4" x2="27" y2="29" gradientUnits="userSpaceOnUse">
               <stop offset="0" stopColor="#FBD7E1" />
-              <stop offset="0.26" stopColor="#E47791" />
-              <stop offset="0.52" stopColor="#B8455F" />
-              <stop offset="0.78" stopColor="#8E2F45" />
+              <stop offset="0.28" stopColor="#E47791" />
+              <stop offset="0.55" stopColor="#B8455F" />
+              <stop offset="0.8" stopColor="#8E2F45" />
               <stop offset="1" stopColor="#C9586F" />
             </linearGradient>
-            {/* Edge highlight along the top edges, falling off toward the centre. */}
+            {/* Edge highlight along the shoulder edges, falling off toward the centre. */}
             <linearGradient
               id={`${gid}-edge`}
-              x1="4"
-              y1="6"
-              x2="28"
-              y2="6"
+              x1="5"
+              y1="5"
+              x2="27"
+              y2="5"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.7" />
-              <stop offset="0.5" stopColor="#FFFFFF" stopOpacity="0.06" />
+              <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.85" />
+              <stop offset="0.5" stopColor="#FFFFFF" stopOpacity="0.08" />
               <stop offset="1" stopColor="#FFFFFF" stopOpacity="0.7" />
             </linearGradient>
           </defs>
-          {/* Extruded back faces give the emblem quiet, tactile depth. */}
-          <path d="M4.6 6.1H12.4L16.7 26.7L12.4 6.1Z" fill="#4A1826" />
-          <path d="M28.8 6.1H21L16.7 26.7L21 6.1Z" fill="#4A1826" />
-          {/* Faces */}
-          <path d="M3.9 5.2H11.7L16 25.8L11.7 5.2Z" fill={`url(#${gid})`} />
-          <path d="M28.1 5.2H20.3L16 25.8L20.3 5.2Z" fill={`url(#${gid})`} />
-          {/* Top edge highlights */}
-          <path d="M4.8 5.2H11.3V6.2H4.8Z" fill={`url(#${gid}-edge)`} />
-          <path d="M20.7 5.2H27.2V6.2H20.7Z" fill={`url(#${gid}-edge)`} />
-          {/* Faceted gem at the heart of the V */}
-          <path d="M16 6.3L18.2 8.6L16 10.9L13.8 8.6Z" fill="#F7DCE4" />
-          <path d="M13.8 8.6H18.2L16 10.9Z" fill="#C9586F" />
-          <path d="M15.9 6.7L17.3 8.1L15.9 8.1Z" fill="#FFFFFF" opacity="0.85" />
+          {/* Extruded body: the emblem's depth, cast down-right away from the light. */}
+          <path
+            d="M5.3 8.3L7.3 6.5H12.9L16.9 22.3L20.9 6.5H26.5L28.5 8.3L16.9 28.9Z"
+            fill="#3E1521"
+          />
+          {/* A chamfered, bevelled V — bolder shoulders and a deeper notch than the
+              original mark, so the silhouette reads as a new emblem. */}
+          <path d="M4.4 6.8L6.4 5H12L16 20.8L20 5H25.6L27.6 6.8L16 27.4Z" fill={`url(#${gid})`} />
+          {/* Directional shading: the right arm turns away from the light. */}
+          <path d="M20 5H25.6L27.6 6.8L16 27.4Z" fill="#3E1521" opacity="0.22" />
+          {/* Lit shoulder edges */}
+          <path
+            d="M6.4 5H12"
+            stroke={`url(#${gid}-edge)`}
+            strokeWidth="0.9"
+            strokeLinecap="round"
+          />
+          <path
+            d="M20 5H25.6"
+            stroke={`url(#${gid}-edge)`}
+            strokeWidth="0.9"
+            strokeLinecap="round"
+          />
+          {/* Bevel tracing the notch */}
+          <path
+            d="M12 5L16 20.8L20 5"
+            stroke="#F7DCE4"
+            strokeOpacity="0.4"
+            strokeWidth="0.7"
+            strokeLinejoin="round"
+          />
+          {/* Faceted gem nestled in the notch */}
+          <path d="M16 7.6L18.2 9.9L16 12.2L13.8 9.9Z" fill="#F7DCE4" />
+          <path d="M13.8 9.9H18.2L16 12.2Z" fill="#B8455F" />
+          <path d="M15.8 7.9L17.3 9.4L15.8 9.4Z" fill="#FFFFFF" opacity="0.9" />
         </svg>
       </span>
       <span className="brand-wordmark">VYRA</span>
@@ -304,25 +326,16 @@ function Header() {
         </nav>
         <div className="nav-actions">
           <SearchBox />
-          <Button
-            variant="ghost"
-            size="icon"
-            asChild
-            className="icon-control icon-wishlist"
-            title="Wishlist"
-          >
+          <Button variant="ghost" size="icon" asChild className="icon-control icon-wishlist">
             <Link to="/wishlist" aria-label={`Wishlist, ${store.wishlist.length} items`}>
               <FontAwesomeIcon icon={faHeart} />
               {store.wishlist.length > 0 && <span className="count">{store.wishlist.length}</span>}
+              <span className="nav-tip" aria-hidden="true">
+                Wishlist
+              </span>
             </Link>
           </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            asChild
-            className="icon-control icon-cart"
-            title="Shopping cart"
-          >
+          <Button variant="ghost" size="icon" asChild className="icon-control icon-cart">
             <Link
               to="/cart"
               aria-label={`Shopping cart, ${store.cart.reduce((n, i) => n + i.quantity, 0)} items`}
@@ -331,6 +344,9 @@ function Header() {
               {store.cart.length > 0 && (
                 <span className="count">{store.cart.reduce((n, i) => n + i.quantity, 0)}</span>
               )}
+              <span className="nav-tip" aria-hidden="true">
+                Shopping cart
+              </span>
             </Link>
           </Button>
           <span className="h-5 border-l border-border mx-1" />
@@ -339,21 +355,25 @@ function Header() {
             size="icon"
             asChild
             className="icon-control login-control icon-account"
-            title="Sign in"
           >
             <Link to="/login" aria-label="Sign in">
               <FontAwesomeIcon icon={faUser} />
+              <span className="nav-tip" aria-hidden="true">
+                Sign in
+              </span>
             </Link>
           </Button>
           <Button
             variant="ghost"
             size="icon"
             className="icon-control icon-theme"
-            title={store.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
             aria-label={store.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
             onClick={store.toggleTheme}
           >
             <FontAwesomeIcon icon={store.theme === "dark" ? faSun : faMoon} />
+            <span className="nav-tip" aria-hidden="true">
+              {store.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            </span>
           </Button>
           <Button
             variant="ghost"

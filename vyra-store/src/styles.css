@@ -809,6 +809,53 @@ textarea {
 .nav-actions .icon-theme:focus-visible::after {
   opacity: 1;
 }
+/* Premium tooltip for the four right-side action icons. Reuses the shared
+   .nav-tip element (the same custom tooltip the platform / Offers / Contact
+   icons use) instead of the native, uncustomisable title attribute. It is a
+   dark translucent burgundy surface with a soft blur and hairline border, so
+   it reads consistently over both the transparent and the glass navbar states.
+   Absolutely positioned and outside any clipping container, so it is never
+   trimmed by the navbar; pointer-events: none keeps the icons clickable. */
+.nav-actions .icon-control .nav-tip {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translate(-50%, -6px);
+  padding: 7px 12px;
+  border-radius: 9px;
+  background: rgba(33, 19, 26, 0.82);
+  color: #ffffff;
+  border: 1px solid rgba(245, 237, 239, 0.14);
+  box-shadow:
+    0 16px 34px rgba(8, 4, 7, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
+  backdrop-filter: blur(10px) saturate(135%);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 60;
+  /* Leaving hover clears promptly (no delay in the base state). */
+  transition:
+    opacity 0.24s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.24s ease;
+  transition-delay: 0s;
+}
+.nav-actions .icon-control:hover .nav-tip,
+.nav-actions .icon-control:focus-visible .nav-tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  /* Reveal after a short hover delay so the tooltip reads deliberately. */
+  transition-delay: 0.28s;
+}
 /* Adaptive navbar foreground for the transparent top state over the Home Hero.
    The Home Hero already flags bright artwork with data-contrast="dark" on its
    section (its existing per-slide state), so :has() lets the Navbar read that
