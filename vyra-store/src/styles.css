@@ -60,6 +60,13 @@
     ),
     linear-gradient(0deg, #120D10 0%, transparent 27%);
   --glass: rgba(39, 24, 32, 0.9);
+  /* Navbar scrolled glass. Scoped tokens so the shared --glass used by the
+     mobile menu, cart drawer and quick view is left untouched. */
+  --nav-glass: rgba(31, 19, 26, 0.66);
+  --nav-glass-border: rgba(245, 237, 239, 0.16);
+  --nav-glass-shadow:
+    0 18px 45px rgba(8, 4, 7, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
   --card-glow: rgba(228, 119, 145, 0.16);
   --card-edge: rgba(228, 119, 145, 0.45);
 }
@@ -80,6 +87,11 @@
   --cinematic-muted: oklch(0.8 0.016 350);
   --overlay: oklch(0.07 0.015 345 / 0.78);
   --glass: oklch(0.983 0.009 350 / 0.9);
+  --nav-glass: oklch(0.99 0.006 350 / 0.74);
+  --nav-glass-border: oklch(0.4 0.05 350 / 0.14);
+  --nav-glass-shadow:
+    0 16px 40px oklch(0.35 0.05 345 / 0.12),
+    inset 0 1px 0 oklch(1 0 0 / 0.6);
   --hero-shade:
     linear-gradient(
       90deg,
@@ -169,11 +181,14 @@ textarea {
     backdrop-filter 1s cubic-bezier(0.16, 1, 0.3, 1);
   color: var(--cinematic);
   height: 88px;
-  /* Transparent 1px frame + zero-alpha shadow + zero blur so the scrolled
-     glass effect can fade in smoothly instead of snapping on. */
+  /* Transparent 1px frame + zero-alpha shadow (outer depth + inset edge
+     highlight) + zero blur so the scrolled glass effect can fade in smoothly
+     instead of snapping on. Both shadow layers are kept so they interpolate. */
   border: 1px solid transparent;
   border-bottom-color: oklch(0.9 0.01 350 / 0.1);
-  box-shadow: 0 20px 50px rgba(8, 4, 7, 0);
+  box-shadow:
+    0 20px 50px rgba(8, 4, 7, 0),
+    inset 0 1px 0 rgba(255, 255, 255, 0);
   backdrop-filter: blur(0px);
 }
 .site-header.scrolled,
@@ -183,12 +198,15 @@ textarea {
   width: 94%;
   height: 72px;
   max-width: 1420px;
-  border: 1px solid var(--border);
+  /* Premium glass: light, elegant frame with a soft top-edge highlight. */
+  border: 1px solid var(--nav-glass-border);
   border-radius: 8px;
-  background: var(--glass);
+  background: var(--nav-glass);
   color: var(--foreground);
-  backdrop-filter: blur(22px);
-  box-shadow: var(--shadow-elegant);
+  /* Refined, understated blur (never heavy frost); a touch of saturation
+     keeps colours true without a pink or plastic cast. */
+  backdrop-filter: blur(18px) saturate(135%);
+  box-shadow: var(--nav-glass-shadow);
 }
 .header-content {
   height: 100%;
@@ -197,33 +215,77 @@ textarea {
   gap: 36px;
 }
 .brand {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   font-family: var(--font-sans);
   font-weight: 800;
   font-size: 21px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: inherit;
   border-radius: 6px;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-.brand:hover {
-  opacity: 0.92;
+  transition: opacity 0.25s ease;
 }
 .brand:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 4px;
 }
-.brand svg {
-  color: var(--primary);
+/* Monogram: a geometric V with a floating gem, filled with a rose/burgundy
+   metallic gradient. The wrapper clips a restrained light sweep on hover so
+   the reflection stays on the mark instead of the wordmark. */
+.brand-mark {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.brand-mark svg {
+  display: block;
   width: 28px;
   height: 28px;
-  flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 58%
+  );
+  transform: translateX(-140%);
+  opacity: 0;
+  pointer-events: none;
+}
+.brand:hover .brand-mark svg,
+.brand:focus-visible .brand-mark svg {
+  transform: scale(1.06);
+}
+.brand:hover .brand-mark::after,
+.brand:focus-visible .brand-mark::after {
+  animation: brand-sheen 0.9s ease;
+}
+@keyframes brand-sheen {
+  0% {
+    opacity: 0.9;
+    transform: translateX(-140%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(140%);
+  }
 }
 .brand .brand-wordmark {
   line-height: 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin-right: -0.16em;
 }
 .desktop-nav {
   display: flex;
@@ -379,6 +441,14 @@ textarea {
   visibility: visible;
   transform: translate(-50%, 0);
 }
+/* Offers / Contact: same premium treatment, with the tooltip revealed after a
+   short delay so the interaction reads deliberately rather than on-approach. */
+.desktop-nav a.nav-section .nav-tip {
+  transition-delay: 0s;
+}
+.desktop-nav a.nav-section:hover .nav-tip {
+  transition-delay: 0.3s;
+}
 .mobile-platforms {
   display: flex;
   align-items: center;
@@ -390,71 +460,261 @@ textarea {
   align-items: center;
   gap: 7px;
 }
+/* Expandable search: a compact icon button that grows into the input. */
 .search-wrap {
   position: relative;
+  height: 40px;
+  width: 40px;
+  transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.search-field {
+.search-wrap.open {
+  width: clamp(220px, 26vw, 340px);
+}
+.search-toggle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 16px;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    color 0.28s ease,
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    transform 0.28s ease,
+    opacity 0.28s ease;
+}
+/* Restrained light sweep — matches the platform icons' weight, no bounce. */
+.search-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 65%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+.search-toggle:hover::before,
+.search-toggle:focus-visible::before {
+  transform: translateX(130%);
+}
+.search-toggle:hover,
+.search-toggle:focus-visible {
+  color: var(--foreground);
+  background-color: rgba(214, 90, 120, 0.16);
+  border-color: rgba(214, 90, 120, 0.42);
+  box-shadow:
+    0 10px 22px rgba(214, 90, 120, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transform: translateY(-3px);
+}
+.search-wrap.open .search-toggle {
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+}
+.search-expand {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: flex;
   align-items: center;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 8px 12px;
   gap: 8px;
-  background: oklch(0.9 0.01 350 / 0.04);
-  max-width: 210px;
+  width: 100%;
+  height: 40px;
+  padding: 0 8px 0 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
 }
-.search-field input {
-  width: 145px;
+.search-wrap.open .search-expand {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  border-color: var(--border);
+}
+.search-expand:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(214, 90, 120, 0.28);
+}
+.search-expand-icon {
+  width: 15px;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+.search-expand input {
+  flex: 1;
+  min-width: 0;
   background: transparent;
   border: 0;
   outline: none;
-  font-size: 11px;
+  font-size: 13px;
   color: inherit;
 }
-.search-field svg {
-  width: 15px;
-  opacity: 0.6;
+.search-expand input::placeholder {
+  color: var(--muted-foreground);
 }
-/* Keyboard focus indicator for the search field (outline avoids layout shift). */
-.search-field:focus-within {
-  border-color: var(--primary);
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
+.search-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
+.search-close:hover,
+.search-close:focus-visible {
+  color: var(--foreground);
+  background-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+/* Results: a larger, well-structured panel matching the glass navigation. */
 .search-results {
   position: absolute;
   right: 0;
-  top: 46px;
-  width: 340px;
-  border: 1px solid var(--border);
-  background: var(--glass);
-  backdrop-filter: blur(24px);
-  padding: 8px;
-  border-radius: 8px;
+  top: calc(100% + 12px);
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  padding: 10px;
+  border: 1px solid var(--nav-glass-border);
+  border-radius: 12px;
+  background: var(--nav-glass);
+  backdrop-filter: blur(20px) saturate(130%);
   color: var(--foreground);
-  box-shadow: var(--shadow-elegant);
+  box-shadow: var(--nav-glass-shadow);
+  z-index: 60;
 }
 .search-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   width: 100%;
-  height: auto !important;
-  justify-content: flex-start !important;
-  padding: 8px !important;
+  padding: 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
   text-align: left;
-  white-space: normal !important;
+  white-space: normal;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
-.search-result img {
-  width: 36px;
-  height: 48px;
+.search-result + .search-result {
+  margin-top: 4px;
+}
+.search-result:hover,
+.search-result:focus-visible {
+  background-color: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+.search-result:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+.search-result[aria-selected="true"] {
+  background-color: rgba(214, 90, 120, 0.18);
+}
+.search-result-cover {
+  flex-shrink: 0;
+  width: 44px;
+  height: 58px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--secondary);
+}
+.search-result-cover img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 3px;
 }
-.search-result span {
-  font-size: 12px;
+.search-result-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
 }
-.search-result small {
+.search-result-title {
   display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search-result mark {
+  background: transparent;
+  color: var(--primary);
+}
+.search-result-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
   color: var(--muted-foreground);
-  margin-top: 3px;
+}
+.search-result-price {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.search-result-go {
+  width: 12px;
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.search-result:hover .search-result-go,
+.search-result:focus-visible .search-result-go,
+.search-result[aria-selected="true"] .search-result-go {
+  opacity: 1;
+  transform: translateX(0);
+}
+.search-empty {
+  margin: 0;
+  padding: 18px 14px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted-foreground);
 }
 .count {
   position: absolute;
@@ -508,11 +768,21 @@ textarea {
 :root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .desktop-nav a.nav-platform.active {
   color: #281620;
 }
-:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-field {
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-toggle {
+  color: rgba(40, 22, 32, 0.72);
+}
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-toggle:hover,
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-toggle:focus-visible {
+  color: #281620;
+}
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-expand {
   border-color: rgba(40, 22, 32, 0.32);
   background: rgba(255, 255, 255, 0.24);
 }
-:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-field input::placeholder {
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-expand input {
+  color: #281620;
+}
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-expand input::placeholder {
   color: rgba(40, 22, 32, 0.55);
 }
 /* Respect reduced-motion: apply the scrolled/top states instantly. Placed after
@@ -1596,16 +1866,32 @@ textarea {
   flex-direction: column;
   gap: 20px;
 }
+/* Inside the mobile menu the search is always expanded (no toggle needed). */
 .mobile-menu .search-wrap {
   width: 100%;
+  height: 44px;
 }
-.mobile-menu .search-field {
-  max-width: none;
+.mobile-menu .search-toggle {
+  display: none;
+}
+.mobile-menu .search-expand {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  border-color: var(--border);
+}
+.mobile-menu .search-close {
+  display: none;
 }
 .mobile-menu input {
   width: 100%;
 }
 .mobile-menu .search-results {
+  right: auto;
+  left: 0;
   width: 100%;
 }
 .hero-controls {

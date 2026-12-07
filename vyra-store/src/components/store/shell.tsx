@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import * as Dialog from "@radix-ui/react-dialog";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -9,6 +9,7 @@ import {
   faChevronRight,
   faCircleCheck,
   faDesktop,
+  faHeadset,
   faHeart,
   faMagnifyingGlass,
   faMinus,
@@ -16,6 +17,7 @@ import {
   faPlus,
   faStar,
   faSun,
+  faTag,
   faTrashCan,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
@@ -37,11 +39,13 @@ const platforms = [
   { to: "/pc" as const, label: "PC", icon: faDesktop },
 ];
 const nav = [
-  { to: "/offers" as const, label: "Offers" },
-  { to: "/contact" as const, label: "Contact" },
+  { to: "/offers" as const, label: "Offers", icon: faTag },
+  { to: "/contact" as const, label: "Contact", icon: faHeadset },
 ];
 export function Logo() {
   const location = useLocation();
+  // Unique gradient id so the navbar and footer instances never collide.
+  const gid = `vyra-mark-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
     <Link
       to="/"
@@ -55,30 +59,82 @@ export function Logo() {
         }
       }}
     >
-      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M3.5 5.5H10.2L16 19.5L12.7 26.5L3.5 5.5Z" fill="currentColor" />
-        <path d="M21.8 5.5H28.5L17.6 26.5H14.4L21.8 5.5Z" fill="currentColor" />
-        <path d="M13.3 5.5H18.7L16 11.8L13.3 5.5Z" fill="currentColor" opacity="0.72" />
-      </svg>
+      <span className="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <defs>
+            <linearGradient id={gid} x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#F2AEC0" />
+              <stop offset="0.45" stopColor="#D65A78" />
+              <stop offset="1" stopColor="#A23950" />
+            </linearGradient>
+          </defs>
+          <path d="M3.8 5.2H11.6L16 26.2L11.6 5.2Z" fill={`url(#${gid})`} />
+          <path d="M28.2 5.2H20.4L16 26.2L20.4 5.2Z" fill={`url(#${gid})`} />
+          <path d="M16 6.3L18.3 8.6L16 10.9L13.7 8.6Z" fill="#F5EDEF" opacity="0.9" />
+        </svg>
+      </span>
       <span className="brand-wordmark">VYRA</span>
     </Link>
   );
 }
 function SearchBox() {
   const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
   const [focus, setFocus] = useState(false);
   const [active, setActive] = useState(0);
   const store = useStore();
   const uid = useId();
   const listId = `${uid}-suggestions`;
   const optionId = (id: string) => `${uid}-suggestion-${id}`;
+  const inputRef = useRef<HTMLInputElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  // Same algorithm and data source as before — only the presentation changed.
   const results = searchGames(query).slice(0, 5);
   const activeResult = results[active];
+  useEffect(() => {
+    if (open) inputRef.current?.focus();
+  }, [open]);
+  const close = () => {
+    setOpen(false);
+    setFocus(false);
+    setQuery("");
+    setActive(0);
+  };
+  // Emphasise the matched part of the title without altering the underlying data.
+  const highlight = (text: string) => {
+    const term = query.trim();
+    if (!term) return text;
+    const at = text.toLowerCase().indexOf(term.toLowerCase());
+    if (at < 0) return text;
+    return (
+      <>
+        {text.slice(0, at)}
+        <mark>{text.slice(at, at + term.length)}</mark>
+        {text.slice(at + term.length)}
+      </>
+    );
+  };
   return (
-    <div className="search-wrap">
-      <div className="search-field">
-        <FontAwesomeIcon icon={faMagnifyingGlass} />
+    <div className={`search-wrap${open ? " open" : ""}`}>
+      <button
+        ref={toggleRef}
+        type="button"
+        className="search-toggle"
+        aria-label="Search games"
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => setOpen(true)}
+      >
+        <FontAwesomeIcon icon={faMagnifyingGlass} aria-hidden="true" />
+      </button>
+      <div className="search-expand">
+        <FontAwesomeIcon
+          icon={faMagnifyingGlass}
+          className="search-expand-icon"
+          aria-hidden="true"
+        />
         <input
+          ref={inputRef}
           aria-label="Search games"
           placeholder="Search games..."
           value={query}
@@ -104,49 +160,68 @@ function SearchBox() {
               if (!results.length) return;
               setActive((a) => Math.max(a - 1, 0));
             }
-            if (e.key === "Escape") setFocus(false);
+            if (e.key === "Escape") {
+              e.preventDefault();
+              close();
+              toggleRef.current?.focus();
+            }
             if (e.key === "Enter" && activeResult) {
               e.preventDefault();
               e.stopPropagation();
               store.setQuick(activeResult);
-              setFocus(false);
-              setQuery("");
+              close();
             }
           }}
         />
+        <button
+          type="button"
+          className="search-close"
+          aria-label="Close search"
+          onClick={() => {
+            close();
+            toggleRef.current?.focus();
+          }}
+        >
+          <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
+        </button>
       </div>
       {focus && query && (
         <div className="search-results" id={listId} role="listbox">
           {results.length ? (
             results.map((g, i) => (
-              <Button
+              <button
                 key={g.id}
                 id={optionId(g.id)}
+                type="button"
                 role="option"
                 aria-selected={active === i}
-                variant={active === i ? "secondary" : "ghost"}
                 className="search-result"
                 onMouseDown={(e) => e.preventDefault()}
+                onMouseEnter={() => setActive(i)}
                 onClick={() => {
                   store.setQuick(g);
-                  setQuery("");
-                  setFocus(false);
+                  close();
                 }}
               >
-                <GameImage game={g} sizes="36px" />
-                <span>
-                  {g.title}
-                  <small>
-                    {g.platform} · {money(g.price)}
-                  </small>
+                <span className="search-result-cover">
+                  <GameImage game={g} sizes="56px" />
                 </span>
-                <FontAwesomeIcon icon={faChevronRight} className="ml-auto" />
-              </Button>
+                <span className="search-result-body">
+                  <span className="search-result-title">{highlight(g.title)}</span>
+                  <span className="search-result-meta">
+                    <span className="search-result-platform">{g.platform}</span>
+                    <span className="search-result-price">{money(g.price)}</span>
+                  </span>
+                </span>
+                <FontAwesomeIcon
+                  icon={faChevronRight}
+                  className="search-result-go"
+                  aria-hidden="true"
+                />
+              </button>
             ))
           ) : (
-            <p className="p-4 text-xs text-muted-foreground">
-              No games found. Try another title or platform.
-            </p>
+            <p className="search-empty">No games found. Try another title or platform.</p>
           )}
         </div>
       )}
@@ -187,8 +262,17 @@ function Header() {
             </Link>
           ))}
           {nav.map((n) => (
-            <Link key={n.to} to={n.to} activeProps={{ className: "active" }}>
-              {n.label}
+            <Link
+              key={n.to}
+              to={n.to}
+              className="nav-platform nav-section"
+              activeProps={{ className: "active" }}
+              aria-label={n.label}
+            >
+              <FontAwesomeIcon icon={n.icon} aria-hidden="true" />
+              <span className="nav-tip" aria-hidden="true">
+                {n.label}
+              </span>
             </Link>
           ))}
         </nav>
