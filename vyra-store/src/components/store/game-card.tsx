@@ -306,7 +306,7 @@ export function ProductActions({ game }: { game: Game }) {
           </>
         )}
       </div>
-      <div className="flex flex-wrap gap-3">
+      <div className="product-actions flex flex-wrap gap-3">
         <Button variant="cinematic" className="details-buy" onClick={() => store.add(game)}>
           <FontAwesomeIcon icon={faBagShopping} /> Add to cart
         </Button>

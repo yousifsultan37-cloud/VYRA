@@ -489,6 +489,10 @@ function Footer() {
 function StoreOverlays() {
   const store = useStore();
   const [checkout, setCheckout] = useState(false);
+  // Five-star motif for the Quick View score, filled from the real rating value.
+  const quickStars = [0, 1, 2, 3, 4].map((i) =>
+    Math.min(1, Math.max(0, (store.quick?.rating ?? 0) - i)),
+  );
   useEffect(() => {
     if (!store.cartOpen) setCheckout(false);
   }, [store.cartOpen]);
@@ -519,17 +523,24 @@ function StoreOverlays() {
                 <div>
                   <span className="eyebrow">Your next adventure</span>
                   <Dialog.Title>{store.quick.title}</Dialog.Title>
-                  <Dialog.Description>{store.quick.description}</Dialog.Description>
-                  <div className="card-rating">
-                    <FontAwesomeIcon icon={faStar} />
-                    <span>
-                      {store.quick.rating.toFixed(1)} · {store.quick.reviewCount} demo ratings
+                  <Dialog.Description>
+                    {store.quick.shortDescription ?? store.quick.description}
+                  </Dialog.Description>
+                  <div className="card-rating quick-rating">
+                    <span className="quick-rating-score">{store.quick.rating.toFixed(1)}</span>
+                    <span className="quick-rating-stars" aria-hidden="true">
+                      {quickStars.map((opacity, i) => (
+                        <FontAwesomeIcon key={i} icon={faStar} style={{ opacity }} />
+                      ))}
+                    </span>
+                    <span className="quick-rating-meta">
+                      {store.quick.reviewCount} demo ratings
                     </span>
                   </div>
-                  <div className="mt-5">
+                  <div className="mt-5 quick-actions">
                     <ProductActions game={store.quick} />
                   </div>
-                  <Button asChild variant="link" className="mt-5 px-0">
+                  <Button asChild variant="link" className="mt-5 px-0 quick-details-link">
                     <Link
                       to="/game/$slug"
                       params={{ slug: store.quick.slug }}
