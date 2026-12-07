@@ -5,6 +5,10 @@ export interface Game {
   slug: string;
   description: string;
   shortDescription?: string;
+  // Game-specific About copy for the Game Details page. Kept separate from
+  // `description` (page metadata) and `shortDescription` (Quick View) so those
+  // existing consumers are untouched.
+  about: string;
   image: string;
   // Wide landscape promo artwork used only on the Game Details page. Kept separate from
   // `image` so catalogue cards and cart thumbnails keep their portrait/cover treatment.

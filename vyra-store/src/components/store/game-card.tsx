@@ -5,6 +5,8 @@ import {
   faArrowRight,
   faBagShopping,
   faBolt,
+  faChevronDown,
+  faChevronUp,
   faCrown,
   faEye,
   faFire,
@@ -322,5 +324,133 @@ export function ProductActions({ game }: { game: Game }) {
         </Button>
       </div>
     </>
+  );
+}
+/* Formats a release date for the About metadata rows, keeping the same wording
+   rules the hero uses (TBA / plain date). */
+function aboutReleaseDate(game: Game) {
+  if (game.releaseStatus === "Release date TBA" || !/^\d{4}-\d{2}-\d{2}$/.test(game.releaseDate)) {
+    return "Release date TBA";
+  }
+  return new Date(`${game.releaseDate}T12:00:00`).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+/* Game-specific About block for the Game Details page. Renders the description
+   in a spacious left column with a lightweight Read more / Read less control
+   (only shown when the copy actually overflows), the game's metadata in aligned
+   label/value rows, and its category tags as chips. Everything is scoped to
+   `.game-about` so no shared styles change. */
+export function GameAbout({ game }: { game: Game }) {
+  const [expanded, setExpanded] = useState(false);
+  const [canExpand, setCanExpand] = useState(false);
+  const textRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    const el = textRef.current;
+    if (!el) return;
+    const measure = () => {
+      // Only the clamped state can overflow; keep the control once known.
+      if (expanded) return;
+      setCanExpand(el.scrollHeight > el.clientHeight + 1);
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [expanded, game.id, game.about]);
+  if (!game.about) return null;
+  const paragraphId = `about-${game.id}`;
+  const genres = [game.category, ...(game.secondaryCategories ?? [])].join(", ");
+  const rows = [
+    { label: "Developer", value: game.developer },
+    { label: "Publisher", value: game.publisher },
+    { label: "Release Date", value: aboutReleaseDate(game) },
+    { label: "Genre", value: genres },
+  ].filter((row) => Boolean(row.value));
+  // Only surface a rating / review count that actually exists, so unreleased
+  // titles (reviewCount 0) never show a misleading "0" or fabricated figure.
+  const hasRating = Number.isFinite(game.rating) && game.rating > 0;
+  const hasReviewCount = Number.isFinite(game.reviewCount) && game.reviewCount > 0;
+  return (
+    <section className="section container-store game-about">
+      <div className="about-grid">
+        <div className="about-main">
+          <h2>About</h2>
+          <p
+            id={paragraphId}
+            ref={textRef}
+            className={`about-text${expanded ? "" : " is-clamped"}`}
+          >
+            {game.about}
+          </p>
+          {canExpand && (
+            <button
+              type="button"
+              className="about-toggle"
+              aria-expanded={expanded}
+              aria-controls={paragraphId}
+              onClick={() => setExpanded((value) => !value)}
+            >
+              {expanded ? "Read less" : "Read more"}
+              <FontAwesomeIcon icon={expanded ? faChevronUp : faChevronDown} />
+            </button>
+          )}
+        </div>
+        {(hasRating || rows.length > 0) && (
+          <div className="about-side">
+            {hasRating && (
+              <div className="about-rating">
+                <div className="about-rating-value">
+                  <strong>{game.rating.toFixed(1)}</strong>
+                  <span>/ 5</span>
+                </div>
+                <div className="about-rating-detail">
+                  <div
+                    className="about-rating-stars"
+                    role="img"
+                    aria-label={`Rated ${game.rating.toFixed(1)} out of 5`}
+                  >
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <FontAwesomeIcon
+                        key={star}
+                        icon={faStar}
+                        className={star <= Math.round(game.rating) ? undefined : "is-off"}
+                      />
+                    ))}
+                  </div>
+                  {hasReviewCount && (
+                    <span className="about-rating-count">
+                      {game.reviewCount.toLocaleString()} reviews
+                    </span>
+                  )}
+                </div>
+              </div>
+            )}
+            {rows.length > 0 && (
+              <dl className="about-meta">
+                {rows.map((row) => (
+                  <div className="about-meta-row" key={row.label}>
+                    <dt>{row.label}</dt>
+                    <dd>{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        )}
+      </div>
+      {game.tags && game.tags.length > 0 && (
+        <ul className="about-tags" aria-label="Game tags">
+          {game.tags.map((tag) => (
+            <li className="tag" key={tag}>
+              {tag}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }

@@ -25,7 +25,16 @@
     "isTrending": true,
     "isBestSeller": true,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "God of War Ragnarök continues Kratos and Atreus as Fimbulwinter gives way to the prophesied end of the Nine Realms. The action-adventure sequel blends cinematic storytelling with combo-driven combat against Norse gods and monsters. Players travel between distinct realms, solve environmental puzzles, and upgrade weapons and skills.",
+    "developer": "Santa Monica Studio",
+    "publisher": "Sony Interactive Entertainment",
+    "tags": [
+      "Action",
+      "Adventure",
+      "Norse Mythology",
+      "Single Player"
+    ]
   },
   {
     "id": "2651280",
@@ -51,7 +60,16 @@
     "isTrending": true,
     "isBestSeller": true,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Marvel's Spider-Man 2 puts players in control of both Peter Parker and Miles Morales as they defend an expanded New York City. The open-world action game adds symbiote abilities and new gadgets alongside adversaries such as Kraven the Hunter and Venom. Players swing across the city, take on side activities, and switch heroes between missions.",
+    "developer": "Insomniac Games",
+    "publisher": "Sony Interactive Entertainment",
+    "tags": [
+      "Action",
+      "Open World",
+      "Superhero",
+      "Single Player"
+    ]
   },
   {
     "id": "1245620",
@@ -81,7 +99,16 @@
     "isTrending": true,
     "isBestSeller": true,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Elden Ring is an open-world action RPG from FromSoftware, made with worldbuilding contributions from George R. R. Martin. Players explore the Lands Between on horseback, confronting punishing bosses and unravelling a fractured world. It combines Souls-like combat and exploration with a large, seamless landscape.",
+    "developer": "FromSoftware",
+    "publisher": "Bandai Namco Entertainment",
+    "tags": [
+      "Action RPG",
+      "Souls-like",
+      "Open World",
+      "Fantasy"
+    ]
   },
   {
     "id": "1551360",
@@ -110,7 +137,16 @@
     "isTrending": true,
     "isBestSeller": true,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Forza Horizon 5 is an open-world racing game set across a fictionalised Mexico of deserts, jungles, and volcanic highlands. Players join the Horizon Festival, driving hundreds of cars in races, stunts, and free roaming. The game emphasises arcade-style handling, seasonal events, and shared online play.",
+    "developer": "Playground Games",
+    "publisher": "Xbox Game Studios",
+    "tags": [
+      "Racing",
+      "Open World",
+      "Multiplayer",
+      "Arcade"
+    ]
   },
   {
     "id": "1091500",
@@ -140,7 +176,16 @@
     "isTrending": true,
     "isBestSeller": true,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Cyberpunk 2077 is a first-person open-world RPG set in Night City, a neon metropolis built on corporate power and body modification. Players take the role of mercenary V, customising skills, cyberware, and gear through a branching storyline. The game mixes gunplay, stealth, and dialogue-driven choices.",
+    "developer": "CD Projekt Red",
+    "publisher": "CD Projekt",
+    "tags": [
+      "RPG",
+      "Open World",
+      "Sci-Fi",
+      "Story Rich"
+    ]
   },
   {
     "id": "1888930",
@@ -167,7 +212,16 @@
     "isTrending": true,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "The Last of Us Part I is a rebuilt version of Naughty Dog's post-pandemic action-adventure, following smuggler Joel and teenager Ellie across a ruined America. Players scavenge supplies, craft items, and fight both the infected and hostile survivors. The remake updates the original's visuals and combat while keeping its story intact.",
+    "developer": "Naughty Dog",
+    "publisher": "Sony Interactive Entertainment",
+    "tags": [
+      "Action",
+      "Adventure",
+      "Survival",
+      "Single Player"
+    ]
   },
   {
     "id": "2215430",
@@ -195,7 +249,16 @@
     "isTrending": true,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Ghost of Tsushima Director's Cut follows samurai Jin Sakai as he defends the island of Tsushima from a Mongol invasion. The open-world action game shifts between honourable samurai combat and stealthy Ghost tactics. This edition adds the Iki Island expansion and the cooperative Legends mode.",
+    "developer": "Sucker Punch Productions",
+    "publisher": "Sony Interactive Entertainment",
+    "tags": [
+      "Action",
+      "Open World",
+      "Samurai",
+      "Single Player"
+    ]
   },
   {
     "id": "2420110",
@@ -223,7 +286,16 @@
     "isTrending": true,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Horizon Forbidden West continues Aloy's journey into the frontier lands west of the Sacred Lands. The open-world action RPG has players hunt and override machine creatures, explore varied biomes, and uncover the fate of a collapsing world. It emphasises ranged combat, crafting, and environmental exploration.",
+    "developer": "Guerrilla Games",
+    "publisher": "Sony Interactive Entertainment",
+    "tags": [
+      "Action RPG",
+      "Open World",
+      "Sci-Fi",
+      "Single Player"
+    ]
   },
   {
     "id": "1895880",
@@ -250,7 +322,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Ratchet & Clank: Rift Apart is a dimension-hopping action platformer starring Ratchet, Clank, and new characters Rivet and Kit. Players use rifts to leap between worlds while mixing shooting, gadgets, and platforming. It was built for the PlayStation 5 and showcases fast loading and haptic feedback.",
+    "developer": "Insomniac Games",
+    "publisher": "Sony Interactive Entertainment",
+    "tags": [
+      "Action",
+      "Platformer",
+      "Sci-Fi",
+      "Single Player"
+    ]
   },
   {
     "id": "1649240",
@@ -277,7 +358,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Returnal is a third-person roguelike shooter in which astronaut Selene crashes on the hostile planet Atropos and relives her death repeatedly. Each run rearranges the environment, weapon loadouts, and enemy encounters. The game pairs bullet-heavy combat with a psychological sci-fi story.",
+    "developer": "Housemarque",
+    "publisher": "Sony Interactive Entertainment",
+    "tags": [
+      "Roguelike",
+      "Third-Person Shooter",
+      "Sci-Fi",
+      "Single Player"
+    ]
   },
   {
     "id": "2909400",
@@ -304,7 +394,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Final Fantasy VII Rebirth is the second chapter of the Final Fantasy VII remake saga, following Cloud and his allies beyond Midgar. The action RPG opens up the world with explorable regions, side quests, and party-based combat. It retells the middle section of the original 1997 story with modernised systems.",
+    "developer": "Square Enix",
+    "publisher": "Square Enix",
+    "tags": [
+      "RPG",
+      "Action RPG",
+      "Fantasy",
+      "Single Player"
+    ]
   },
   {
     "id": "3489700",
@@ -331,7 +430,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Stellar Blade is an action game from Shift Up in which protagonist Eve battles the Naytiba to reclaim a ruined Earth. Combat focuses on timing-based parries, dodges, and combos with a variety of weapons. Players explore post-apocalyptic environments and steadily upgrade Eve's abilities.",
+    "developer": "Shift Up",
+    "publisher": "Sony Interactive Entertainment",
+    "tags": [
+      "Action",
+      "Hack and Slash",
+      "Sci-Fi",
+      "Single Player"
+    ]
   },
   {
     "id": "1659420",
@@ -358,7 +466,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Uncharted: Legacy of Thieves Collection bundles remastered versions of Uncharted 4: A Thief's End and Uncharted: The Lost Legacy. The action-adventure games follow treasure hunters Nathan Drake and Chloe Frazer through cinematic set-pieces and puzzles. This collection updates the visuals and performance for newer hardware.",
+    "developer": "Naughty Dog",
+    "publisher": "Sony Interactive Entertainment",
+    "tags": [
+      "Action",
+      "Adventure",
+      "Story Rich",
+      "Single Player"
+    ]
   },
   {
     "id": "1240440",
@@ -386,7 +503,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Halo Infinite returns Master Chief to the shattered ring of Zeta Halo in 343 Industries' continuation of the Halo saga. The first-person shooter pairs a more open campaign structure with the series' signature multiplayer. Players use weapons, vehicles, and equipment to fight the Banished.",
+    "developer": "343 Industries",
+    "publisher": "Xbox Game Studios",
+    "tags": [
+      "Shooter",
+      "FPS",
+      "Sci-Fi",
+      "Multiplayer"
+    ]
   },
   {
     "id": "1716740",
@@ -413,7 +539,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Starfield is a space-set role-playing game from Bethesda Game Studios spanning a galaxy of more than a thousand explorable planets. Players join the Constellation explorer group, build ships and outposts, and shape their character through skills and choices. It mixes first-person combat, exploration, and ship-to-ship spaceflight.",
+    "developer": "Bethesda Game Studios",
+    "publisher": "Bethesda Softworks",
+    "tags": [
+      "RPG",
+      "Open World",
+      "Sci-Fi",
+      "Space"
+    ]
   },
   {
     "id": "1097840",
@@ -441,7 +576,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Gears 5 is a third-person shooter that follows Kait Diaz as she investigates her family's connection to the Locust. The campaign blends squad-based cover shooting with open-ended exploration in skiff sections. It also includes competitive multiplayer and the cooperative Horde and Escape modes.",
+    "developer": "The Coalition",
+    "publisher": "Xbox Game Studios",
+    "tags": [
+      "Shooter",
+      "Third-Person Shooter",
+      "Co-op",
+      "Sci-Fi"
+    ]
   },
   {
     "id": "1172620",
@@ -470,7 +614,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Sea of Thieves is a shared-world adventure in which players crew pirate ships, hunt treasure, and battle rivals on the open sea. The game blends exploration, sailing, and cooperative tasks across a persistent online sandbox. Players can team up or compete as they pursue voyages and rewards.",
+    "developer": "Rare",
+    "publisher": "Xbox Game Studios",
+    "tags": [
+      "Adventure",
+      "Multiplayer",
+      "Open World",
+      "Pirates"
+    ]
   },
   {
     "id": "1250410",
@@ -497,7 +650,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Microsoft Flight Simulator recreates the planet using streamed satellite data, real-time weather, and detailed aircraft. Players pilot a range of planes, from small propeller craft to airliners, across accurate global terrain and airports. The simulation supports both free flight and structured challenges.",
+    "developer": "Asobo Studio",
+    "publisher": "Xbox Game Studios",
+    "tags": [
+      "Simulation",
+      "Flight",
+      "Open World",
+      "Realistic"
+    ]
   },
   {
     "id": "1817230",
@@ -525,7 +687,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Hi-Fi Rush is a rhythm-based action game in which every hit and movement lands on the beat. Players control Chai, who fights through a colourful world with a soundtrack tied to combat timing. The game mixes stylish brawling, platforming, and a cartoon-style presentation.",
+    "developer": "Tango Gameworks",
+    "publisher": "Bethesda Softworks",
+    "tags": [
+      "Action",
+      "Rhythm",
+      "Hack and Slash",
+      "Single Player"
+    ]
   },
   {
     "id": "2677660",
@@ -553,7 +724,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Indiana Jones and the Great Circle is a first-person adventure from MachineGames set in 1937. Players step into the role of the archaeologist as he races Nazi forces to uncover a global mystery tied to ancient sites. It combines exploration, puzzle-solving, and improvised combat.",
+    "developer": "MachineGames",
+    "publisher": "Bethesda Softworks",
+    "tags": [
+      "Adventure",
+      "First-Person",
+      "Puzzle",
+      "Single Player"
+    ]
   },
   {
     "id": "2461850",
@@ -581,7 +761,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Senua's Saga: Hellblade II is a cinematic action-adventure from Ninja Theory that follows Senua through Viking-era Iceland. Players journey across harsh landscapes to confront Norse mythology and hostile forces while grappling with Senua's psychosis. It emphasises immersive audio, close combat, and narrative.",
+    "developer": "Ninja Theory",
+    "publisher": "Xbox Game Studios",
+    "tags": [
+      "Action",
+      "Adventure",
+      "Narrative",
+      "Dark Fantasy"
+    ]
   },
   {
     "id": "962130",
@@ -611,7 +800,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Grounded is a survival adventure in which players are shrunk to the size of an ant and must endure a suburban backyard. It can be played solo or in co-op, with crafting, base building, and combat against oversized insects. Players gather resources by day and defend against threats at night.",
+    "developer": "Obsidian Entertainment",
+    "publisher": "Xbox Game Studios",
+    "tags": [
+      "Survival",
+      "Co-op",
+      "Adventure",
+      "Crafting"
+    ]
   },
   {
     "id": "1057090",
@@ -639,7 +837,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Ori and the Will of the Wisps is a Metroidvania platformer from Moon Studios that follows the spirit Ori through a hand-painted forest. Players gain new movement abilities, solve environmental challenges, and fight enemies in fluid combat. It continues the story begun in Ori and the Blind Forest.",
+    "developer": "Moon Studios",
+    "publisher": "Xbox Game Studios",
+    "tags": [
+      "Platformer",
+      "Metroidvania",
+      "Adventure",
+      "Single Player"
+    ]
   },
   {
     "id": "271590",
@@ -669,7 +876,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Grand Theft Auto V is an open-world crime game set in the fictional state of San Andreas and its city of Los Santos. Players switch between three criminals—Michael, Franklin, and Trevor—as they plan and carry out heists. It also includes Grand Theft Auto Online, a shared multiplayer world.",
+    "developer": "Rockstar North",
+    "publisher": "Rockstar Games",
+    "tags": [
+      "Action",
+      "Open World",
+      "Crime",
+      "Multiplayer"
+    ]
   },
   {
     "id": "1174180",
@@ -697,7 +913,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Red Dead Redemption 2 is an open-world western following outlaw Arthur Morgan and the Van der Linde gang in late-1800s America. Players hunt, rob, and survive across a detailed frontier as the gang faces the decline of the outlaw era. It combines a story-driven campaign with a shared online mode.",
+    "developer": "Rockstar Games",
+    "publisher": "Rockstar Games",
+    "tags": [
+      "Action",
+      "Open World",
+      "Western",
+      "Story Rich"
+    ]
   },
   {
     "id": "990080",
@@ -727,7 +952,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Hogwarts Legacy is an open-world action RPG set in the wizarding world of the 1800s. Players enrol as a student at Hogwarts, attend classes, and explore the surrounding highlands while learning spells and brewing potions. The story follows the effort to uncover an ancient secret tied to magic.",
+    "developer": "Avalanche Software",
+    "publisher": "Warner Bros. Games",
+    "tags": [
+      "Action RPG",
+      "Open World",
+      "Fantasy",
+      "Single Player"
+    ]
   },
   {
     "id": "1971870",
@@ -755,7 +989,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Mortal Kombat 1 reboots the series with a reimagined timeline overseen by Fire God Liu Kang. The fighting game introduces a Kameo system that pairs fighters with assist characters, alongside returning Fatalities and online modes. It retells familiar rivalries with a fresh roster and story.",
+    "developer": "NetherRealm Studios",
+    "publisher": "Warner Bros. Games",
+    "tags": [
+      "Fighting",
+      "Multiplayer",
+      "Competitive",
+      "Single Player"
+    ]
   },
   {
     "id": "2050650",
@@ -784,7 +1027,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Resident Evil 4 is Capcom's remake of the survival-horror classic, following agent Leon S. Kennedy into a rural Spanish village overrun by a cult. The game blends third-person shooting, resource management, and tense exploration. It rebuilds the original's combat and encounters for modern hardware.",
+    "developer": "Capcom",
+    "publisher": "Capcom",
+    "tags": [
+      "Survival Horror",
+      "Third-Person Shooter",
+      "Action",
+      "Single Player"
+    ]
   },
   {
     "id": "3159330",
@@ -812,7 +1064,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Assassin's Creed Shadows is an open-world action-adventure set in feudal Japan. Players control two protagonists—the shinobi Naoe and the samurai Yasuke—as they navigate a country in conflict. The game mixes stealth, combat, and exploration across seasonal environments.",
+    "developer": "Ubisoft Quebec",
+    "publisher": "Ubisoft",
+    "tags": [
+      "Action",
+      "Open World",
+      "Stealth",
+      "Historical"
+    ]
   },
   {
     "id": "1903340",
@@ -840,7 +1101,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Clair Obscur: Expedition 33 is a turn-based role-playing game set in a Belle Époque-inspired world. Players lead a party on a final expedition against the Paintress, whose yearly painting dooms the old. It combines tactical combat with real-time dodge, parry, and aiming mechanics.",
+    "developer": "Sandfall Interactive",
+    "publisher": "Kepler Interactive",
+    "tags": [
+      "RPG",
+      "Turn-Based",
+      "Fantasy",
+      "Single Player"
+    ]
   },
   {
     "id": "3017860",
@@ -868,7 +1138,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "DOOM: The Dark Ages is a first-person shooter from id Software that serves as a prequel to the modern DOOM games. Players wield a shield and an arsenal of brutal weapons against demonic forces in a medieval-era setting. It emphasises aggressive, fast-paced combat.",
+    "developer": "id Software",
+    "publisher": "Bethesda Softworks",
+    "tags": [
+      "Shooter",
+      "FPS",
+      "Action",
+      "Single Player"
+    ]
   },
   {
     "id": "2001120",
@@ -896,7 +1175,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Split Fiction is a co-op action-adventure from Hazelight Studios designed for two players. The story follows writers Mio and Zoe, who become trapped inside their own fictional worlds and must work together to escape. Players swap between sci-fi and fantasy scenarios, each with its own mechanics.",
+    "developer": "Hazelight Studios",
+    "publisher": "Electronic Arts",
+    "tags": [
+      "Adventure",
+      "Co-op",
+      "Action",
+      "Multiplayer"
+    ]
   },
   {
     "id": "1086940",
@@ -924,7 +1212,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Baldur's Gate 3 is a party-based role-playing game from Larian Studios based on the Dungeons & Dragons ruleset. Players create a character, recruit companions, and make choices that shape a branching story. Combat is turn-based and rewards creativity through spells, environments, and dialogue.",
+    "developer": "Larian Studios",
+    "publisher": "Larian Studios",
+    "tags": [
+      "RPG",
+      "Turn-Based",
+      "Party-Based",
+      "Story Rich"
+    ]
   },
   {
     "id": "2531310",
@@ -951,7 +1248,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": true,
-    "screenshots": []
+    "screenshots": [],
+    "about": "The Last of Us Part II Remastered is an enhanced version of Naughty Dog's post-apocalyptic action-adventure. It follows Ellie's journey of revenge through a fractured, overgrown America. This edition adds improved visuals, the No Return roguelike mode, and extra content.",
+    "developer": "Naughty Dog",
+    "publisher": "Sony Interactive Entertainment",
+    "tags": [
+      "Action",
+      "Adventure",
+      "Survival",
+      "Single Player"
+    ]
   },
   {
     "id": "3764200",
@@ -978,7 +1284,16 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Resident Evil Requiem is the next mainline entry in Capcom's survival-horror series. It introduces FBI analyst Grace Ashcroft as a new protagonist in a story shaped around investigation and fear. The game continues the series' blend of tense exploration and cinematic horror.",
+    "developer": "Capcom",
+    "publisher": "Capcom",
+    "tags": [
+      "Survival Horror",
+      "Single Player",
+      "Action",
+      "Story Rich"
+    ]
   },
   {
     "id": "vyra-gta-vi",
@@ -1021,7 +1336,8 @@
     "isTrending": true,
     "isBestSeller": true,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Grand Theft Auto VI is Rockstar Games' open-world crime sequel, returning the series to the state of Leonida and the neon-soaked streets of Vice City. Its story centres on Lucia and her partner as they navigate a modern take on the series' crime saga. It expands the franchise's detailed open-world simulation."
   },
   {
     "id": "4356430",
@@ -1066,7 +1382,8 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "NBA 2K27 is Visual Concepts' basketball simulation featuring NBA and WNBA teams. It includes the MyCAREER, MyTEAM, and MyLEAGUE modes alongside competitive online play. The game focuses on authentic presentation, player animations, and team management."
   },
   {
     "id": "vyra-wolverine",
@@ -1107,7 +1424,8 @@
     "isTrending": true,
     "isBestSeller": true,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Marvel's Wolverine is a PlayStation 5 action-adventure from Insomniac Games starring Logan. It is a standalone story built around visceral, close-quarters combat and a globe-spanning narrative. The game targets a mature tone for the character."
   },
   {
     "id": "3321460",
@@ -1150,7 +1468,8 @@
     "isTrending": true,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Crimson Desert is an open-world action-adventure from Pearl Abyss set on the war-torn continent of Pywel. Players follow Kliff and the Greymanes as they fight to survive and rebuild in a harsh fantasy world. It mixes hand-to-hand and weapon combat with large-scale exploration."
   },
   {
     "id": "3768760",
@@ -1193,7 +1512,8 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "007 First Light is an original James Bond espionage game from IO Interactive. It explores the origins of the iconic spy, following a young James Bond through a globe-trotting thriller. It combines stealth, action, and gadget-driven missions."
   },
   {
     "id": "4435490",
@@ -1238,7 +1558,8 @@
     "isTrending": true,
     "isBestSeller": true,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Call of Duty: Modern Warfare 4 is a first-person shooter from Infinity Ward. It features a cinematic single-player campaign alongside the series' tactical multiplayer and cooperative modes. The game continues the modernised Modern Warfare storyline."
   },
   {
     "id": "2483190",
@@ -1281,7 +1602,8 @@
     "isTrending": true,
     "isBestSeller": true,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Forza Horizon 6 is an open-world racing game from Playground Games. It builds on the Horizon Festival's arcade driving with a large map and hundreds of cars. The game emphasises free roaming, seasonal events, and online competition."
   },
   {
     "id": "4080220",
@@ -1328,7 +1650,8 @@
     "isTrending": false,
     "isBestSeller": true,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "EA Sports FC 27 is EA's football simulation featuring clubs and leagues from around the world. It includes modes such as Ultimate Team, Career, and Clubs with HyperMotion-based gameplay. The game aims for authentic presentation and competitive online play."
   },
   {
     "id": "3010850",
@@ -1372,7 +1695,8 @@
     "isTrending": true,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Gears of War: E-Day is a prequel set fourteen years before the original Gears of War, during the Emergence Day invasion. Developer The Coalition follows Marcus Fenix and Dom Santiago as the Locust horde attacks the planet Sera. It is a third-person shooter built for modern hardware."
   },
   {
     "id": "2215200",
@@ -1416,7 +1740,8 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "LEGO Batman: Legacy of the Dark Knight is a co-op action-adventure from TT Games set in a brick-built Gotham City. Players take on the role of Batman and other characters to explore, solve puzzles, and battle iconic villains. It follows the series' trademark LEGO humour and cooperative play."
   },
   {
     "id": "vyra-mlb-26",
@@ -1459,7 +1784,8 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "MLB The Show 26 is San Diego Studio's baseball simulation. It includes modes such as Road to the Show, Diamond Dynasty, and Franchise. The game focuses on authentic Major League Baseball presentation and gameplay."
   },
   {
     "id": "3940610",
@@ -1503,7 +1829,8 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Madden NFL 27 is EA's American football simulation featuring NFL teams and players. It includes modes such as Franchise, Ultimate Team, and online head-to-head. The game continues the series' focus on authentic NFL presentation and gameplay."
   },
   {
     "id": "4078430",
@@ -1547,7 +1874,8 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Star Wars: Galactic Racer is a racing game set in the Star Wars galaxy, developed by Fuse Games and published by Secret Mode. Players tear across iconic worlds in high-speed repulsorlift racing. It combines arcade racing with the franchise's vehicles and locations."
   },
   {
     "id": "3357650",
@@ -1590,7 +1918,8 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Pragmata is an original sci-fi action-adventure from Capcom set on a lunar research station. It follows an astronaut and a young girl as they uncover the station's secrets. The game blends action combat with a cinematic narrative."
   },
   {
     "id": "3681010",
@@ -1633,7 +1962,8 @@
     "isTrending": true,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Nioh 3 is a dark-fantasy action RPG from Team Ninja set in a reimagined Sengoku-era Japan. Players battle yokai and human foes using Samurai and Ninja stances, weapons, and supernatural abilities. It continues the series' demanding, loot-driven combat."
   },
   {
     "id": "3065800",
@@ -1677,7 +2007,8 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Marathon is a sci-fi PvP extraction shooter from Bungie, reviving its 1990s series. Players take on the role of cybernetic Runners on the planet Tau Ceti IV, competing to extract loot and survive. It is designed around squad-based online matches."
   },
   {
     "id": "vyra-saros",
@@ -1718,7 +2049,8 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Saros is a third-person action game from Housemarque, the studio behind Returnal. It follows Arjun Devraj on the off-world colony of Carcosa, where he confronts a relentless cycle. It combines a roguelite structure with fast, bullet-heavy combat."
   },
   {
     "id": "4115450",
@@ -1760,7 +2092,8 @@
     "isTrending": true,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Phantom Blade Zero is a wuxia-inspired action RPG from S-Game. Players control Soul, an elite assassin framed for murder who has limited time to clear his name. Combat emphasises fast kung-fu-style bladework and stylish combos."
   },
   {
     "id": "3751260",
@@ -1803,7 +2136,8 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "The Blood of Dawnwalker is a dark-fantasy open-world RPG from Rebel Wolves. Set in 14th-century Europe, it follows Coen, a Dawnwalker caught between humanity and vampirism. The game blends narrative choices with action-driven exploration."
   },
   {
     "id": "2638890",
@@ -1846,7 +2180,8 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Onimusha: Way of the Sword is an action game from Capcom set in Edo-period Kyoto. Players wield the Oni Gauntlet and swordplay against twisted Genma creatures. It revives the Onimusha series with modern combat."
   },
   {
     "id": "2288340",
@@ -1890,7 +2225,8 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Ace Combat 8: Wings of Theve is a combat flight simulation from Bandai Namco Aces. It casts players as pilots in intense dogfights across photorealistic skies. It continues the Ace Combat series' blend of arcade flight action and military storytelling."
   },
   {
     "id": "3669870",
@@ -1933,7 +2269,8 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Control Resonant is a supernatural action game from Remedy Entertainment. It follows Dylan Faden as he ventures beyond the Oldest House into a shifting Manhattan. It continues the story of the Control universe with reality-bending combat."
   },
   {
     "id": "2362060",
@@ -1977,6 +2314,7 @@
     "isTrending": false,
     "isBestSeller": false,
     "isOnSale": false,
-    "screenshots": []
+    "screenshots": [],
+    "about": "Code Vein II is an anime-style action RPG from Bandai Namco Studios and Shift. Players battle fallen Revenants and forge Blood Codes in a ruined world. It continues the Code Vein series' blend of souls-like combat and gothic style."
   }
 ]

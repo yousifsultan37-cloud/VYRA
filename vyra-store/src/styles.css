@@ -2200,6 +2200,221 @@ textarea {
   line-height: 1.6;
   color: rgba(245, 237, 239, 0.42);
 }
+/* Game Details — About section. Scoped to .game-about so no shared selector,
+   theme token or layout is affected. Uses existing tokens only, letting the
+   block sit on the page background rather than inside a new glass card. */
+.game-about {
+  /* Scoped About tokens (Dark defaults; Light overrides below). Kept local so
+     the About section can gain the extra contrast it needs without moving any
+     global token, typography or surface. */
+  --about-line: rgba(245, 237, 239, 0.22);
+  --about-label: rgba(245, 237, 239, 0.82);
+  --about-value: var(--foreground);
+  --about-star-off: rgba(245, 237, 239, 0.24);
+  --about-chip-bg: rgba(245, 237, 239, 0.07);
+  --about-chip-border: rgba(245, 237, 239, 0.2);
+  --about-chip-text: var(--foreground);
+  --about-chip-hover-bg: rgba(214, 90, 120, 0.18);
+  --about-chip-hover-border: rgba(214, 90, 120, 0.48);
+  padding: 52px 0 8px;
+}
+:root[data-theme="light"] .game-about {
+  --about-line: oklch(0.4 0.05 350 / 0.2);
+  --about-label: oklch(0.46 0.035 350);
+  --about-value: oklch(0.23 0.033 345);
+  --about-star-off: oklch(0.4 0.05 350 / 0.28);
+  --about-chip-bg: oklch(0.95 0.024 350);
+  --about-chip-border: oklch(0.4 0.05 350 / 0.16);
+  --about-chip-text: oklch(0.23 0.033 345);
+  --about-chip-hover-bg: oklch(0.51 0.16 354 / 0.12);
+  --about-chip-hover-border: oklch(0.51 0.16 354 / 0.5);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  padding-top: 28px;
+  border-top: 1px solid var(--about-line);
+}
+.about-main h2 {
+  margin: 0 0 14px;
+  font-size: 26px;
+  font-weight: 600;
+}
+.about-text {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--muted-foreground);
+}
+.about-text.is-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+}
+.about-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rose);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.about-toggle:hover {
+  color: var(--primary-hover);
+}
+.about-toggle svg {
+  width: 11px;
+  height: 11px;
+}
+/* Right column: compact rating block above the metadata rows. */
+.about-side {
+  display: grid;
+  gap: 22px;
+}
+.about-rating {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--about-line);
+}
+.about-rating-value {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  line-height: 1;
+}
+.about-rating-value strong {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--about-value);
+}
+.about-rating-value span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--about-label);
+}
+.about-rating-detail {
+  display: grid;
+  gap: 7px;
+}
+.about-rating-stars {
+  display: inline-flex;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--rose);
+}
+.about-rating-stars .is-off {
+  color: var(--about-star-off);
+}
+.about-rating-count {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--about-label);
+}
+.about-meta {
+  margin: 0;
+  display: grid;
+}
+.about-meta-row {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--about-line);
+}
+.about-meta-row:first-child {
+  padding-top: 0;
+}
+.about-meta-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.about-meta dt {
+  margin: 0;
+  color: var(--about-label);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.about-meta dd {
+  margin: 0;
+  color: var(--about-value);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.about-tags .tag {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--about-chip-bg);
+  border-color: var(--about-chip-border);
+  color: var(--about-chip-text);
+  font-size: 11px;
+  font-weight: 600;
+  /* Navbar-inspired interaction: the same easing and rose-tinted lift used by
+     the header's platform icons / action controls, applied to the chips. */
+  transition:
+    color 0.28s ease,
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    transform 0.28s ease;
+}
+.about-tags .tag:hover {
+  color: var(--foreground);
+  background-color: var(--about-chip-hover-bg);
+  border-color: var(--about-chip-hover-border);
+  box-shadow:
+    0 10px 22px rgba(214, 90, 120, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transform: translateY(-3px);
+}
+@media (max-width: 1150px) {
+  .about-grid {
+    gap: 34px;
+  }
+}
+@media (max-width: 760px) {
+  .game-about {
+    padding-top: 40px;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding-top: 22px;
+  }
+  .about-text.is-clamped {
+    -webkit-line-clamp: 4;
+  }
+  .about-meta-row {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+}
 .mobile-toggle {
   display: none !important;
 }
