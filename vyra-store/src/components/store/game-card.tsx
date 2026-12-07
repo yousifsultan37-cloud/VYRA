@@ -25,15 +25,17 @@ export function GameImage({
   hero = false,
   eager = false,
   sizes = "100vw",
+  src: srcOverride,
 }: {
   game: Game;
   className?: string;
   hero?: boolean;
   eager?: boolean;
   sizes?: string;
+  src?: string;
 }) {
   const [failed, setFailed] = useState(false);
-  const src = hero ? game.backgroundImage : game.image;
+  const src = srcOverride ?? (hero ? game.backgroundImage : game.image);
   const art = artFor(src);
   if (failed || (!art && !src.startsWith("https://"))) {
     return (

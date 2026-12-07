@@ -1370,21 +1370,22 @@ textarea {
   align-items: center;
 }
 .details-art {
-  width: min(100%, 340px);
+  width: min(100%, 620px);
   height: auto;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 16 / 9;
   justify-self: center;
-  object-fit: contain;
-  background: linear-gradient(160deg, rgba(39, 24, 32, 0.92), rgba(18, 13, 16, 0.92));
-  border-radius: 10px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.18);
+  transform: perspective(1200px) rotateY(-8deg) rotateX(3deg) scale(0.98);
+  transform-origin: center center;
   box-shadow:
     22px 28px 55px rgba(8, 4, 7, 0.62),
     8px 10px 22px rgba(8, 4, 7, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 :root[data-theme="light"] .details-art {
-  background: linear-gradient(160deg, rgba(240, 232, 235, 0.96), rgba(226, 214, 220, 0.92));
   border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow:
     20px 26px 50px rgba(18, 10, 15, 0.42),
@@ -1639,7 +1640,7 @@ textarea {
     gap: 36px;
   }
   .details-art {
-    width: min(100%, 290px);
+    width: min(100%, 520px);
   }
   .platform-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -1872,10 +1873,11 @@ textarea {
     gap: 24px;
   }
   .details-art {
-    width: min(100%, 230px);
+    width: min(100%, 560px);
     height: auto;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 16 / 9;
     object-position: center;
+    transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
   }
   .details-info {
     padding: 22px 20px;

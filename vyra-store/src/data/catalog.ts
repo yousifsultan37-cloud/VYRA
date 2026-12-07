@@ -6,6 +6,9 @@ export interface Game {
   description: string;
   shortDescription?: string;
   image: string;
+  // Wide landscape promo artwork used only on the Game Details page. Kept separate from
+  // `image` so catalogue cards and cart thumbnails keep their portrait/cover treatment.
+  detailsArt?: string;
   backgroundImage: string;
   platform: string;
   supportedPlatforms: string[];
