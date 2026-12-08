@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -12,40 +12,18 @@ import {
   faTrashCan,
 } from "@fortawesome/free-solid-svg-icons";
 import { Button } from "@/components/ui/button";
-import { games, money, subtotal } from "@/data/catalog";
+import { getGameById, money, subtotal } from "@/data/catalog";
+import { useExitAnimation } from "@/lib/use-exit-animation";
 import { GameImage } from "./game-card";
 import { useStore } from "./store-context";
 
 export function CartPage() {
   const store = useStore();
   const [checkout, setCheckout] = useState(false);
-  const [exitingIds, setExitingIds] = useState<string[]>([]);
-  const exitTimers = useRef<Map<string, number>>(new Map());
-
-  useEffect(() => {
-    const timers = exitTimers.current;
-    return () => {
-      timers.forEach((timerId) => window.clearTimeout(timerId));
-      timers.clear();
-    };
-  }, []);
+  const { exitingIds, triggerExit } = useExitAnimation();
 
   const handleRemove = (id: string) => {
-    if (exitingIds.includes(id)) return;
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      store.remove(id);
-      return;
-    }
-    setExitingIds((prev) => [...prev, id]);
-    const timerId = window.setTimeout(() => {
-      store.remove(id);
-      setExitingIds((prev) => prev.filter((itemId) => itemId !== id));
-      exitTimers.current.delete(id);
-    }, 280);
-    exitTimers.current.set(id, timerId);
+    triggerExit(id, { onComplete: () => store.remove(id) });
   };
 
   const totalUnits = store.cart.reduce((n, item) => n + item.quantity, 0);
@@ -84,7 +62,7 @@ export function CartPage() {
         <div className="cart-page-grid">
           <div className="cart-page-list">
             {store.cart.map((item) => {
-              const game = games.find((g) => g.id === item.id);
+              const game = getGameById(item.id);
               if (!game) return null;
               const isExiting = exitingIds.includes(item.id);
               return (

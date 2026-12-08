@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { addCartItem, games, searchGames, subtotal } from "@/data/catalog";
+import { addCartItem, formatReleaseDate, games, getGameById, searchGames, subtotal } from "@/data/catalog";
 describe("Store rules", () => {
   it("has at least 30 recognizable released games", () => {
     expect(games.length).toBeGreaterThanOrEqual(30);
@@ -25,5 +25,16 @@ describe("Store rules", () => {
   });
   it("lists Spider-Man 2 only on compatible PlayStation consoles", () => {
     expect(games.find((g) => g.id === "2651280")?.supportedPlatforms).toEqual(["PS5"]);
+  });
+  it("resolves games by ID and formats release dates consistently", () => {
+    expect(getGameById("2322010")?.slug).toBe("god-of-war-ragnarök");
+    expect(getGameById("non-existent-id")).toBeUndefined();
+    expect(formatReleaseDate({ releaseDate: "2024-09-19", releaseStatus: "Released" })).toBe(
+      "September 19, 2024",
+    );
+    expect(
+      formatReleaseDate({ releaseDate: "2026-11-30", releaseStatus: "Release date TBA" }),
+    ).toBe("Release date TBA");
+    expect(formatReleaseDate({ releaseDate: "TBA" })).toBe("Release date TBA");
   });
 });

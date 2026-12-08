@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGamepad, faSliders, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { Button } from "@/components/ui/button";
 import { games, money, type Game } from "@/data/catalog";
+import { useExitAnimation } from "@/lib/use-exit-animation";
 import { GameCard } from "./game-card";
 import { useStore } from "./store-context";
 export function CatalogPage({
@@ -13,28 +14,9 @@ export function CatalogPage({
   initialPlatform?: string;
 }) {
   const store = useStore();
-  const [exitingIds, setExitingIds] = useState<string[]>([]);
-  const exitTimers = useRef<Map<string, number>>(new Map());
-  useEffect(() => {
-    const timers = exitTimers.current;
-    return () => {
-      timers.forEach((timerId) => window.clearTimeout(timerId));
-      timers.clear();
-    };
-  }, []);
+  const { exitingIds, triggerExit } = useExitAnimation();
   const handleWishlistRemove = (game: Game) => {
-    if (exitingIds.includes(game.id)) return;
-    store.wish(game);
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-    setExitingIds((prev) => [...prev, game.id]);
-    const timerId = window.setTimeout(() => {
-      setExitingIds((prev) => prev.filter((id) => id !== game.id));
-      exitTimers.current.delete(game.id);
-    }, 280);
-    exitTimers.current.set(game.id, timerId);
+    triggerExit(game.id, { onStart: () => store.wish(game) });
   };
   const [platform, setPlatform] = useState(initialPlatform);
   const [genre, setGenre] = useState("");

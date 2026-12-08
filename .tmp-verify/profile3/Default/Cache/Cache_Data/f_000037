@@ -1,0 +1,982 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/store/game-card.tsx");const memo = __vite__cjsImport0_react["memo"]; const useEffect = __vite__cjsImport0_react["useEffect"]; const useRef = __vite__cjsImport0_react["useRef"]; const useState = __vite__cjsImport0_react["useState"];const _jsxDEV = __vite__cjsImport9_react_jsxDevRuntime["jsxDEV"]; const _Fragment = __vite__cjsImport9_react_jsxDevRuntime["Fragment"];import __vite__cjsImport0_react from "/node_modules/.vite/deps/react.js?v=590e0340";
+import { Link } from "/node_modules/@tanstack/react-router/dist/esm/index.dev.js?v=590e0340";
+import { FontAwesomeIcon } from "/node_modules/.vite/deps/@fortawesome_react-fontawesome.js?v=590e0340";
+import { faArrowRight, faBagShopping, faBolt, faChevronDown, faChevronUp, faCrown, faEye, faFire, faGamepad, faHeart as faHeartSolid, faStar, faTag } from "/node_modules/.vite/deps/@fortawesome_free-solid-svg-icons.js?v=590e0340";
+import { faHeart as faHeartRegular } from "/node_modules/.vite/deps/@fortawesome_free-regular-svg-icons.js?v=590e0340";
+import { Button } from "/src/components/ui/button.tsx";
+import { artFor } from "/src/data/art.ts";
+import { money } from "/src/data/catalog.ts";
+import { useStore } from "/src/components/store/store-context.tsx";
+var _jsxFileName = "C:/Users/User/Desktop/Projects/VYRA/vyra-store/src/components/store/game-card.tsx";
+import __vite__cjsImport9_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=590e0340";
+var _s = $RefreshSig$(), _s2 = $RefreshSig$(), _s3 = $RefreshSig$(), _s4 = $RefreshSig$();
+const CARD_SIZES = "(max-width: 760px) 46vw, (max-width: 1150px) 23vw, 300px";
+export function GameImage({ game, className = "", hero = false, eager = false, sizes = "100vw", src: srcOverride }) {
+	_s();
+	const [failed, setFailed] = useState(false);
+	const src = srcOverride ?? (hero ? game.backgroundImage : game.image);
+	const art = artFor(src);
+	if (failed || !art && !src.startsWith("https://")) {
+		return /* @__PURE__ */ _jsxDEV("div", {
+			className: `image-fallback ${className}`,
+			role: "img",
+			"aria-label": game.title,
+			"data-tsd-source": "/src/components/store/game-card.tsx:44:7",
+			children: [/* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+				icon: faGamepad,
+				"data-tsd-source": "/src/components/store/game-card.tsx:45:9"
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 45,
+				columnNumber: 9
+			}, this), /* @__PURE__ */ _jsxDEV("span", {
+				"data-tsd-source": "/src/components/store/game-card.tsx:46:9",
+				children: game.title
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 46,
+				columnNumber: 9
+			}, this)]
+		}, void 0, true, {
+			fileName: _jsxFileName,
+			lineNumber: 44,
+			columnNumber: 7
+		}, this);
+	}
+	if (!art) {
+		return /* @__PURE__ */ _jsxDEV("img", {
+			className,
+			src,
+			alt: `${game.title} artwork`,
+			decoding: "async",
+			loading: eager ? "eager" : "lazy",
+			...eager ? { fetchPriority: "high" } : {},
+			onError: () => setFailed(true),
+			"data-tsd-source": "/src/components/store/game-card.tsx:52:7"
+		}, void 0, false, {
+			fileName: _jsxFileName,
+			lineNumber: 52,
+			columnNumber: 7
+		}, this);
+	}
+	return /* @__PURE__ */ _jsxDEV("picture", {
+		"data-tsd-source": "/src/components/store/game-card.tsx:64:5",
+		children: [
+			/* @__PURE__ */ _jsxDEV("source", {
+				type: "image/avif",
+				srcSet: art.avifSrcSet,
+				sizes,
+				"data-tsd-source": "/src/components/store/game-card.tsx:65:7"
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 65,
+				columnNumber: 7
+			}, this),
+			/* @__PURE__ */ _jsxDEV("source", {
+				type: "image/webp",
+				srcSet: art.webpSrcSet,
+				sizes,
+				"data-tsd-source": "/src/components/store/game-card.tsx:66:7"
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 66,
+				columnNumber: 7
+			}, this),
+			/* @__PURE__ */ _jsxDEV("img", {
+				className,
+				src: art.src,
+				alt: `${game.title} artwork`,
+				width: art.width,
+				height: art.height,
+				decoding: "async",
+				loading: eager ? "eager" : "lazy",
+				...eager ? { fetchPriority: "high" } : {},
+				onError: () => setFailed(true),
+				"data-tsd-source": "/src/components/store/game-card.tsx:67:7"
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 67,
+				columnNumber: 7
+			}, this)
+		]
+	}, void 0, true, {
+		fileName: _jsxFileName,
+		lineNumber: 64,
+		columnNumber: 5
+	}, this);
+}
+_s(GameImage, "BFa/7w0IiJnSoWJxZHxuU4kOwF4=");
+_c = GameImage;
+function GameCardComponent({ game, className = "", onWishlistClick }) {
+	_s2();
+	const store = useStore();
+	const [loaded, setLoaded] = useState(false);
+	const [failed, setFailed] = useState(false);
+	const saved = store.wishlist.includes(game.id);
+	const art = artFor(game.image);
+	const imageRef = useRef(null);
+	const cardRef = useRef(null);
+	useEffect(() => {
+		const image = imageRef.current;
+		if (image?.complete) {
+			setLoaded(true);
+			if (!image.naturalWidth) setFailed(true);
+		}
+	}, [game.image]);
+	const handleMouseMove = (e) => {
+		const card = cardRef.current;
+		if (!card || typeof window === "undefined" || !window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			return;
+		}
+		const rect = card.getBoundingClientRect();
+		const x = (e.clientX - rect.left) / rect.width;
+		const y = (e.clientY - rect.top) / rect.height;
+		const tiltY = ((x - .5) * 8).toFixed(2);
+		const tiltX = ((.5 - y) * 8).toFixed(2);
+		card.style.setProperty("--tilt-x", `${tiltX}deg`);
+		card.style.setProperty("--tilt-y", `${tiltY}deg`);
+		card.style.setProperty("--glow-x", `${(x * 100).toFixed(1)}%`);
+		card.style.setProperty("--glow-y", `${(y * 100).toFixed(1)}%`);
+	};
+	const handleMouseLeave = () => {
+		const card = cardRef.current;
+		if (!card) return;
+		card.style.setProperty("--tilt-x", "0deg");
+		card.style.setProperty("--tilt-y", "0deg");
+	};
+	const badge = game.isNew ? {
+		label: "NEW RELEASE",
+		cls: "badge-new",
+		icon: faBolt
+	} : game.isBestSeller ? {
+		label: "BEST SELLER",
+		cls: "badge-best",
+		icon: faCrown
+	} : game.isOnSale ? {
+		label: `−${game.discountPercentage}%`,
+		cls: "badge-sale",
+		icon: faTag
+	} : {
+		label: "TRENDING",
+		cls: "badge-trending",
+		icon: faFire
+	};
+	return /* @__PURE__ */ _jsxDEV("article", {
+		ref: cardRef,
+		className: `game-card ${className}`.trim(),
+		onMouseMove: handleMouseMove,
+		onMouseLeave: handleMouseLeave,
+		"data-tsd-source": "/src/components/store/game-card.tsx:138:5",
+		children: [/* @__PURE__ */ _jsxDEV("div", {
+			className: `card-art-wrap ${loaded ? "" : "loading"}`,
+			"data-tsd-source": "/src/components/store/game-card.tsx:144:7",
+			children: [
+				/* @__PURE__ */ _jsxDEV(Link, {
+					to: "/game/$slug",
+					params: { slug: game.slug },
+					className: "card-main-link",
+					"aria-label": `View ${game.title}`,
+					"data-tsd-source": "/src/components/store/game-card.tsx:145:9",
+					children: failed || !art && !game.image.startsWith("https://") ? /* @__PURE__ */ _jsxDEV("div", {
+						className: "image-fallback",
+						"data-tsd-source": "/src/components/store/game-card.tsx:152:13",
+						children: [/* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+							icon: faGamepad,
+							"data-tsd-source": "/src/components/store/game-card.tsx:153:15"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 153,
+							columnNumber: 15
+						}, this), /* @__PURE__ */ _jsxDEV("span", {
+							"data-tsd-source": "/src/components/store/game-card.tsx:154:15",
+							children: game.title
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 154,
+							columnNumber: 15
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 152,
+						columnNumber: 13
+					}, this) : !art ? /* @__PURE__ */ _jsxDEV("img", {
+						ref: imageRef,
+						src: game.image,
+						alt: `${game.title} game cover`,
+						className: "card-art",
+						decoding: "async",
+						loading: "lazy",
+						onLoad: () => setLoaded(true),
+						onError: () => {
+							setLoaded(true);
+							setFailed(true);
+						},
+						"data-tsd-source": "/src/components/store/game-card.tsx:157:13"
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 157,
+						columnNumber: 13
+					}, this) : /* @__PURE__ */ _jsxDEV("picture", {
+						"data-tsd-source": "/src/components/store/game-card.tsx:171:13",
+						children: [
+							/* @__PURE__ */ _jsxDEV("source", {
+								type: "image/avif",
+								srcSet: art.avifSrcSet,
+								sizes: CARD_SIZES,
+								"data-tsd-source": "/src/components/store/game-card.tsx:172:15"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 172,
+								columnNumber: 15
+							}, this),
+							/* @__PURE__ */ _jsxDEV("source", {
+								type: "image/webp",
+								srcSet: art.webpSrcSet,
+								sizes: CARD_SIZES,
+								"data-tsd-source": "/src/components/store/game-card.tsx:173:15"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 173,
+								columnNumber: 15
+							}, this),
+							/* @__PURE__ */ _jsxDEV("img", {
+								ref: imageRef,
+								src: art.src,
+								alt: `${game.title} game cover`,
+								className: "card-art",
+								width: art.width,
+								height: art.height,
+								decoding: "async",
+								loading: "lazy",
+								onLoad: () => setLoaded(true),
+								onError: () => {
+									setFailed(true);
+									setLoaded(true);
+								},
+								"data-tsd-source": "/src/components/store/game-card.tsx:174:15"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 174,
+								columnNumber: 15
+							}, this)
+						]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 171,
+						columnNumber: 13
+					}, this)
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 145,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ _jsxDEV("span", {
+					className: `card-badge ${badge.cls}`,
+					"data-tsd-source": "/src/components/store/game-card.tsx:192:9",
+					children: [/* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+						icon: badge.icon,
+						"data-tsd-source": "/src/components/store/game-card.tsx:193:11"
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 193,
+						columnNumber: 11
+					}, this), badge.label]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 192,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ _jsxDEV(Button, {
+					variant: "ghost",
+					size: "icon",
+					className: `card-wish ${saved ? "saved" : ""}`,
+					"aria-label": `${saved ? "Remove" : "Add"} ${game.title} ${saved ? "from" : "to"} wishlist`,
+					"aria-pressed": saved,
+					title: "Wishlist",
+					onClick: () => onWishlistClick ? onWishlistClick() : store.wish(game),
+					"data-tsd-source": "/src/components/store/game-card.tsx:196:9",
+					children: /* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+						icon: saved ? faHeartSolid : faHeartRegular,
+						"data-tsd-source": "/src/components/store/game-card.tsx:205:11"
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 205,
+						columnNumber: 11
+					}, this)
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 196,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ _jsxDEV(Button, {
+					variant: "secondary",
+					size: "sm",
+					className: "quick-action",
+					onClick: () => store.setQuick(game),
+					"data-tsd-source": "/src/components/store/game-card.tsx:207:9",
+					children: [/* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+						icon: faEye,
+						"data-tsd-source": "/src/components/store/game-card.tsx:213:11"
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 213,
+						columnNumber: 11
+					}, this), " Quick view"]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 207,
+					columnNumber: 9
+				}, this)
+			]
+		}, void 0, true, {
+			fileName: _jsxFileName,
+			lineNumber: 144,
+			columnNumber: 7
+		}, this), /* @__PURE__ */ _jsxDEV("div", {
+			className: "card-body",
+			"data-tsd-source": "/src/components/store/game-card.tsx:216:7",
+			children: [
+				/* @__PURE__ */ _jsxDEV("div", {
+					className: "card-platform",
+					"data-tsd-source": "/src/components/store/game-card.tsx:217:9",
+					children: [/* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+						icon: faGamepad,
+						"data-tsd-source": "/src/components/store/game-card.tsx:218:11"
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 218,
+						columnNumber: 11
+					}, this), [
+						game.supportedPlatforms.some((p) => p.startsWith("PS")) && "PlayStation",
+						game.supportedPlatforms.some((p) => p.startsWith("Xbox")) && "Xbox",
+						game.supportedPlatforms.includes("PC") && "PC"
+					].filter(Boolean).join(" · ")]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 217,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ _jsxDEV(Link, {
+					to: "/game/$slug",
+					params: { slug: game.slug },
+					"data-tsd-source": "/src/components/store/game-card.tsx:227:9",
+					children: /* @__PURE__ */ _jsxDEV("h3", {
+						title: game.title,
+						"data-tsd-source": "/src/components/store/game-card.tsx:228:11",
+						children: game.title
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 228,
+						columnNumber: 11
+					}, this)
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 227,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ _jsxDEV("div", {
+					className: "card-rating",
+					"data-tsd-source": "/src/components/store/game-card.tsx:230:9",
+					children: [
+						/* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+							icon: faStar,
+							"data-tsd-source": "/src/components/store/game-card.tsx:231:11"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 231,
+							columnNumber: 11
+						}, this),
+						/* @__PURE__ */ _jsxDEV("strong", {
+							"data-tsd-source": "/src/components/store/game-card.tsx:232:11",
+							children: game.rating.toFixed(1)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 232,
+							columnNumber: 11
+						}, this),
+						/* @__PURE__ */ _jsxDEV("span", {
+							"data-tsd-source": "/src/components/store/game-card.tsx:233:11",
+							children: [
+								"(",
+								game.reviewCount.toLocaleString(),
+								")"
+							]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 233,
+							columnNumber: 11
+						}, this),
+						/* @__PURE__ */ _jsxDEV("span", {
+							"data-tsd-source": "/src/components/store/game-card.tsx:234:11",
+							children: ["· ", game.category]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 234,
+							columnNumber: 11
+						}, this)
+					]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 230,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ _jsxDEV("div", {
+					className: "card-bottom",
+					"data-tsd-source": "/src/components/store/game-card.tsx:236:9",
+					children: [/* @__PURE__ */ _jsxDEV("div", {
+						className: "card-price",
+						"data-tsd-source": "/src/components/store/game-card.tsx:237:11",
+						children: [/* @__PURE__ */ _jsxDEV("strong", {
+							"data-tsd-source": "/src/components/store/game-card.tsx:238:13",
+							children: money(game.price)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 238,
+							columnNumber: 13
+						}, this), game.isOnSale && /* @__PURE__ */ _jsxDEV("span", {
+							className: "old-price",
+							"data-tsd-source": "/src/components/store/game-card.tsx:239:31",
+							children: money(game.originalPrice)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 239,
+							columnNumber: 31
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 237,
+						columnNumber: 11
+					}, this), /* @__PURE__ */ _jsxDEV(Button, {
+						variant: "ghost",
+						size: "icon",
+						className: "add-icon",
+						title: "Add to cart",
+						"aria-label": `Add ${game.title} to cart`,
+						onClick: () => store.add(game),
+						"data-tsd-source": "/src/components/store/game-card.tsx:241:11",
+						children: /* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+							icon: faBagShopping,
+							"data-tsd-source": "/src/components/store/game-card.tsx:249:13"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 249,
+							columnNumber: 13
+						}, this)
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 241,
+						columnNumber: 11
+					}, this)]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 236,
+					columnNumber: 9
+				}, this)
+			]
+		}, void 0, true, {
+			fileName: _jsxFileName,
+			lineNumber: 216,
+			columnNumber: 7
+		}, this)]
+	}, void 0, true, {
+		fileName: _jsxFileName,
+		lineNumber: 138,
+		columnNumber: 5
+	}, this);
+}
+_s2(GameCardComponent, "5sNIGAnmxM+1GQpj79pxC0D2SjY=", false, function() {
+	return [useStore];
+});
+_c2 = GameCardComponent;
+// Memoized: catalogue pages render ~30 cards and re-render whenever a filter changes.
+// Props (game object identity, className) stay referentially stable for cards that persist.
+export const GameCard = memo(GameCardComponent);
+_c3 = GameCard;
+export function GameSection({ title, subtitle, items, to = "/playstation" }) {
+	return /* @__PURE__ */ _jsxDEV("section", {
+		className: "section container-store reveal",
+		"data-tsd-source": "/src/components/store/game-card.tsx:271:5",
+		children: [/* @__PURE__ */ _jsxDEV("div", {
+			className: "section-heading",
+			"data-tsd-source": "/src/components/store/game-card.tsx:272:7",
+			children: [/* @__PURE__ */ _jsxDEV("div", {
+				"data-tsd-source": "/src/components/store/game-card.tsx:273:9",
+				children: [/* @__PURE__ */ _jsxDEV("h2", {
+					"data-tsd-source": "/src/components/store/game-card.tsx:274:11",
+					children: title
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 274,
+					columnNumber: 11
+				}, this), /* @__PURE__ */ _jsxDEV("p", {
+					"data-tsd-source": "/src/components/store/game-card.tsx:275:11",
+					children: subtitle
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 275,
+					columnNumber: 11
+				}, this)]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 273,
+				columnNumber: 9
+			}, this), /* @__PURE__ */ _jsxDEV(Link, {
+				to,
+				className: "section-link",
+				"data-tsd-source": "/src/components/store/game-card.tsx:277:9",
+				children: ["View all games ", /* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+					icon: faArrowRight,
+					"data-tsd-source": "/src/components/store/game-card.tsx:278:26"
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 278,
+					columnNumber: 26
+				}, this)]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 277,
+				columnNumber: 9
+			}, this)]
+		}, void 0, true, {
+			fileName: _jsxFileName,
+			lineNumber: 272,
+			columnNumber: 7
+		}, this), /* @__PURE__ */ _jsxDEV("div", {
+			className: "games-grid",
+			"data-tsd-source": "/src/components/store/game-card.tsx:281:7",
+			children: items.map((game) => /* @__PURE__ */ _jsxDEV(GameCard, {
+				game,
+				"data-tsd-source": "/src/components/store/game-card.tsx:283:11"
+			}, game.id, false, {
+				fileName: _jsxFileName,
+				lineNumber: 283,
+				columnNumber: 11
+			}, this))
+		}, void 0, false, {
+			fileName: _jsxFileName,
+			lineNumber: 281,
+			columnNumber: 7
+		}, this)]
+	}, void 0, true, {
+		fileName: _jsxFileName,
+		lineNumber: 271,
+		columnNumber: 5
+	}, this);
+}
+_c4 = GameSection;
+export function ProductActions({ game }) {
+	_s3();
+	const store = useStore();
+	const isSaved = store.wishlist.includes(game.id);
+	return /* @__PURE__ */ _jsxDEV(_Fragment, { children: [
+		/* @__PURE__ */ _jsxDEV("div", {
+			className: "platform-tags",
+			"data-tsd-source": "/src/components/store/game-card.tsx:294:7",
+			children: game.supportedPlatforms.map((p) => /* @__PURE__ */ _jsxDEV("span", {
+				className: "tag",
+				"data-tsd-source": "/src/components/store/game-card.tsx:296:11",
+				children: [/* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+					icon: faGamepad,
+					className: "text-[12px]",
+					"data-tsd-source": "/src/components/store/game-card.tsx:297:13"
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 297,
+					columnNumber: 13
+				}, this), p]
+			}, p, true, {
+				fileName: _jsxFileName,
+				lineNumber: 296,
+				columnNumber: 11
+			}, this))
+		}, void 0, false, {
+			fileName: _jsxFileName,
+			lineNumber: 294,
+			columnNumber: 7
+		}, this),
+		/* @__PURE__ */ _jsxDEV("div", {
+			className: "detail-price",
+			"data-tsd-source": "/src/components/store/game-card.tsx:302:7",
+			children: [/* @__PURE__ */ _jsxDEV("strong", {
+				"data-tsd-source": "/src/components/store/game-card.tsx:303:9",
+				children: money(game.price)
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 303,
+				columnNumber: 9
+			}, this), game.isOnSale && /* @__PURE__ */ _jsxDEV(_Fragment, { children: [/* @__PURE__ */ _jsxDEV("span", {
+				className: "old-price",
+				"data-tsd-source": "/src/components/store/game-card.tsx:306:13",
+				children: money(game.originalPrice)
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 306,
+				columnNumber: 13
+			}, this), /* @__PURE__ */ _jsxDEV("span", {
+				className: "discount",
+				"data-tsd-source": "/src/components/store/game-card.tsx:307:13",
+				children: [
+					"−",
+					game.discountPercentage,
+					"%"
+				]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 307,
+				columnNumber: 13
+			}, this)] }, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 305,
+				columnNumber: 11
+			}, this)]
+		}, void 0, true, {
+			fileName: _jsxFileName,
+			lineNumber: 302,
+			columnNumber: 7
+		}, this),
+		/* @__PURE__ */ _jsxDEV("div", {
+			className: "product-actions flex flex-wrap gap-3",
+			"data-tsd-source": "/src/components/store/game-card.tsx:311:7",
+			children: [/* @__PURE__ */ _jsxDEV(Button, {
+				variant: "cinematic",
+				className: "details-buy",
+				onClick: () => store.add(game),
+				"data-tsd-source": "/src/components/store/game-card.tsx:312:9",
+				children: [/* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+					icon: faBagShopping,
+					"data-tsd-source": "/src/components/store/game-card.tsx:313:11"
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 313,
+					columnNumber: 11
+				}, this), " Add to cart"]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 312,
+				columnNumber: 9
+			}, this), /* @__PURE__ */ _jsxDEV(Button, {
+				variant: "outline",
+				size: "icon",
+				className: "details-wish",
+				"aria-label": `${isSaved ? "Remove from" : "Add to"} wishlist`,
+				"aria-pressed": isSaved,
+				onClick: () => store.wish(game),
+				"data-tsd-source": "/src/components/store/game-card.tsx:315:9",
+				children: /* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+					icon: isSaved ? faHeartSolid : faHeartRegular,
+					className: "wish-heart",
+					"data-tsd-source": "/src/components/store/game-card.tsx:323:11"
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 323,
+					columnNumber: 11
+				}, this)
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 315,
+				columnNumber: 9
+			}, this)]
+		}, void 0, true, {
+			fileName: _jsxFileName,
+			lineNumber: 311,
+			columnNumber: 7
+		}, this)
+	] }, void 0, true, {
+		fileName: _jsxFileName,
+		lineNumber: 293,
+		columnNumber: 5
+	}, this);
+}
+_s3(ProductActions, "lacCqcEtsbxX3PAG/fPlTuRiPg0=", false, function() {
+	return [useStore];
+});
+_c5 = ProductActions;
+/* Formats a release date for the About metadata rows, keeping the same wording
+rules the hero uses (TBA / plain date). */
+function aboutReleaseDate(game) {
+	if (game.releaseStatus === "Release date TBA" || !/^\d{4}-\d{2}-\d{2}$/.test(game.releaseDate)) {
+		return "Release date TBA";
+	}
+	return new Date(`${game.releaseDate}T12:00:00`).toLocaleDateString("en-US", {
+		month: "long",
+		day: "numeric",
+		year: "numeric"
+	});
+}
+/* Game-specific About block for the Game Details page. Renders the description
+in a spacious left column with a lightweight Read more / Read less control
+(only shown when the copy actually overflows), the game's metadata in aligned
+label/value rows, and its category tags as chips. Everything is scoped to
+`.game-about` so no shared styles change. */
+export function GameAbout({ game }) {
+	_s4();
+	const [expanded, setExpanded] = useState(false);
+	const [canExpand, setCanExpand] = useState(false);
+	const textRef = useRef(null);
+	useEffect(() => {
+		const el = textRef.current;
+		if (!el) return;
+		const measure = () => {
+			// Only the clamped state can overflow; keep the control once known.
+			if (expanded) return;
+			setCanExpand(el.scrollHeight > el.clientHeight + 1);
+		};
+		measure();
+		if (typeof ResizeObserver === "undefined") return;
+		const observer = new ResizeObserver(measure);
+		observer.observe(el);
+		return () => observer.disconnect();
+	}, [
+		expanded,
+		game.id,
+		game.about
+	]);
+	if (!game.about) return null;
+	const paragraphId = `about-${game.id}`;
+	const genres = [game.category, ...game.secondaryCategories ?? []].join(", ");
+	const rows = [
+		{
+			label: "Developer",
+			value: game.developer
+		},
+		{
+			label: "Publisher",
+			value: game.publisher
+		},
+		{
+			label: "Release Date",
+			value: aboutReleaseDate(game)
+		},
+		{
+			label: "Genre",
+			value: genres
+		}
+	].filter((row) => Boolean(row.value));
+	// Only surface a rating / review count that actually exists, so unreleased
+	// titles (reviewCount 0) never show a misleading "0" or fabricated figure.
+	const hasRating = Number.isFinite(game.rating) && game.rating > 0;
+	const hasReviewCount = Number.isFinite(game.reviewCount) && game.reviewCount > 0;
+	return /* @__PURE__ */ _jsxDEV("section", {
+		className: "section container-store game-about",
+		"data-tsd-source": "/src/components/store/game-card.tsx:378:5",
+		children: [/* @__PURE__ */ _jsxDEV("div", {
+			className: "about-grid",
+			"data-tsd-source": "/src/components/store/game-card.tsx:379:7",
+			children: [/* @__PURE__ */ _jsxDEV("div", {
+				className: "about-main",
+				"data-tsd-source": "/src/components/store/game-card.tsx:380:9",
+				children: [
+					/* @__PURE__ */ _jsxDEV("h2", {
+						"data-tsd-source": "/src/components/store/game-card.tsx:381:11",
+						children: "About"
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 381,
+						columnNumber: 11
+					}, this),
+					/* @__PURE__ */ _jsxDEV("p", {
+						id: paragraphId,
+						ref: textRef,
+						className: `about-text${expanded ? "" : " is-clamped"}`,
+						"data-tsd-source": "/src/components/store/game-card.tsx:382:11",
+						children: game.about
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 382,
+						columnNumber: 11
+					}, this),
+					canExpand && /* @__PURE__ */ _jsxDEV("button", {
+						type: "button",
+						className: "about-toggle",
+						"aria-expanded": expanded,
+						"aria-controls": paragraphId,
+						onClick: () => setExpanded((value) => !value),
+						"data-tsd-source": "/src/components/store/game-card.tsx:390:13",
+						children: [expanded ? "Read less" : "Read more", /* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+							icon: expanded ? faChevronUp : faChevronDown,
+							"data-tsd-source": "/src/components/store/game-card.tsx:398:15"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 398,
+							columnNumber: 15
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 390,
+						columnNumber: 13
+					}, this)
+				]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 380,
+				columnNumber: 9
+			}, this), (hasRating || rows.length > 0) && /* @__PURE__ */ _jsxDEV("div", {
+				className: "about-side",
+				"data-tsd-source": "/src/components/store/game-card.tsx:403:11",
+				children: [hasRating && /* @__PURE__ */ _jsxDEV("div", {
+					className: "about-rating",
+					"data-tsd-source": "/src/components/store/game-card.tsx:405:15",
+					children: [/* @__PURE__ */ _jsxDEV("div", {
+						className: "about-rating-value",
+						"data-tsd-source": "/src/components/store/game-card.tsx:406:17",
+						children: [/* @__PURE__ */ _jsxDEV("strong", {
+							"data-tsd-source": "/src/components/store/game-card.tsx:407:19",
+							children: game.rating.toFixed(1)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 407,
+							columnNumber: 19
+						}, this), /* @__PURE__ */ _jsxDEV("span", {
+							"data-tsd-source": "/src/components/store/game-card.tsx:408:19",
+							children: "/ 5"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 408,
+							columnNumber: 19
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 406,
+						columnNumber: 17
+					}, this), /* @__PURE__ */ _jsxDEV("div", {
+						className: "about-rating-detail",
+						"data-tsd-source": "/src/components/store/game-card.tsx:410:17",
+						children: [/* @__PURE__ */ _jsxDEV("div", {
+							className: "about-rating-stars",
+							role: "img",
+							"aria-label": `Rated ${game.rating.toFixed(1)} out of 5`,
+							"data-tsd-source": "/src/components/store/game-card.tsx:411:19",
+							children: [
+								1,
+								2,
+								3,
+								4,
+								5
+							].map((star) => /* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+								icon: faStar,
+								className: star <= Math.round(game.rating) ? undefined : "is-off",
+								"data-tsd-source": "/src/components/store/game-card.tsx:417:23"
+							}, star, false, {
+								fileName: _jsxFileName,
+								lineNumber: 417,
+								columnNumber: 23
+							}, this))
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 411,
+							columnNumber: 19
+						}, this), hasReviewCount && /* @__PURE__ */ _jsxDEV("span", {
+							className: "about-rating-count",
+							"data-tsd-source": "/src/components/store/game-card.tsx:425:21",
+							children: [game.reviewCount.toLocaleString(), " reviews"]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 425,
+							columnNumber: 21
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 410,
+						columnNumber: 17
+					}, this)]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 405,
+					columnNumber: 15
+				}, this), rows.length > 0 && /* @__PURE__ */ _jsxDEV("dl", {
+					className: "about-meta",
+					"data-tsd-source": "/src/components/store/game-card.tsx:433:15",
+					children: rows.map((row) => /* @__PURE__ */ _jsxDEV("div", {
+						className: "about-meta-row",
+						"data-tsd-source": "/src/components/store/game-card.tsx:435:19",
+						children: [/* @__PURE__ */ _jsxDEV("dt", {
+							"data-tsd-source": "/src/components/store/game-card.tsx:436:21",
+							children: row.label
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 436,
+							columnNumber: 21
+						}, this), /* @__PURE__ */ _jsxDEV("dd", {
+							"data-tsd-source": "/src/components/store/game-card.tsx:437:21",
+							children: row.value
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 437,
+							columnNumber: 21
+						}, this)]
+					}, row.label, true, {
+						fileName: _jsxFileName,
+						lineNumber: 435,
+						columnNumber: 19
+					}, this))
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 433,
+					columnNumber: 15
+				}, this)]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 403,
+				columnNumber: 11
+			}, this)]
+		}, void 0, true, {
+			fileName: _jsxFileName,
+			lineNumber: 379,
+			columnNumber: 7
+		}, this), game.tags && game.tags.length > 0 && /* @__PURE__ */ _jsxDEV("ul", {
+			className: "about-tags",
+			"aria-label": "Game tags",
+			"data-tsd-source": "/src/components/store/game-card.tsx:446:9",
+			children: game.tags.map((tag) => /* @__PURE__ */ _jsxDEV("li", {
+				className: "tag",
+				"data-tsd-source": "/src/components/store/game-card.tsx:448:13",
+				children: tag
+			}, tag, false, {
+				fileName: _jsxFileName,
+				lineNumber: 448,
+				columnNumber: 13
+			}, this))
+		}, void 0, false, {
+			fileName: _jsxFileName,
+			lineNumber: 446,
+			columnNumber: 9
+		}, this)]
+	}, void 0, true, {
+		fileName: _jsxFileName,
+		lineNumber: 378,
+		columnNumber: 5
+	}, this);
+}
+_s4(GameAbout, "uMLos62+whKMLl2stEtm2Qmbc6w=");
+_c6 = GameAbout;
+var _c, _c2, _c3, _c4, _c5, _c6;
+$RefreshReg$(_c, "GameImage");
+$RefreshReg$(_c2, "GameCardComponent");
+$RefreshReg$(_c3, "GameCard");
+$RefreshReg$(_c4, "GameSection");
+$RefreshReg$(_c5, "ProductActions");
+$RefreshReg$(_c6, "GameAbout");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
+import * as __vite_react_currentExports from "/src/components/store/game-card.tsx";
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+
+  const currentExports = __vite_react_currentExports;
+  queueMicrotask(() => {
+    RefreshRuntime.registerExportsForReactRefresh("C:/Users/User/Desktop/Projects/VYRA/vyra-store/src/components/store/game-card.tsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("C:/Users/User/Desktop/Projects/VYRA/vyra-store/src/components/store/game-card.tsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) { return RefreshRuntime.register(type, "C:/Users/User/Desktop/Projects/VYRA/vyra-store/src/components/store/game-card.tsx" + ' ' + id); }
+function $RefreshSig$() { return RefreshRuntime.createSignatureFunctionForTransform(); }
+
+//# sourceMappingURL=data:application/json;base64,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QkFDQTtRQUFBO1FBQUE7UUFBQTtRQUFBO1FBQUE7T0FBQSxnQkFDQTtRQUVBO1FBQ0E7UUFDQTtPQUFzQixHQUh0Qjs7OztjQUdzQixDQUN0QjtNQUNBOzs7O2dCQUNBLGtCQUNBO09BQUE7T0FBQTtpQkFBQSxDQUNBLDZDQUNBOzs7OztjQUVBOzs7OzthQUNBOzs7OztjQUVBLG1CQUNBO0tBQUE7S0FBQTtlQUNBLGtCQUNBO01BQUE7TUFBQTtnQkFBQSxDQUNBO09BQUE7aUJBQXVCO01BQUE7Ozs7Z0JBQ3ZCO09BQUE7aUJBQXVCO01BQUE7Ozs7Y0FDdkI7UUFIQTs7OztZQUdBLENBQ0E7SUFDQTs7OztZQUVBOzs7OztXQUVBOzs7OztZQUNBLHFDQUNBO0dBQUE7R0FBQTtHQUFBO2FBQ0EsdUJBQ0E7SUFBQTtJQUFBO2NBQ0E7R0FDQSxHQUZBOzs7O1VBRUEsQ0FDQTtFQUNBOzs7O1VBRUE7Ozs7OztBQUVBIiwibmFtZXMiOltdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJnYW1lLWNhcmQudHN4Il0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB7IG1lbW8sIHVzZUVmZmVjdCwgdXNlUmVmLCB1c2VTdGF0ZSwgdHlwZSBNb3VzZUV2ZW50IH0gZnJvbSBcInJlYWN0XCI7XHJcbmltcG9ydCB7IExpbmsgfSBmcm9tIFwiQHRhbnN0YWNrL3JlYWN0LXJvdXRlclwiO1xyXG5pbXBvcnQgeyBGb250QXdlc29tZUljb24gfSBmcm9tIFwiQGZvcnRhd2Vzb21lL3JlYWN0LWZvbnRhd2Vzb21lXCI7XHJcbmltcG9ydCB7XHJcbiAgZmFBcnJvd1JpZ2h0LFxyXG4gIGZhQmFnU2hvcHBpbmcsXHJcbiAgZmFCb2x0LFxyXG4gIGZhQ2hldnJvbkRvd24sXHJcbiAgZmFDaGV2cm9uVXAsXHJcbiAgZmFDcm93bixcclxuICBmYUV5ZSxcclxuICBmYUZpcmUsXHJcbiAgZmFHYW1lcGFkLFxyXG4gIGZhSGVhcnQgYXMgZmFIZWFydFNvbGlkLFxyXG4gIGZhU3RhcixcclxuICBmYVRhZyxcclxufSBmcm9tIFwiQGZvcnRhd2Vzb21lL2ZyZWUtc29saWQtc3ZnLWljb25zXCI7XHJcbmltcG9ydCB7IGZhSGVhcnQgYXMgZmFIZWFydFJlZ3VsYXIgfSBmcm9tIFwiQGZvcnRhd2Vzb21lL2ZyZWUtcmVndWxhci1zdmctaWNvbnNcIjtcclxuaW1wb3J0IHsgQnV0dG9uIH0gZnJvbSBcIkAvY29tcG9uZW50cy91aS9idXR0b25cIjtcclxuaW1wb3J0IHsgYXJ0Rm9yIH0gZnJvbSBcIkAvZGF0YS9hcnRcIjtcclxuaW1wb3J0IHsgbW9uZXksIHR5cGUgR2FtZSB9IGZyb20gXCJAL2RhdGEvY2F0YWxvZ1wiO1xyXG5pbXBvcnQgeyB1c2VTdG9yZSB9IGZyb20gXCIuL3N0b3JlLWNvbnRleHRcIjtcclxuY29uc3QgQ0FSRF9TSVpFUyA9IFwiKG1heC13aWR0aDogNzYwcHgpIDQ2dncsIChtYXgtd2lkdGg6IDExNTBweCkgMjN2dywgMzAwcHhcIjtcclxuZXhwb3J0IGZ1bmN0aW9uIEdhbWVJbWFnZSh7XHJcbiAgZ2FtZSxcclxuICBjbGFzc05hbWUgPSBcIlwiLFxyXG4gIGhlcm8gPSBmYWxzZSxcclxuICBlYWdlciA9IGZhbHNlLFxyXG4gIHNpemVzID0gXCIxMDB2d1wiLFxyXG4gIHNyYzogc3JjT3ZlcnJpZGUsXHJcbn06IHtcclxuICBnYW1lOiBHYW1lO1xyXG4gIGNsYXNzTmFtZT86IHN0cmluZztcclxuICBoZXJvPzogYm9vbGVhbjtcclxuICBlYWdlcj86IGJvb2xlYW47XHJcbiAgc2l6ZXM/OiBzdHJpbmc7XHJcbiAgc3JjPzogc3RyaW5nO1xyXG59KSB7XHJcbiAgY29uc3QgW2ZhaWxlZCwgc2V0RmFpbGVkXSA9IHVzZVN0YXRlKGZhbHNlKTtcclxuICBjb25zdCBzcmMgPSBzcmNPdmVycmlkZSA/PyAoaGVybyA/IGdhbWUuYmFja2dyb3VuZEltYWdlIDogZ2FtZS5pbWFnZSk7XHJcbiAgY29uc3QgYXJ0ID0gYXJ0Rm9yKHNyYyk7XHJcbiAgaWYgKGZhaWxlZCB8fCAoIWFydCAmJiAhc3JjLnN0YXJ0c1dpdGgoXCJodHRwczovL1wiKSkpIHtcclxuICAgIHJldHVybiAoXHJcbiAgICAgIDxkaXYgY2xhc3NOYW1lPXtgaW1hZ2UtZmFsbGJhY2sgJHtjbGFzc05hbWV9YH0gcm9sZT1cImltZ1wiIGFyaWEtbGFiZWw9e2dhbWUudGl0bGV9PlxyXG4gICAgICAgIDxGb250QXdlc29tZUljb24gaWNvbj17ZmFHYW1lcGFkfSAvPlxyXG4gICAgICAgIDxzcGFuPntnYW1lLnRpdGxlfTwvc3Bhbj5cclxuICAgICAgPC9kaXY+XHJcbiAgICApO1xyXG4gIH1cclxuICBpZiAoIWFydCkge1xyXG4gICAgcmV0dXJuIChcclxuICAgICAgPGltZ1xyXG4gICAgICAgIGNsYXNzTmFtZT17Y2xhc3NOYW1lfVxyXG4gICAgICAgIHNyYz17c3JjfVxyXG4gICAgICAgIGFsdD17YCR7Z2FtZS50aXRsZX0gYXJ0d29ya2B9XHJcbiAgICAgICAgZGVjb2Rpbmc9XCJhc3luY1wiXHJcbiAgICAgICAgbG9hZGluZz17ZWFnZXIgPyBcImVhZ2VyXCIgOiBcImxhenlcIn1cclxuICAgICAgICB7Li4uKGVhZ2VyID8geyBmZXRjaFByaW9yaXR5OiBcImhpZ2hcIiBhcyBjb25zdCB9IDoge30pfVxyXG4gICAgICAgIG9uRXJyb3I9eygpID0+IHNldEZhaWxlZCh0cnVlKX1cclxuICAgICAgLz5cclxuICAgICk7XHJcbiAgfVxyXG4gIHJldHVybiAoXHJcbiAgICA8cGljdHVyZT5cclxuICAgICAgPHNvdXJjZSB0eXBlPVwiaW1hZ2UvYXZpZlwiIHNyY1NldD17YXJ0LmF2aWZTcmNTZXR9IHNpemVzPXtzaXplc30gLz5cclxuICAgICAgPHNvdXJjZSB0eXBlPVwiaW1hZ2Uvd2VicFwiIHNyY1NldD17YXJ0LndlYnBTcmNTZXR9IHNpemVzPXtzaXplc30gLz5cclxuICAgICAgPGltZ1xyXG4gICAgICAgIGNsYXNzTmFtZT17Y2xhc3NOYW1lfVxyXG4gICAgICAgIHNyYz17YXJ0LnNyY31cclxuICAgICAgICBhbHQ9e2Ake2dhbWUudGl0bGV9IGFydHdvcmtgfVxyXG4gICAgICAgIHdpZHRoPXthcnQud2lkdGh9XHJcbiAgICAgICAgaGVpZ2h0PXthcnQuaGVpZ2h0fVxyXG4gICAgICAgIGRlY29kaW5nPVwiYXN5bmNcIlxyXG4gICAgICAgIGxvYWRpbmc9e2VhZ2VyID8gXCJlYWdlclwiIDogXCJsYXp5XCJ9XHJcbiAgICAgICAgey4uLihlYWdlciA/IHsgZmV0Y2hQcmlvcml0eTogXCJoaWdoXCIgYXMgY29uc3QgfSA6IHt9KX1cclxuICAgICAgICBvbkVycm9yPXsoKSA9PiBzZXRGYWlsZWQodHJ1ZSl9XHJcbiAgICAgIC8+XHJcbiAgICA8L3BpY3R1cmU+XHJcbiAgKTtcclxufVxyXG5mdW5jdGlvbiBHYW1lQ2FyZENvbXBvbmVudCh7XHJcbiAgZ2FtZSxcclxuICBjbGFzc05hbWUgPSBcIlwiLFxyXG4gIG9uV2lzaGxpc3RDbGljayxcclxufToge1xyXG4gIGdhbWU6IEdhbWU7XHJcbiAgY2xhc3NOYW1lPzogc3RyaW5nO1xyXG4gIG9uV2lzaGxpc3RDbGljaz86ICgpID0+IHZvaWQ7XHJcbn0pIHtcclxuICBjb25zdCBzdG9yZSA9IHVzZVN0b3JlKCk7XHJcbiAgY29uc3QgW2xvYWRlZCwgc2V0TG9hZGVkXSA9IHVzZVN0YXRlKGZhbHNlKTtcclxuICBjb25zdCBbZmFpbGVkLCBzZXRGYWlsZWRdID0gdXNlU3RhdGUoZmFsc2UpO1xyXG4gIGNvbnN0IHNhdmVkID0gc3RvcmUud2lzaGxpc3QuaW5jbHVkZXMoZ2FtZS5pZCk7XHJcbiAgY29uc3QgYXJ0ID0gYXJ0Rm9yKGdhbWUuaW1hZ2UpO1xyXG4gIGNvbnN0IGltYWdlUmVmID0gdXNlUmVmPEhUTUxJbWFnZUVsZW1lbnQ+KG51bGwpO1xyXG4gIGNvbnN0IGNhcmRSZWYgPSB1c2VSZWY8SFRNTEVsZW1lbnQ+KG51bGwpO1xyXG4gIHVzZUVmZmVjdCgoKSA9PiB7XHJcbiAgICBjb25zdCBpbWFnZSA9IGltYWdlUmVmLmN1cnJlbnQ7XHJcbiAgICBpZiAoaW1hZ2U/LmNvbXBsZXRlKSB7XHJcbiAgICAgIHNldExvYWRlZCh0cnVlKTtcclxuICAgICAgaWYgKCFpbWFnZS5uYXR1cmFsV2lkdGgpIHNldEZhaWxlZCh0cnVlKTtcclxuICAgIH1cclxuICB9LCBbZ2FtZS5pbWFnZV0pO1xyXG4gIGNvbnN0IGhhbmRsZU1vdXNlTW92ZSA9IChlOiBNb3VzZUV2ZW50PEhUTUxFbGVtZW50PikgPT4ge1xyXG4gICAgY29uc3QgY2FyZCA9IGNhcmRSZWYuY3VycmVudDtcclxuICAgIGlmIChcclxuICAgICAgIWNhcmQgfHxcclxuICAgICAgdHlwZW9mIHdpbmRvdyA9PT0gXCJ1bmRlZmluZWRcIiB8fFxyXG4gICAgICAhd2luZG93Lm1hdGNoTWVkaWEoXCIoaG92ZXI6IGhvdmVyKSBhbmQgKHBvaW50ZXI6IGZpbmUpXCIpLm1hdGNoZXMgfHxcclxuICAgICAgd2luZG93Lm1hdGNoTWVkaWEoXCIocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogcmVkdWNlKVwiKS5tYXRjaGVzXHJcbiAgICApIHtcclxuICAgICAgcmV0dXJuO1xyXG4gICAgfVxyXG4gICAgY29uc3QgcmVjdCA9IGNhcmQuZ2V0Qm91bmRpbmdDbGllbnRSZWN0KCk7XHJcbiAgICBjb25zdCB4ID0gKGUuY2xpZW50WCAtIHJlY3QubGVmdCkgLyByZWN0LndpZHRoO1xyXG4gICAgY29uc3QgeSA9IChlLmNsaWVudFkgLSByZWN0LnRvcCkgLyByZWN0LmhlaWdodDtcclxuICAgIGNvbnN0IHRpbHRZID0gKCh4IC0gMC41KSAqIDgpLnRvRml4ZWQoMik7XHJcbiAgICBjb25zdCB0aWx0WCA9ICgoMC41IC0geSkgKiA4KS50b0ZpeGVkKDIpO1xyXG4gICAgY2FyZC5zdHlsZS5zZXRQcm9wZXJ0eShcIi0tdGlsdC14XCIsIGAke3RpbHRYfWRlZ2ApO1xyXG4gICAgY2FyZC5zdHlsZS5zZXRQcm9wZXJ0eShcIi0tdGlsdC15XCIsIGAke3RpbHRZfWRlZ2ApO1xyXG4gICAgY2FyZC5zdHlsZS5zZXRQcm9wZXJ0eShcIi0tZ2xvdy14XCIsIGAkeyh4ICogMTAwKS50b0ZpeGVkKDEpfSVgKTtcclxuICAgIGNhcmQuc3R5bGUuc2V0UHJvcGVydHkoXCItLWdsb3cteVwiLCBgJHsoeSAqIDEwMCkudG9GaXhlZCgxKX0lYCk7XHJcbiAgfTtcclxuICBjb25zdCBoYW5kbGVNb3VzZUxlYXZlID0gKCkgPT4ge1xyXG4gICAgY29uc3QgY2FyZCA9IGNhcmRSZWYuY3VycmVudDtcclxuICAgIGlmICghY2FyZCkgcmV0dXJuO1xyXG4gICAgY2FyZC5zdHlsZS5zZXRQcm9wZXJ0eShcIi0tdGlsdC14XCIsIFwiMGRlZ1wiKTtcclxuICAgIGNhcmQuc3R5bGUuc2V0UHJvcGVydHkoXCItLXRpbHQteVwiLCBcIjBkZWdcIik7XHJcbiAgfTtcclxuICBjb25zdCBiYWRnZSA9IGdhbWUuaXNOZXdcclxuICAgID8geyBsYWJlbDogXCJORVcgUkVMRUFTRVwiLCBjbHM6IFwiYmFkZ2UtbmV3XCIsIGljb246IGZhQm9sdCB9XHJcbiAgICA6IGdhbWUuaXNCZXN0U2VsbGVyXHJcbiAgICAgID8geyBsYWJlbDogXCJCRVNUIFNFTExFUlwiLCBjbHM6IFwiYmFkZ2UtYmVzdFwiLCBpY29uOiBmYUNyb3duIH1cclxuICAgICAgOiBnYW1lLmlzT25TYWxlXHJcbiAgICAgICAgPyB7IGxhYmVsOiBg4oiSJHtnYW1lLmRpc2NvdW50UGVyY2VudGFnZX0lYCwgY2xzOiBcImJhZGdlLXNhbGVcIiwgaWNvbjogZmFUYWcgfVxyXG4gICAgICAgIDogeyBsYWJlbDogXCJUUkVORElOR1wiLCBjbHM6IFwiYmFkZ2UtdHJlbmRpbmdcIiwgaWNvbjogZmFGaXJlIH07XHJcbiAgcmV0dXJuIChcclxuICAgIDxhcnRpY2xlXHJcbiAgICAgIHJlZj17Y2FyZFJlZn1cclxuICAgICAgY2xhc3NOYW1lPXtgZ2FtZS1jYXJkICR7Y2xhc3NOYW1lfWAudHJpbSgpfVxyXG4gICAgICBvbk1vdXNlTW92ZT17aGFuZGxlTW91c2VNb3ZlfVxyXG4gICAgICBvbk1vdXNlTGVhdmU9e2hhbmRsZU1vdXNlTGVhdmV9XHJcbiAgICA+XHJcbiAgICAgIDxkaXYgY2xhc3NOYW1lPXtgY2FyZC1hcnQtd3JhcCAke2xvYWRlZCA/IFwiXCIgOiBcImxvYWRpbmdcIn1gfT5cclxuICAgICAgICA8TGlua1xyXG4gICAgICAgICAgdG89XCIvZ2FtZS8kc2x1Z1wiXHJcbiAgICAgICAgICBwYXJhbXM9e3sgc2x1ZzogZ2FtZS5zbHVnIH19XHJcbiAgICAgICAgICBjbGFzc05hbWU9XCJjYXJkLW1haW4tbGlua1wiXHJcbiAgICAgICAgICBhcmlhLWxhYmVsPXtgVmlldyAke2dhbWUudGl0bGV9YH1cclxuICAgICAgICA+XHJcbiAgICAgICAgICB7ZmFpbGVkIHx8ICghYXJ0ICYmICFnYW1lLmltYWdlLnN0YXJ0c1dpdGgoXCJodHRwczovL1wiKSkgPyAoXHJcbiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiaW1hZ2UtZmFsbGJhY2tcIj5cclxuICAgICAgICAgICAgICA8Rm9udEF3ZXNvbWVJY29uIGljb249e2ZhR2FtZXBhZH0gLz5cclxuICAgICAgICAgICAgICA8c3Bhbj57Z2FtZS50aXRsZX08L3NwYW4+XHJcbiAgICAgICAgICAgIDwvZGl2PlxyXG4gICAgICAgICAgKSA6ICFhcnQgPyAoXHJcbiAgICAgICAgICAgIDxpbWdcclxuICAgICAgICAgICAgICByZWY9e2ltYWdlUmVmfVxyXG4gICAgICAgICAgICAgIHNyYz17Z2FtZS5pbWFnZX1cclxuICAgICAgICAgICAgICBhbHQ9e2Ake2dhbWUudGl0bGV9IGdhbWUgY292ZXJgfVxyXG4gICAgICAgICAgICAgIGNsYXNzTmFtZT1cImNhcmQtYXJ0XCJcclxuICAgICAgICAgICAgICBkZWNvZGluZz1cImFzeW5jXCJcclxuICAgICAgICAgICAgICBsb2FkaW5nPVwibGF6eVwiXHJcbiAgICAgICAgICAgICAgb25Mb2FkPXsoKSA9PiBzZXRMb2FkZWQodHJ1ZSl9XHJcbiAgICAgICAgICAgICAgb25FcnJvcj17KCkgPT4ge1xyXG4gICAgICAgICAgICAgICAgc2V0TG9hZGVkKHRydWUpO1xyXG4gICAgICAgICAgICAgICAgc2V0RmFpbGVkKHRydWUpO1xyXG4gICAgICAgICAgICAgIH19XHJcbiAgICAgICAgICAgIC8+XHJcbiAgICAgICAgICApIDogKFxyXG4gICAgICAgICAgICA8cGljdHVyZT5cclxuICAgICAgICAgICAgICA8c291cmNlIHR5cGU9XCJpbWFnZS9hdmlmXCIgc3JjU2V0PXthcnQuYXZpZlNyY1NldH0gc2l6ZXM9e0NBUkRfU0laRVN9IC8+XHJcbiAgICAgICAgICAgICAgPHNvdXJjZSB0eXBlPVwiaW1hZ2Uvd2VicFwiIHNyY1NldD17YXJ0LndlYnBTcmNTZXR9IHNpemVzPXtDQVJEX1NJWkVTfSAvPlxyXG4gICAgICAgICAgICAgIDxpbWdcclxuICAgICAgICAgICAgICAgIHJlZj17aW1hZ2VSZWZ9XHJcbiAgICAgICAgICAgICAgICBzcmM9e2FydC5zcmN9XHJcbiAgICAgICAgICAgICAgICBhbHQ9e2Ake2dhbWUudGl0bGV9IGdhbWUgY292ZXJgfVxyXG4gICAgICAgICAgICAgICAgY2xhc3NOYW1lPVwiY2FyZC1hcnRcIlxyXG4gICAgICAgICAgICAgICAgd2lkdGg9e2FydC53aWR0aH1cclxuICAgICAgICAgICAgICAgIGhlaWdodD17YXJ0LmhlaWdodH1cclxuICAgICAgICAgICAgICAgIGRlY29kaW5nPVwiYXN5bmNcIlxyXG4gICAgICAgICAgICAgICAgbG9hZGluZz1cImxhenlcIlxyXG4gICAgICAgICAgICAgICAgb25Mb2FkPXsoKSA9PiBzZXRMb2FkZWQodHJ1ZSl9XHJcbiAgICAgICAgICAgICAgICBvbkVycm9yPXsoKSA9PiB7XHJcbiAgICAgICAgICAgICAgICAgIHNldEZhaWxlZCh0cnVlKTtcclxuICAgICAgICAgICAgICAgICAgc2V0TG9hZGVkKHRydWUpO1xyXG4gICAgICAgICAgICAgICAgfX1cclxuICAgICAgICAgICAgICAvPlxyXG4gICAgICAgICAgICA8L3BpY3R1cmU+XHJcbiAgICAgICAgICApfVxyXG4gICAgICAgIDwvTGluaz5cclxuICAgICAgICA8c3BhbiBjbGFzc05hbWU9e2BjYXJkLWJhZGdlICR7YmFkZ2UuY2xzfWB9PlxyXG4gICAgICAgICAgPEZvbnRBd2Vzb21lSWNvbiBpY29uPXtiYWRnZS5pY29ufSAvPlxyXG4gICAgICAgICAge2JhZGdlLmxhYmVsfVxyXG4gICAgICAgIDwvc3Bhbj5cclxuICAgICAgICA8QnV0dG9uXHJcbiAgICAgICAgICB2YXJpYW50PVwiZ2hvc3RcIlxyXG4gICAgICAgICAgc2l6ZT1cImljb25cIlxyXG4gICAgICAgICAgY2xhc3NOYW1lPXtgY2FyZC13aXNoICR7c2F2ZWQgPyBcInNhdmVkXCIgOiBcIlwifWB9XHJcbiAgICAgICAgICBhcmlhLWxhYmVsPXtgJHtzYXZlZCA/IFwiUmVtb3ZlXCIgOiBcIkFkZFwifSAke2dhbWUudGl0bGV9ICR7c2F2ZWQgPyBcImZyb21cIiA6IFwidG9cIn0gd2lzaGxpc3RgfVxyXG4gICAgICAgICAgYXJpYS1wcmVzc2VkPXtzYXZlZH1cclxuICAgICAgICAgIHRpdGxlPVwiV2lzaGxpc3RcIlxyXG4gICAgICAgICAgb25DbGljaz17KCkgPT4gKG9uV2lzaGxpc3RDbGljayA/IG9uV2lzaGxpc3RDbGljaygpIDogc3RvcmUud2lzaChnYW1lKSl9XHJcbiAgICAgICAgPlxyXG4gICAgICAgICAgPEZvbnRBd2Vzb21lSWNvbiBpY29uPXtzYXZlZCA/IGZhSGVhcnRTb2xpZCA6IGZhSGVhcnRSZWd1bGFyfSAvPlxyXG4gICAgICAgIDwvQnV0dG9uPlxyXG4gICAgICAgIDxCdXR0b25cclxuICAgICAgICAgIHZhcmlhbnQ9XCJzZWNvbmRhcnlcIlxyXG4gICAgICAgICAgc2l6ZT1cInNtXCJcclxuICAgICAgICAgIGNsYXNzTmFtZT1cInF1aWNrLWFjdGlvblwiXHJcbiAgICAgICAgICBvbkNsaWNrPXsoKSA9PiBzdG9yZS5zZXRRdWljayhnYW1lKX1cclxuICAgICAgICA+XHJcbiAgICAgICAgICA8Rm9udEF3ZXNvbWVJY29uIGljb249e2ZhRXllfSAvPiBRdWljayB2aWV3XHJcbiAgICAgICAgPC9CdXR0b24+XHJcbiAgICAgIDwvZGl2PlxyXG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cImNhcmQtYm9keVwiPlxyXG4gICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiY2FyZC1wbGF0Zm9ybVwiPlxyXG4gICAgICAgICAgPEZvbnRBd2Vzb21lSWNvbiBpY29uPXtmYUdhbWVwYWR9IC8+XHJcbiAgICAgICAgICB7W1xyXG4gICAgICAgICAgICBnYW1lLnN1cHBvcnRlZFBsYXRmb3Jtcy5zb21lKChwKSA9PiBwLnN0YXJ0c1dpdGgoXCJQU1wiKSkgJiYgXCJQbGF5U3RhdGlvblwiLFxyXG4gICAgICAgICAgICBnYW1lLnN1cHBvcnRlZFBsYXRmb3Jtcy5zb21lKChwKSA9PiBwLnN0YXJ0c1dpdGgoXCJYYm94XCIpKSAmJiBcIlhib3hcIixcclxuICAgICAgICAgICAgZ2FtZS5zdXBwb3J0ZWRQbGF0Zm9ybXMuaW5jbHVkZXMoXCJQQ1wiKSAmJiBcIlBDXCIsXHJcbiAgICAgICAgICBdXHJcbiAgICAgICAgICAgIC5maWx0ZXIoQm9vbGVhbilcclxuICAgICAgICAgICAgLmpvaW4oXCIgwrcgXCIpfVxyXG4gICAgICAgIDwvZGl2PlxyXG4gICAgICAgIDxMaW5rIHRvPVwiL2dhbWUvJHNsdWdcIiBwYXJhbXM9e3sgc2x1ZzogZ2FtZS5zbHVnIH19PlxyXG4gICAgICAgICAgPGgzIHRpdGxlPXtnYW1lLnRpdGxlfT57Z2FtZS50aXRsZX08L2gzPlxyXG4gICAgICAgIDwvTGluaz5cclxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImNhcmQtcmF0aW5nXCI+XHJcbiAgICAgICAgICA8Rm9udEF3ZXNvbWVJY29uIGljb249e2ZhU3Rhcn0gLz5cclxuICAgICAgICAgIDxzdHJvbmc+e2dhbWUucmF0aW5nLnRvRml4ZWQoMSl9PC9zdHJvbmc+XHJcbiAgICAgICAgICA8c3Bhbj4oe2dhbWUucmV2aWV3Q291bnQudG9Mb2NhbGVTdHJpbmcoKX0pPC9zcGFuPlxyXG4gICAgICAgICAgPHNwYW4+wrcge2dhbWUuY2F0ZWdvcnl9PC9zcGFuPlxyXG4gICAgICAgIDwvZGl2PlxyXG4gICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiY2FyZC1ib3R0b21cIj5cclxuICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiY2FyZC1wcmljZVwiPlxyXG4gICAgICAgICAgICA8c3Ryb25nPnttb25leShnYW1lLnByaWNlKX08L3N0cm9uZz5cclxuICAgICAgICAgICAge2dhbWUuaXNPblNhbGUgJiYgPHNwYW4gY2xhc3NOYW1lPVwib2xkLXByaWNlXCI+e21vbmV5KGdhbWUub3JpZ2luYWxQcmljZSl9PC9zcGFuPn1cclxuICAgICAgICAgIDwvZGl2PlxyXG4gICAgICAgICAgPEJ1dHRvblxyXG4gICAgICAgICAgICB2YXJpYW50PVwiZ2hvc3RcIlxyXG4gICAgICAgICAgICBzaXplPVwiaWNvblwiXHJcbiAgICAgICAgICAgIGNsYXNzTmFtZT1cImFkZC1pY29uXCJcclxuICAgICAgICAgICAgdGl0bGU9XCJBZGQgdG8gY2FydFwiXHJcbiAgICAgICAgICAgIGFyaWEtbGFiZWw9e2BBZGQgJHtnYW1lLnRpdGxlfSB0byBjYXJ0YH1cclxuICAgICAgICAgICAgb25DbGljaz17KCkgPT4gc3RvcmUuYWRkKGdhbWUpfVxyXG4gICAgICAgICAgPlxyXG4gICAgICAgICAgICA8Rm9udEF3ZXNvbWVJY29uIGljb249e2ZhQmFnU2hvcHBpbmd9IC8+XHJcbiAgICAgICAgICA8L0J1dHRvbj5cclxuICAgICAgICA8L2Rpdj5cclxuICAgICAgPC9kaXY+XHJcbiAgICA8L2FydGljbGU+XHJcbiAgKTtcclxufVxyXG4vLyBNZW1vaXplZDogY2F0YWxvZ3VlIHBhZ2VzIHJlbmRlciB+MzAgY2FyZHMgYW5kIHJlLXJlbmRlciB3aGVuZXZlciBhIGZpbHRlciBjaGFuZ2VzLlxyXG4vLyBQcm9wcyAoZ2FtZSBvYmplY3QgaWRlbnRpdHksIGNsYXNzTmFtZSkgc3RheSByZWZlcmVudGlhbGx5IHN0YWJsZSBmb3IgY2FyZHMgdGhhdCBwZXJzaXN0LlxyXG5leHBvcnQgY29uc3QgR2FtZUNhcmQgPSBtZW1vKEdhbWVDYXJkQ29tcG9uZW50KTtcclxuZXhwb3J0IGZ1bmN0aW9uIEdhbWVTZWN0aW9uKHtcclxuICB0aXRsZSxcclxuICBzdWJ0aXRsZSxcclxuICBpdGVtcyxcclxuICB0byA9IFwiL3BsYXlzdGF0aW9uXCIsXHJcbn06IHtcclxuICB0aXRsZTogc3RyaW5nO1xyXG4gIHN1YnRpdGxlOiBzdHJpbmc7XHJcbiAgaXRlbXM6IEdhbWVbXTtcclxuICB0bz86IFwiL3BsYXlzdGF0aW9uXCIgfCBcIi94Ym94XCIgfCBcIi9vZmZlcnNcIjtcclxufSkge1xyXG4gIHJldHVybiAoXHJcbiAgICA8c2VjdGlvbiBjbGFzc05hbWU9XCJzZWN0aW9uIGNvbnRhaW5lci1zdG9yZSByZXZlYWxcIj5cclxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJzZWN0aW9uLWhlYWRpbmdcIj5cclxuICAgICAgICA8ZGl2PlxyXG4gICAgICAgICAgPGgyPnt0aXRsZX08L2gyPlxyXG4gICAgICAgICAgPHA+e3N1YnRpdGxlfTwvcD5cclxuICAgICAgICA8L2Rpdj5cclxuICAgICAgICA8TGluayB0bz17dG99IGNsYXNzTmFtZT1cInNlY3Rpb24tbGlua1wiPlxyXG4gICAgICAgICAgVmlldyBhbGwgZ2FtZXMgPEZvbnRBd2Vzb21lSWNvbiBpY29uPXtmYUFycm93UmlnaHR9IC8+XHJcbiAgICAgICAgPC9MaW5rPlxyXG4gICAgICA8L2Rpdj5cclxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJnYW1lcy1ncmlkXCI+XHJcbiAgICAgICAge2l0ZW1zLm1hcCgoZ2FtZSkgPT4gKFxyXG4gICAgICAgICAgPEdhbWVDYXJkIGdhbWU9e2dhbWV9IGtleT17Z2FtZS5pZH0gLz5cclxuICAgICAgICApKX1cclxuICAgICAgPC9kaXY+XHJcbiAgICA8L3NlY3Rpb24+XHJcbiAgKTtcclxufVxyXG5leHBvcnQgZnVuY3Rpb24gUHJvZHVjdEFjdGlvbnMoeyBnYW1lIH06IHsgZ2FtZTogR2FtZSB9KSB7XHJcbiAgY29uc3Qgc3RvcmUgPSB1c2VTdG9yZSgpO1xyXG4gIGNvbnN0IGlzU2F2ZWQgPSBzdG9yZS53aXNobGlzdC5pbmNsdWRlcyhnYW1lLmlkKTtcclxuICByZXR1cm4gKFxyXG4gICAgPD5cclxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJwbGF0Zm9ybS10YWdzXCI+XHJcbiAgICAgICAge2dhbWUuc3VwcG9ydGVkUGxhdGZvcm1zLm1hcCgocCkgPT4gKFxyXG4gICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwidGFnXCIga2V5PXtwfT5cclxuICAgICAgICAgICAgPEZvbnRBd2Vzb21lSWNvbiBpY29uPXtmYUdhbWVwYWR9IGNsYXNzTmFtZT1cInRleHQtWzEycHhdXCIgLz5cclxuICAgICAgICAgICAge3B9XHJcbiAgICAgICAgICA8L3NwYW4+XHJcbiAgICAgICAgKSl9XHJcbiAgICAgIDwvZGl2PlxyXG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cImRldGFpbC1wcmljZVwiPlxyXG4gICAgICAgIDxzdHJvbmc+e21vbmV5KGdhbWUucHJpY2UpfTwvc3Ryb25nPlxyXG4gICAgICAgIHtnYW1lLmlzT25TYWxlICYmIChcclxuICAgICAgICAgIDw+XHJcbiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cIm9sZC1wcmljZVwiPnttb25leShnYW1lLm9yaWdpbmFsUHJpY2UpfTwvc3Bhbj5cclxuICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwiZGlzY291bnRcIj7iiJJ7Z2FtZS5kaXNjb3VudFBlcmNlbnRhZ2V9JTwvc3Bhbj5cclxuICAgICAgICAgIDwvPlxyXG4gICAgICAgICl9XHJcbiAgICAgIDwvZGl2PlxyXG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cInByb2R1Y3QtYWN0aW9ucyBmbGV4IGZsZXgtd3JhcCBnYXAtM1wiPlxyXG4gICAgICAgIDxCdXR0b24gdmFyaWFudD1cImNpbmVtYXRpY1wiIGNsYXNzTmFtZT1cImRldGFpbHMtYnV5XCIgb25DbGljaz17KCkgPT4gc3RvcmUuYWRkKGdhbWUpfT5cclxuICAgICAgICAgIDxGb250QXdlc29tZUljb24gaWNvbj17ZmFCYWdTaG9wcGluZ30gLz4gQWRkIHRvIGNhcnRcclxuICAgICAgICA8L0J1dHRvbj5cclxuICAgICAgICA8QnV0dG9uXHJcbiAgICAgICAgICB2YXJpYW50PVwib3V0bGluZVwiXHJcbiAgICAgICAgICBzaXplPVwiaWNvblwiXHJcbiAgICAgICAgICBjbGFzc05hbWU9XCJkZXRhaWxzLXdpc2hcIlxyXG4gICAgICAgICAgYXJpYS1sYWJlbD17YCR7aXNTYXZlZCA/IFwiUmVtb3ZlIGZyb21cIiA6IFwiQWRkIHRvXCJ9IHdpc2hsaXN0YH1cclxuICAgICAgICAgIGFyaWEtcHJlc3NlZD17aXNTYXZlZH1cclxuICAgICAgICAgIG9uQ2xpY2s9eygpID0+IHN0b3JlLndpc2goZ2FtZSl9XHJcbiAgICAgICAgPlxyXG4gICAgICAgICAgPEZvbnRBd2Vzb21lSWNvbiBpY29uPXtpc1NhdmVkID8gZmFIZWFydFNvbGlkIDogZmFIZWFydFJlZ3VsYXJ9IGNsYXNzTmFtZT1cIndpc2gtaGVhcnRcIiAvPlxyXG4gICAgICAgIDwvQnV0dG9uPlxyXG4gICAgICA8L2Rpdj5cclxuICAgIDwvPlxyXG4gICk7XHJcbn1cclxuLyogRm9ybWF0cyBhIHJlbGVhc2UgZGF0ZSBmb3IgdGhlIEFib3V0IG1ldGFkYXRhIHJvd3MsIGtlZXBpbmcgdGhlIHNhbWUgd29yZGluZ1xyXG4gICBydWxlcyB0aGUgaGVybyB1c2VzIChUQkEgLyBwbGFpbiBkYXRlKS4gKi9cclxuZnVuY3Rpb24gYWJvdXRSZWxlYXNlRGF0ZShnYW1lOiBHYW1lKSB7XHJcbiAgaWYgKGdhbWUucmVsZWFzZVN0YXR1cyA9PT0gXCJSZWxlYXNlIGRhdGUgVEJBXCIgfHwgIS9eXFxkezR9LVxcZHsyfS1cXGR7Mn0kLy50ZXN0KGdhbWUucmVsZWFzZURhdGUpKSB7XHJcbiAgICByZXR1cm4gXCJSZWxlYXNlIGRhdGUgVEJBXCI7XHJcbiAgfVxyXG4gIHJldHVybiBuZXcgRGF0ZShgJHtnYW1lLnJlbGVhc2VEYXRlfVQxMjowMDowMGApLnRvTG9jYWxlRGF0ZVN0cmluZyhcImVuLVVTXCIsIHtcclxuICAgIG1vbnRoOiBcImxvbmdcIixcclxuICAgIGRheTogXCJudW1lcmljXCIsXHJcbiAgICB5ZWFyOiBcIm51bWVyaWNcIixcclxuICB9KTtcclxufVxyXG4vKiBHYW1lLXNwZWNpZmljIEFib3V0IGJsb2NrIGZvciB0aGUgR2FtZSBEZXRhaWxzIHBhZ2UuIFJlbmRlcnMgdGhlIGRlc2NyaXB0aW9uXHJcbiAgIGluIGEgc3BhY2lvdXMgbGVmdCBjb2x1bW4gd2l0aCBhIGxpZ2h0d2VpZ2h0IFJlYWQgbW9yZSAvIFJlYWQgbGVzcyBjb250cm9sXHJcbiAgIChvbmx5IHNob3duIHdoZW4gdGhlIGNvcHkgYWN0dWFsbHkgb3ZlcmZsb3dzKSwgdGhlIGdhbWUncyBtZXRhZGF0YSBpbiBhbGlnbmVkXHJcbiAgIGxhYmVsL3ZhbHVlIHJvd3MsIGFuZCBpdHMgY2F0ZWdvcnkgdGFncyBhcyBjaGlwcy4gRXZlcnl0aGluZyBpcyBzY29wZWQgdG9cclxuICAgYC5nYW1lLWFib3V0YCBzbyBubyBzaGFyZWQgc3R5bGVzIGNoYW5nZS4gKi9cclxuZXhwb3J0IGZ1bmN0aW9uIEdhbWVBYm91dCh7IGdhbWUgfTogeyBnYW1lOiBHYW1lIH0pIHtcclxuICBjb25zdCBbZXhwYW5kZWQsIHNldEV4cGFuZGVkXSA9IHVzZVN0YXRlKGZhbHNlKTtcclxuICBjb25zdCBbY2FuRXhwYW5kLCBzZXRDYW5FeHBhbmRdID0gdXNlU3RhdGUoZmFsc2UpO1xyXG4gIGNvbnN0IHRleHRSZWYgPSB1c2VSZWY8SFRNTFBhcmFncmFwaEVsZW1lbnQ+KG51bGwpO1xyXG4gIHVzZUVmZmVjdCgoKSA9PiB7XHJcbiAgICBjb25zdCBlbCA9IHRleHRSZWYuY3VycmVudDtcclxuICAgIGlmICghZWwpIHJldHVybjtcclxuICAgIGNvbnN0IG1lYXN1cmUgPSAoKSA9PiB7XHJcbiAgICAgIC8vIE9ubHkgdGhlIGNsYW1wZWQgc3RhdGUgY2FuIG92ZXJmbG93OyBrZWVwIHRoZSBjb250cm9sIG9uY2Uga25vd24uXHJcbiAgICAgIGlmIChleHBhbmRlZCkgcmV0dXJuO1xyXG4gICAgICBzZXRDYW5FeHBhbmQoZWwuc2Nyb2xsSGVpZ2h0ID4gZWwuY2xpZW50SGVpZ2h0ICsgMSk7XHJcbiAgICB9O1xyXG4gICAgbWVhc3VyZSgpO1xyXG4gICAgaWYgKHR5cGVvZiBSZXNpemVPYnNlcnZlciA9PT0gXCJ1bmRlZmluZWRcIikgcmV0dXJuO1xyXG4gICAgY29uc3Qgb2JzZXJ2ZXIgPSBuZXcgUmVzaXplT2JzZXJ2ZXIobWVhc3VyZSk7XHJcbiAgICBvYnNlcnZlci5vYnNlcnZlKGVsKTtcclxuICAgIHJldHVybiAoKSA9PiBvYnNlcnZlci5kaXNjb25uZWN0KCk7XHJcbiAgfSwgW2V4cGFuZGVkLCBnYW1lLmlkLCBnYW1lLmFib3V0XSk7XHJcbiAgaWYgKCFnYW1lLmFib3V0KSByZXR1cm4gbnVsbDtcclxuICBjb25zdCBwYXJhZ3JhcGhJZCA9IGBhYm91dC0ke2dhbWUuaWR9YDtcclxuICBjb25zdCBnZW5yZXMgPSBbZ2FtZS5jYXRlZ29yeSwgLi4uKGdhbWUuc2Vjb25kYXJ5Q2F0ZWdvcmllcyA/PyBbXSldLmpvaW4oXCIsIFwiKTtcclxuICBjb25zdCByb3dzID0gW1xyXG4gICAgeyBsYWJlbDogXCJEZXZlbG9wZXJcIiwgdmFsdWU6IGdhbWUuZGV2ZWxvcGVyIH0sXHJcbiAgICB7IGxhYmVsOiBcIlB1Ymxpc2hlclwiLCB2YWx1ZTogZ2FtZS5wdWJsaXNoZXIgfSxcclxuICAgIHsgbGFiZWw6IFwiUmVsZWFzZSBEYXRlXCIsIHZhbHVlOiBhYm91dFJlbGVhc2VEYXRlKGdhbWUpIH0sXHJcbiAgICB7IGxhYmVsOiBcIkdlbnJlXCIsIHZhbHVlOiBnZW5yZXMgfSxcclxuICBdLmZpbHRlcigocm93KSA9PiBCb29sZWFuKHJvdy52YWx1ZSkpO1xyXG4gIC8vIE9ubHkgc3VyZmFjZSBhIHJhdGluZyAvIHJldmlldyBjb3VudCB0aGF0IGFjdHVhbGx5IGV4aXN0cywgc28gdW5yZWxlYXNlZFxyXG4gIC8vIHRpdGxlcyAocmV2aWV3Q291bnQgMCkgbmV2ZXIgc2hvdyBhIG1pc2xlYWRpbmcgXCIwXCIgb3IgZmFicmljYXRlZCBmaWd1cmUuXHJcbiAgY29uc3QgaGFzUmF0aW5nID0gTnVtYmVyLmlzRmluaXRlKGdhbWUucmF0aW5nKSAmJiBnYW1lLnJhdGluZyA+IDA7XHJcbiAgY29uc3QgaGFzUmV2aWV3Q291bnQgPSBOdW1iZXIuaXNGaW5pdGUoZ2FtZS5yZXZpZXdDb3VudCkgJiYgZ2FtZS5yZXZpZXdDb3VudCA+IDA7XHJcbiAgcmV0dXJuIChcclxuICAgIDxzZWN0aW9uIGNsYXNzTmFtZT1cInNlY3Rpb24gY29udGFpbmVyLXN0b3JlIGdhbWUtYWJvdXRcIj5cclxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJhYm91dC1ncmlkXCI+XHJcbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJhYm91dC1tYWluXCI+XHJcbiAgICAgICAgICA8aDI+QWJvdXQ8L2gyPlxyXG4gICAgICAgICAgPHBcclxuICAgICAgICAgICAgaWQ9e3BhcmFncmFwaElkfVxyXG4gICAgICAgICAgICByZWY9e3RleHRSZWZ9XHJcbiAgICAgICAgICAgIGNsYXNzTmFtZT17YGFib3V0LXRleHQke2V4cGFuZGVkID8gXCJcIiA6IFwiIGlzLWNsYW1wZWRcIn1gfVxyXG4gICAgICAgICAgPlxyXG4gICAgICAgICAgICB7Z2FtZS5hYm91dH1cclxuICAgICAgICAgIDwvcD5cclxuICAgICAgICAgIHtjYW5FeHBhbmQgJiYgKFxyXG4gICAgICAgICAgICA8YnV0dG9uXHJcbiAgICAgICAgICAgICAgdHlwZT1cImJ1dHRvblwiXHJcbiAgICAgICAgICAgICAgY2xhc3NOYW1lPVwiYWJvdXQtdG9nZ2xlXCJcclxuICAgICAgICAgICAgICBhcmlhLWV4cGFuZGVkPXtleHBhbmRlZH1cclxuICAgICAgICAgICAgICBhcmlhLWNvbnRyb2xzPXtwYXJhZ3JhcGhJZH1cclxuICAgICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiBzZXRFeHBhbmRlZCgodmFsdWUpID0+ICF2YWx1ZSl9XHJcbiAgICAgICAgICAgID5cclxuICAgICAgICAgICAgICB7ZXhwYW5kZWQgPyBcIlJlYWQgbGVzc1wiIDogXCJSZWFkIG1vcmVcIn1cclxuICAgICAgICAgICAgICA8Rm9udEF3ZXNvbWVJY29uIGljb249e2V4cGFuZGVkID8gZmFDaGV2cm9uVXAgOiBmYUNoZXZyb25Eb3dufSAvPlxyXG4gICAgICAgICAgICA8L2J1dHRvbj5cclxuICAgICAgICAgICl9XHJcbiAgICAgICAgPC9kaXY+XHJcbiAgICAgICAgeyhoYXNSYXRpbmcgfHwgcm93cy5sZW5ndGggPiAwKSAmJiAoXHJcbiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImFib3V0LXNpZGVcIj5cclxuICAgICAgICAgICAge2hhc1JhdGluZyAmJiAoXHJcbiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJhYm91dC1yYXRpbmdcIj5cclxuICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiYWJvdXQtcmF0aW5nLXZhbHVlXCI+XHJcbiAgICAgICAgICAgICAgICAgIDxzdHJvbmc+e2dhbWUucmF0aW5nLnRvRml4ZWQoMSl9PC9zdHJvbmc+XHJcbiAgICAgICAgICAgICAgICAgIDxzcGFuPi8gNTwvc3Bhbj5cclxuICAgICAgICAgICAgICAgIDwvZGl2PlxyXG4gICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJhYm91dC1yYXRpbmctZGV0YWlsXCI+XHJcbiAgICAgICAgICAgICAgICAgIDxkaXZcclxuICAgICAgICAgICAgICAgICAgICBjbGFzc05hbWU9XCJhYm91dC1yYXRpbmctc3RhcnNcIlxyXG4gICAgICAgICAgICAgICAgICAgIHJvbGU9XCJpbWdcIlxyXG4gICAgICAgICAgICAgICAgICAgIGFyaWEtbGFiZWw9e2BSYXRlZCAke2dhbWUucmF0aW5nLnRvRml4ZWQoMSl9IG91dCBvZiA1YH1cclxuICAgICAgICAgICAgICAgICAgPlxyXG4gICAgICAgICAgICAgICAgICAgIHtbMSwgMiwgMywgNCwgNV0ubWFwKChzdGFyKSA9PiAoXHJcbiAgICAgICAgICAgICAgICAgICAgICA8Rm9udEF3ZXNvbWVJY29uXHJcbiAgICAgICAgICAgICAgICAgICAgICAgIGtleT17c3Rhcn1cclxuICAgICAgICAgICAgICAgICAgICAgICAgaWNvbj17ZmFTdGFyfVxyXG4gICAgICAgICAgICAgICAgICAgICAgICBjbGFzc05hbWU9e3N0YXIgPD0gTWF0aC5yb3VuZChnYW1lLnJhdGluZykgPyB1bmRlZmluZWQgOiBcImlzLW9mZlwifVxyXG4gICAgICAgICAgICAgICAgICAgICAgLz5cclxuICAgICAgICAgICAgICAgICAgICApKX1cclxuICAgICAgICAgICAgICAgICAgPC9kaXY+XHJcbiAgICAgICAgICAgICAgICAgIHtoYXNSZXZpZXdDb3VudCAmJiAoXHJcbiAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwiYWJvdXQtcmF0aW5nLWNvdW50XCI+XHJcbiAgICAgICAgICAgICAgICAgICAgICB7Z2FtZS5yZXZpZXdDb3VudC50b0xvY2FsZVN0cmluZygpfSByZXZpZXdzXHJcbiAgICAgICAgICAgICAgICAgICAgPC9zcGFuPlxyXG4gICAgICAgICAgICAgICAgICApfVxyXG4gICAgICAgICAgICAgICAgPC9kaXY+XHJcbiAgICAgICAgICAgICAgPC9kaXY+XHJcbiAgICAgICAgICAgICl9XHJcbiAgICAgICAgICAgIHtyb3dzLmxlbmd0aCA+IDAgJiYgKFxyXG4gICAgICAgICAgICAgIDxkbCBjbGFzc05hbWU9XCJhYm91dC1tZXRhXCI+XHJcbiAgICAgICAgICAgICAgICB7cm93cy5tYXAoKHJvdykgPT4gKFxyXG4gICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImFib3V0LW1ldGEtcm93XCIga2V5PXtyb3cubGFiZWx9PlxyXG4gICAgICAgICAgICAgICAgICAgIDxkdD57cm93LmxhYmVsfTwvZHQ+XHJcbiAgICAgICAgICAgICAgICAgICAgPGRkPntyb3cudmFsdWV9PC9kZD5cclxuICAgICAgICAgICAgICAgICAgPC9kaXY+XHJcbiAgICAgICAgICAgICAgICApKX1cclxuICAgICAgICAgICAgICA8L2RsPlxyXG4gICAgICAgICAgICApfVxyXG4gICAgICAgICAgPC9kaXY+XHJcbiAgICAgICAgKX1cclxuICAgICAgPC9kaXY+XHJcbiAgICAgIHtnYW1lLnRhZ3MgJiYgZ2FtZS50YWdzLmxlbmd0aCA+IDAgJiYgKFxyXG4gICAgICAgIDx1bCBjbGFzc05hbWU9XCJhYm91dC10YWdzXCIgYXJpYS1sYWJlbD1cIkdhbWUgdGFnc1wiPlxyXG4gICAgICAgICAge2dhbWUudGFncy5tYXAoKHRhZykgPT4gKFxyXG4gICAgICAgICAgICA8bGkgY2xhc3NOYW1lPVwidGFnXCIga2V5PXt0YWd9PlxyXG4gICAgICAgICAgICAgIHt0YWd9XHJcbiAgICAgICAgICAgIDwvbGk+XHJcbiAgICAgICAgICApKX1cclxuICAgICAgICA8L3VsPlxyXG4gICAgICApfVxyXG4gICAgPC9zZWN0aW9uPlxyXG4gICk7XHJcbn1cclxuIl0sImZpbGUiOiJDOi9Vc2Vycy9Vc2VyL0Rlc2t0b3AvUHJvamVjdHMvVllSQS92eXJhLXN0b3JlL3NyYy9jb21wb25lbnRzL3N0b3JlL2dhbWUtY2FyZC50c3gifQ==

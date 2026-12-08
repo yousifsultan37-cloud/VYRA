@@ -4,11 +4,12 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
 import { toast } from "sonner";
-import { addCartItem, games, type CartItem, type Game } from "@/data/catalog";
+import { addCartItem, getGameById, type CartItem, type Game } from "@/data/catalog";
 interface Store {
   cart: CartItem[];
   wishlist: string[];
@@ -27,6 +28,8 @@ const Context = createContext<Store | null>(null);
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [wishlist, setWishlist] = useState<string[]>([]);
+  const wishlistRef = useRef(wishlist);
+  wishlistRef.current = wishlist;
   const [theme, setTheme] = useState("dark");
   const [ready, setReady] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
@@ -46,14 +49,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
               typeof item?.id === "string" &&
               Number.isInteger(item?.quantity) &&
               item.quantity > 0 &&
-              games.some((g) => g.id === item.id),
+              Boolean(getGameById(item.id)),
           ),
         );
       if (Array.isArray(savedWish))
         setWishlist(
-          savedWish.filter(
-            (id): id is string => typeof id === "string" && games.some((g) => g.id === id),
-          ),
+          savedWish.filter((id): id is string => typeof id === "string" && Boolean(getGameById(id))),
         );
       setTheme(
         localStorage.getItem("vyra-theme") ??
@@ -89,15 +90,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (n < 1) return;
     setCart((c) => c.map((item) => (item.id === id ? { ...item, quantity: n } : item)));
   }, []);
-  const wish = useCallback(
-    (game: Game) => {
-      setWishlist((w) =>
-        w.includes(game.id) ? w.filter((id) => id !== game.id) : [...w, game.id],
-      );
-      toast(wishlist.includes(game.id) ? "Removed from wishlist" : "Added to wishlist");
-    },
-    [wishlist],
-  );
+  const wish = useCallback((game: Game) => {
+    const removing = wishlistRef.current.includes(game.id);
+    setWishlist((w) =>
+      w.includes(game.id) ? w.filter((id) => id !== game.id) : [...w, game.id],
+    );
+    toast(removing ? "Removed from wishlist" : "Added to wishlist");
+  }, []);
   const toggleTheme = useCallback(() => setTheme((t) => (t === "dark" ? "light" : "dark")), []);
   const value: Store = useMemo(
     () => ({

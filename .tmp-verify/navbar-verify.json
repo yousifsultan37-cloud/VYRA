@@ -1,0 +1,758 @@
+[
+  {
+    "viewport": "desktop",
+    "theme": "dark",
+    "page": "home",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "4px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(40, 22, 32)",
+      "blur": "blur(0px)",
+      "brand": "rgb(40, 22, 32)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "14px",
+      "bg": "rgba(31, 19, 26, 0.66)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 700,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "desktop",
+    "theme": "dark",
+    "page": "details",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "4px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(0px)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "14px",
+      "bg": "rgba(31, 19, 26, 0.66)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 700,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "desktop",
+    "theme": "dark",
+    "page": "playstation",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "4px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(0px)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "14px",
+      "bg": "rgba(31, 19, 26, 0.66)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 700,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "desktop",
+    "theme": "dark",
+    "page": "offers",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "4px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(0px)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "14px",
+      "bg": "rgba(31, 19, 26, 0.66)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 700,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "desktop",
+    "theme": "dark",
+    "page": "wishlist",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "4px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(0px)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "14px",
+      "bg": "rgba(31, 19, 26, 0.66)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 219,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "desktop",
+    "theme": "dark",
+    "page": "cart",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "4px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(0px)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "14px",
+      "bg": "rgba(31, 19, 26, 0.66)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 54,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "desktop",
+    "theme": "dark",
+    "page": "contact",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "4px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(0px)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "14px",
+      "bg": "rgba(31, 19, 26, 0.66)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 285,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "desktop",
+    "theme": "light",
+    "page": "home",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "4px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(40, 22, 32)",
+      "blur": "blur(0px)",
+      "brand": "rgb(40, 22, 32)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "14px",
+      "bg": "oklch(0.99 0.006 350 / 0.74)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 700,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "desktop",
+    "theme": "light",
+    "page": "details",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "4px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0.98 0.009 350)",
+      "blur": "blur(0px)",
+      "brand": "oklch(0.98 0.009 350)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "14px",
+      "bg": "oklch(0.99 0.006 350 / 0.74)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 700,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "desktop",
+    "theme": "light",
+    "page": "playstation",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "4px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(0px)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "14px",
+      "bg": "oklch(0.99 0.006 350 / 0.74)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 700,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "desktop",
+    "theme": "light",
+    "page": "offers",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "4px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(0px)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "14px",
+      "bg": "oklch(0.99 0.006 350 / 0.74)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 700,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "desktop",
+    "theme": "light",
+    "page": "wishlist",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "4px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(0px)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "14px",
+      "bg": "oklch(0.99 0.006 350 / 0.74)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 219,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "desktop",
+    "theme": "light",
+    "page": "cart",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "4px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(0px)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "14px",
+      "bg": "oklch(0.99 0.006 350 / 0.74)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 54,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "desktop",
+    "theme": "light",
+    "page": "contact",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "4px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(0px)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "14px",
+      "bg": "oklch(0.99 0.006 350 / 0.74)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 285,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "mobile",
+    "theme": "dark",
+    "page": "home",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "-2px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(40, 22, 32)",
+      "blur": "blur(0px)",
+      "brand": "rgb(40, 22, 32)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "8px",
+      "bg": "rgba(31, 19, 26, 0.66)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 700,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "mobile",
+    "theme": "dark",
+    "page": "details",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "-2px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(0px)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "8px",
+      "bg": "rgba(31, 19, 26, 0.66)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 700,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "mobile",
+    "theme": "dark",
+    "page": "playstation",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "-2px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(0px)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "8px",
+      "bg": "rgba(31, 19, 26, 0.66)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 700,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "mobile",
+    "theme": "dark",
+    "page": "offers",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "-2px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(0px)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "8px",
+      "bg": "rgba(31, 19, 26, 0.66)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 700,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "mobile",
+    "theme": "dark",
+    "page": "wishlist",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "-2px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(0px)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "8px",
+      "bg": "rgba(31, 19, 26, 0.66)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 640,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "mobile",
+    "theme": "dark",
+    "page": "cart",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "-2px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(0px)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "8px",
+      "bg": "rgba(31, 19, 26, 0.66)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 423,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "mobile",
+    "theme": "dark",
+    "page": "contact",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "-2px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(0px)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "8px",
+      "bg": "rgba(31, 19, 26, 0.66)",
+      "color": "rgb(245, 237, 239)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "rgb(245, 237, 239)",
+      "navCount": 1,
+      "scrollY": 649,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "mobile",
+    "theme": "light",
+    "page": "home",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "-2px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(40, 22, 32)",
+      "blur": "blur(0px)",
+      "brand": "rgb(40, 22, 32)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "8px",
+      "bg": "oklch(0.99 0.006 350 / 0.74)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 700,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "mobile",
+    "theme": "light",
+    "page": "details",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "-2px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0.98 0.009 350)",
+      "blur": "blur(0px)",
+      "brand": "oklch(0.98 0.009 350)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "8px",
+      "bg": "oklch(0.99 0.006 350 / 0.74)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 700,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "mobile",
+    "theme": "light",
+    "page": "playstation",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "-2px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(0px)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "8px",
+      "bg": "oklch(0.99 0.006 350 / 0.74)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 700,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "mobile",
+    "theme": "light",
+    "page": "offers",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "-2px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(0px)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "8px",
+      "bg": "oklch(0.99 0.006 350 / 0.74)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 700,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "mobile",
+    "theme": "light",
+    "page": "wishlist",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "-2px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(0px)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "8px",
+      "bg": "oklch(0.99 0.006 350 / 0.74)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 640,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "mobile",
+    "theme": "light",
+    "page": "cart",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "-2px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(0px)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "8px",
+      "bg": "oklch(0.99 0.006 350 / 0.74)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 423,
+      "overflowX": false
+    }
+  },
+  {
+    "viewport": "mobile",
+    "theme": "light",
+    "page": "contact",
+    "atTop": {
+      "cls": "site-header ",
+      "top": "-2px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(0px)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 0,
+      "overflowX": false
+    },
+    "scrolled": {
+      "cls": "site-header scrolled",
+      "top": "8px",
+      "bg": "oklch(0.99 0.006 350 / 0.74)",
+      "color": "oklch(0.23 0.033 345)",
+      "blur": "blur(18px) saturate(1.35)",
+      "brand": "oklch(0.23 0.033 345)",
+      "navCount": 1,
+      "scrollY": 649,
+      "overflowX": false
+    }
+  }
+]

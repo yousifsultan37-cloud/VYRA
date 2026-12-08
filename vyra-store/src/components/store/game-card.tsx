@@ -18,7 +18,8 @@ import {
 import { faHeart as faHeartRegular } from "@fortawesome/free-regular-svg-icons";
 import { Button } from "@/components/ui/button";
 import { artFor } from "@/data/art";
-import { money, type Game } from "@/data/catalog";
+import { formatReleaseDate, money, type Game } from "@/data/catalog";
+import { prefersReducedMotion } from "@/lib/utils";
 import { useStore } from "./store-context";
 const CARD_SIZES = "(max-width: 760px) 46vw, (max-width: 1150px) 23vw, 300px";
 export function GameImage({
@@ -39,6 +40,9 @@ export function GameImage({
   const [failed, setFailed] = useState(false);
   const src = srcOverride ?? (hero ? game.backgroundImage : game.image);
   const art = artFor(src);
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
   if (failed || (!art && !src.startsWith("https://"))) {
     return (
       <div className={`image-fallback ${className}`} role="img" aria-label={game.title}>
@@ -94,23 +98,25 @@ function GameCardComponent({
   const art = artFor(game.image);
   const imageRef = useRef<HTMLImageElement>(null);
   const cardRef = useRef<HTMLElement>(null);
+  const canTiltRef = useRef(false);
   useEffect(() => {
+    setLoaded(false);
+    setFailed(false);
     const image = imageRef.current;
     if (image?.complete) {
       setLoaded(true);
       if (!image.naturalWidth) setFailed(true);
     }
   }, [game.image]);
+  const handleMouseEnter = () => {
+    canTiltRef.current =
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      !prefersReducedMotion();
+  };
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
     const card = cardRef.current;
-    if (
-      !card ||
-      typeof window === "undefined" ||
-      !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
+    if (!card || !canTiltRef.current) return;
     const rect = card.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
@@ -138,6 +144,7 @@ function GameCardComponent({
     <article
       ref={cardRef}
       className={`game-card ${className}`.trim()}
+      onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
@@ -326,18 +333,6 @@ export function ProductActions({ game }: { game: Game }) {
     </>
   );
 }
-/* Formats a release date for the About metadata rows, keeping the same wording
-   rules the hero uses (TBA / plain date). */
-function aboutReleaseDate(game: Game) {
-  if (game.releaseStatus === "Release date TBA" || !/^\d{4}-\d{2}-\d{2}$/.test(game.releaseDate)) {
-    return "Release date TBA";
-  }
-  return new Date(`${game.releaseDate}T12:00:00`).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
-}
 /* Game-specific About block for the Game Details page. Renders the description
    in a spacious left column with a lightweight Read more / Read less control
    (only shown when the copy actually overflows), the game's metadata in aligned
@@ -367,7 +362,7 @@ export function GameAbout({ game }: { game: Game }) {
   const rows = [
     { label: "Developer", value: game.developer },
     { label: "Publisher", value: game.publisher },
-    { label: "Release Date", value: aboutReleaseDate(game) },
+    { label: "Release Date", value: formatReleaseDate(game) },
     { label: "Genre", value: genres },
   ].filter((row) => Boolean(row.value));
   // Only surface a rating / review count that actually exists, so unreleased

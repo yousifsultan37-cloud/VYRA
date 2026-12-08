@@ -1,0 +1,66 @@
+﻿node : ERR desktop/dark/home: {"exceptionId":1,"text":"Uncaught","lineNumber":3,"columnNumber":13,"scriptId":"6","stack
+Trace":{"callFrames":[{"functionName":"","scriptId":"6","url":"","lineNumber":3,"columnNumber":13},{"functionName":"","
+scriptId":"6","url":"","lineNumber":15,"columnNumber":2}]},"exception":{"type":"object","subtype":"error","className":"
+TypeError","description":"TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 
+'Element'.\n    at <anonymous>:4:14\n    at <anonymous>:16:3","objectId":"8510863759221290586.2.2"}}
+At line:15 char:1578
++ ... M = 'dumb'; node "C:\Users\User\Desktop\Projects\VYRA\.tmp-verify\nav ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERR desktop/dar...21290586.2.2"}}:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ok  desktop/dark/details  TOP site-header  top=4px bg=rgba(0, 0, 0, 0) color=rgb(245, 237, 239) | SCROLL site-header  
+top=5.06568px bg=rgba(31, 19, 26, 0.07)
+ok  desktop/dark/playstation  TOP site-header  top=4px bg=rgba(0, 0, 0, 0) color=rgb(245, 237, 239) | SCROLL 
+site-header scrolled top=14px bg=rgba(31, 19, 26, 0.66)
+ok  desktop/dark/offers  TOP site-header  top=4px bg=rgba(0, 0, 0, 0) color=rgb(245, 237, 239) | SCROLL site-header 
+scrolled top=14px bg=rgba(31, 19, 26, 0.66)
+ok  desktop/dark/wishlist  TOP site-header  top=4px bg=rgba(0, 0, 0, 0) color=rgb(245, 237, 239) | SCROLL site-header 
+scrolled top=14px bg=rgba(31, 19, 26, 0.66)
+ok  desktop/dark/cart  TOP site-header  top=4px bg=rgba(0, 0, 0, 0) color=rgb(245, 237, 239) | SCROLL site-header 
+scrolled top=14px bg=rgba(31, 19, 26, 0.66)
+ok  desktop/dark/contact  TOP site-header  top=4px bg=rgba(0, 0, 0, 0) color=rgb(245, 237, 239) | SCROLL site-header 
+scrolled top=14px bg=rgba(31, 19, 26, 0.66)
+ok  desktop/light/home  TOP site-header  top=4px bg=rgba(0, 0, 0, 0) color=rgb(40, 22, 32) | SCROLL site-header 
+scrolled top=14px bg=oklch(0.99 0.006 350 / 0.74)
+ok  desktop/light/details  TOP site-header  top=4px bg=rgba(0, 0, 0, 0) color=oklch(0.98 0.009 350) | SCROLL 
+site-header scrolled top=14px bg=oklch(0.99 0.006 350 / 0.74)
+ok  desktop/light/playstation  TOP site-header  top=4px bg=rgba(0, 0, 0, 0) color=oklch(0.23 0.033 345) | SCROLL 
+site-header scrolled top=14px bg=oklch(0.99 0.006 350 / 0.74)
+ok  desktop/light/offers  TOP site-header  top=4px bg=rgba(0, 0, 0, 0) color=oklch(0.23 0.033 345) | SCROLL 
+site-header scrolled top=14px bg=oklch(0.99 0.006 350 / 0.74)
+ok  desktop/light/wishlist  TOP site-header  top=4px bg=rgba(0, 0, 0, 0) color=oklch(0.23 0.033 345) | SCROLL 
+site-header scrolled top=14px bg=oklch(0.99 0.006 350 / 0.74)
+ok  desktop/light/cart  TOP site-header  top=4px bg=rgba(0, 0, 0, 0) color=oklch(0.23 0.033 345) | SCROLL site-header 
+scrolled top=14px bg=oklch(0.99 0.006 350 / 0.74)
+ok  desktop/light/contact  TOP site-header  top=4px bg=rgba(0, 0, 0, 0) color=oklch(0.23 0.033 345) | SCROLL 
+site-header scrolled top=14px bg=oklch(0.99 0.006 350 / 0.74)
+ok  mobile/dark/home  TOP site-header  top=-2px bg=rgba(0, 0, 0, 0) color=rgb(40, 22, 32) | SCROLL site-header 
+scrolled top=8px bg=rgba(31, 19, 26, 0.66)
+ok  mobile/dark/details  TOP site-header  top=-2px bg=rgba(0, 0, 0, 0) color=rgb(245, 237, 239) | SCROLL site-header 
+scrolled top=8px bg=rgba(31, 19, 26, 0.66)
+ok  mobile/dark/playstation  TOP site-header  top=-2px bg=rgba(0, 0, 0, 0) color=rgb(245, 237, 239) | SCROLL 
+site-header scrolled top=8px bg=rgba(31, 19, 26, 0.66)
+ok  mobile/dark/offers  TOP site-header  top=-2px bg=rgba(0, 0, 0, 0) color=rgb(245, 237, 239) | SCROLL site-header 
+scrolled top=8px bg=rgba(31, 19, 26, 0.66)
+ok  mobile/dark/wishlist  TOP site-header  top=-2px bg=rgba(0, 0, 0, 0) color=rgb(245, 237, 239) | SCROLL site-header 
+scrolled top=8px bg=rgba(31, 19, 26, 0.66)
+ok  mobile/dark/cart  TOP site-header  top=-2px bg=rgba(0, 0, 0, 0) color=rgb(245, 237, 239) | SCROLL site-header 
+scrolled top=8px bg=rgba(31, 19, 26, 0.66)
+ok  mobile/dark/contact  TOP site-header  top=-2px bg=rgba(0, 0, 0, 0) color=rgb(245, 237, 239) | SCROLL site-header 
+scrolled top=8px bg=rgba(31, 19, 26, 0.66)
+ok  mobile/light/home  TOP site-header  top=-2px bg=rgba(0, 0, 0, 0) color=rgb(40, 22, 32) | SCROLL site-header 
+scrolled top=8px bg=oklch(0.99 0.006 350 / 0.74)
+ok  mobile/light/details  TOP site-header  top=-2px bg=rgba(0, 0, 0, 0) color=oklch(0.98 0.009 350) | SCROLL 
+site-header scrolled top=8px bg=oklch(0.99 0.006 350 / 0.74)
+ok  mobile/light/playstation  TOP site-header  top=-2px bg=rgba(0, 0, 0, 0) color=oklch(0.23 0.033 345) | SCROLL 
+site-header scrolled top=8px bg=oklch(0.99 0.006 350 / 0.74)
+ok  mobile/light/offers  TOP site-header  top=-2px bg=rgba(0, 0, 0, 0) color=oklch(0.23 0.033 345) | SCROLL 
+site-header scrolled top=8px bg=oklch(0.99 0.006 350 / 0.74)
+ok  mobile/light/wishlist  TOP site-header  top=-2px bg=rgba(0, 0, 0, 0) color=oklch(0.23 0.033 345) | SCROLL 
+site-header scrolled top=8px bg=oklch(0.99 0.006 350 / 0.74)
+ok  mobile/light/cart  TOP site-header  top=-2px bg=rgba(0, 0, 0, 0) color=oklch(0.23 0.033 345) | SCROLL site-header 
+scrolled top=8px bg=oklch(0.99 0.006 350 / 0.74)
+ok  mobile/light/contact  TOP site-header  top=-2px bg=rgba(0, 0, 0, 0) color=oklch(0.23 0.033 345) | SCROLL 
+site-header scrolled top=8px bg=oklch(0.99 0.006 350 / 0.74)
+DONE 28

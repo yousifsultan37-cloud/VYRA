@@ -1,0 +1,386 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/store/form-page.tsx");const useState = __vite__cjsImport0_react["useState"];const _jsxDEV = __vite__cjsImport6_react_jsxDevRuntime["jsxDEV"]; const _Fragment = __vite__cjsImport6_react_jsxDevRuntime["Fragment"];import __vite__cjsImport0_react from "/node_modules/.vite/deps/react.js?v=590e0340";
+import { Link } from "/node_modules/@tanstack/react-router/dist/esm/index.dev.js?v=590e0340";
+import { FontAwesomeIcon } from "/node_modules/.vite/deps/@fortawesome_react-fontawesome.js?v=590e0340";
+import { faArrowRight, faCircleCheck, faEnvelope } from "/node_modules/.vite/deps/@fortawesome_free-solid-svg-icons.js?v=590e0340";
+import { toast } from "/node_modules/.vite/deps/sonner.js?v=590e0340";
+import { Button } from "/src/components/ui/button.tsx";
+var _jsxFileName = "C:/Users/User/Desktop/Projects/VYRA/vyra-store/src/components/store/form-page.tsx";
+import __vite__cjsImport6_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=590e0340";
+var _s = $RefreshSig$();
+export function FormPage({ kind }) {
+	_s();
+	const [submitted, setSubmitted] = useState(false);
+	const [error, setError] = useState("");
+	const title = kind === "contact" ? "Let’s talk games." : kind === "login" ? "Welcome back." : "Join the next adventure.";
+	function submit(e) {
+		e.preventDefault();
+		setError("");
+		const data = new FormData(e.currentTarget);
+		const password = String(data.get("password") ?? "");
+		if (kind === "register" && password !== data.get("confirm")) {
+			setError("Your passwords don’t match.");
+			toast.error("Your passwords don’t match.");
+			return;
+		}
+		setSubmitted(true);
+		toast.success(kind === "contact" ? "Message validated — demo only." : "Details validated — demo only.");
+	}
+	return /* @__PURE__ */ _jsxDEV("section", {
+		className: "container-store page-content",
+		"data-tsd-source": "/src/components/store/form-page.tsx:32:5",
+		children: /* @__PURE__ */ _jsxDEV("div", {
+			className: "form-page",
+			"data-tsd-source": "/src/components/store/form-page.tsx:33:7",
+			children: [
+				/* @__PURE__ */ _jsxDEV("span", {
+					className: "eyebrow",
+					"data-tsd-source": "/src/components/store/form-page.tsx:34:9",
+					children: kind === "contact" ? "Here for our players" : "The VYRA community"
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 34,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ _jsxDEV("h1", {
+					"data-tsd-source": "/src/components/store/form-page.tsx:37:9",
+					children: title
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 37,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ _jsxDEV("p", {
+					className: "text-muted-foreground text-sm leading-7",
+					"data-tsd-source": "/src/components/store/form-page.tsx:38:9",
+					children: kind === "contact" ? "A question, a recommendation, or your next favourite game. We’d love to hear it." : kind === "login" ? "Your next favourite game is just around the corner." : "One place for all the worlds you want to explore."
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 38,
+					columnNumber: 9
+				}, this),
+				submitted ? /* @__PURE__ */ _jsxDEV("div", {
+					className: "form-status mt-8",
+					role: "status",
+					"data-tsd-source": "/src/components/store/form-page.tsx:46:11",
+					children: [
+						/* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+							icon: faCircleCheck,
+							"data-tsd-source": "/src/components/store/form-page.tsx:47:13"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 47,
+							columnNumber: 13
+						}, this),
+						/* @__PURE__ */ _jsxDEV("h2", {
+							"data-tsd-source": "/src/components/store/form-page.tsx:48:13",
+							children: kind === "contact" ? "Your message looks great." : "Your details look great."
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 48,
+							columnNumber: 13
+						}, this),
+						/* @__PURE__ */ _jsxDEV("p", {
+							className: "demo-note",
+							"data-tsd-source": "/src/components/store/form-page.tsx:49:13",
+							children: kind === "contact" ? "This is a frontend demo. Your message was validated but not sent." : "This is a frontend demo. No account was created and you are not signed in."
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 49,
+							columnNumber: 13
+						}, this),
+						/* @__PURE__ */ _jsxDEV(Button, {
+							variant: "outline",
+							className: "mt-4",
+							onClick: () => setSubmitted(false),
+							"data-tsd-source": "/src/components/store/form-page.tsx:54:13",
+							children: "Back to form"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 54,
+							columnNumber: 13
+						}, this)
+					]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 46,
+					columnNumber: 11
+				}, this) : /* @__PURE__ */ _jsxDEV("form", {
+					className: "store-form",
+					onSubmit: submit,
+					"data-tsd-source": "/src/components/store/form-page.tsx:59:11",
+					children: [
+						kind !== "login" && /* @__PURE__ */ _jsxDEV("label", {
+							"data-tsd-source": "/src/components/store/form-page.tsx:61:15",
+							children: ["Your name", /* @__PURE__ */ _jsxDEV("input", {
+								className: "field",
+								name: "name",
+								required: true,
+								minLength: 2,
+								autoComplete: "name",
+								placeholder: "Alex Morgan",
+								"data-tsd-source": "/src/components/store/form-page.tsx:63:17"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 63,
+								columnNumber: 17
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 61,
+							columnNumber: 15
+						}, this),
+						/* @__PURE__ */ _jsxDEV("label", {
+							"data-tsd-source": "/src/components/store/form-page.tsx:73:13",
+							children: ["Email address", /* @__PURE__ */ _jsxDEV("input", {
+								className: "field",
+								type: "email",
+								name: "email",
+								required: true,
+								autoComplete: "email",
+								placeholder: "you@example.com",
+								"data-tsd-source": "/src/components/store/form-page.tsx:75:15"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 75,
+								columnNumber: 15
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 73,
+							columnNumber: 13
+						}, this),
+						kind === "contact" ? /* @__PURE__ */ _jsxDEV(_Fragment, { children: [/* @__PURE__ */ _jsxDEV("label", {
+							"data-tsd-source": "/src/components/store/form-page.tsx:86:17",
+							children: ["Subject", /* @__PURE__ */ _jsxDEV("select", {
+								name: "subject",
+								className: "field",
+								"data-tsd-source": "/src/components/store/form-page.tsx:88:19",
+								children: [
+									/* @__PURE__ */ _jsxDEV("option", {
+										"data-tsd-source": "/src/components/store/form-page.tsx:89:21",
+										children: "General question"
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 89,
+										columnNumber: 21
+									}, this),
+									/* @__PURE__ */ _jsxDEV("option", {
+										"data-tsd-source": "/src/components/store/form-page.tsx:90:21",
+										children: "Game recommendations"
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 90,
+										columnNumber: 21
+									}, this),
+									/* @__PURE__ */ _jsxDEV("option", {
+										"data-tsd-source": "/src/components/store/form-page.tsx:91:21",
+										children: "Order support"
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 91,
+										columnNumber: 21
+									}, this)
+								]
+							}, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 88,
+								columnNumber: 19
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 86,
+							columnNumber: 17
+						}, this), /* @__PURE__ */ _jsxDEV("label", {
+							"data-tsd-source": "/src/components/store/form-page.tsx:94:17",
+							children: ["Your message", /* @__PURE__ */ _jsxDEV("textarea", {
+								className: "field",
+								name: "message",
+								required: true,
+								minLength: 10,
+								placeholder: "What’s on your mind?",
+								"data-tsd-source": "/src/components/store/form-page.tsx:96:19"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 96,
+								columnNumber: 19
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 94,
+							columnNumber: 17
+						}, this)] }, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 85,
+							columnNumber: 15
+						}, this) : /* @__PURE__ */ _jsxDEV(_Fragment, { children: [/* @__PURE__ */ _jsxDEV("label", {
+							"data-tsd-source": "/src/components/store/form-page.tsx:107:17",
+							children: ["Password", /* @__PURE__ */ _jsxDEV("input", {
+								className: "field",
+								name: "password",
+								type: "password",
+								required: true,
+								minLength: 8,
+								autoComplete: kind === "login" ? "current-password" : "new-password",
+								placeholder: "At least 8 characters",
+								"data-tsd-source": "/src/components/store/form-page.tsx:109:19"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 109,
+								columnNumber: 19
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 107,
+							columnNumber: 17
+						}, this), kind === "register" && /* @__PURE__ */ _jsxDEV("label", {
+							"data-tsd-source": "/src/components/store/form-page.tsx:120:19",
+							children: ["Confirm password", /* @__PURE__ */ _jsxDEV("input", {
+								className: "field",
+								type: "password",
+								name: "confirm",
+								required: true,
+								minLength: 8,
+								autoComplete: "new-password",
+								placeholder: "Enter your password again",
+								"data-tsd-source": "/src/components/store/form-page.tsx:122:21"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 122,
+								columnNumber: 21
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 120,
+							columnNumber: 19
+						}, this)] }, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 106,
+							columnNumber: 15
+						}, this),
+						error && /* @__PURE__ */ _jsxDEV("p", {
+							className: "text-destructive text-xs",
+							role: "alert",
+							"data-tsd-source": "/src/components/store/form-page.tsx:136:15",
+							children: error
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 136,
+							columnNumber: 15
+						}, this),
+						/* @__PURE__ */ _jsxDEV(Button, {
+							variant: "cinematic",
+							type: "submit",
+							"data-tsd-source": "/src/components/store/form-page.tsx:140:13",
+							children: [kind === "contact" ? /* @__PURE__ */ _jsxDEV(_Fragment, { children: [/* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+								icon: faEnvelope,
+								"data-tsd-source": "/src/components/store/form-page.tsx:143:19"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 143,
+								columnNumber: 19
+							}, this), "Send demo message"] }, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 142,
+								columnNumber: 17
+							}, this) : kind === "login" ? "Demo sign in" : "Create demo account", /* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+								icon: faArrowRight,
+								"data-tsd-source": "/src/components/store/form-page.tsx:151:15"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 151,
+								columnNumber: 15
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 140,
+							columnNumber: 13
+						}, this),
+						/* @__PURE__ */ _jsxDEV("p", {
+							className: "demo-note",
+							"data-tsd-source": "/src/components/store/form-page.tsx:153:13",
+							children: kind === "contact" ? "Demo form — messages are not delivered." : "Demo experience — no real accounts or authentication."
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 153,
+							columnNumber: 13
+						}, this)
+					]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 59,
+					columnNumber: 11
+				}, this),
+				kind !== "contact" && /* @__PURE__ */ _jsxDEV("p", {
+					className: "mt-6 text-center text-xs text-muted-foreground",
+					"data-tsd-source": "/src/components/store/form-page.tsx:161:11",
+					children: [
+						kind === "login" ? "New to VYRA?" : "Already part of the crew?",
+						" ",
+						/* @__PURE__ */ _jsxDEV(Link, {
+							className: "text-rose",
+							to: kind === "login" ? "/register" : "/login",
+							"data-tsd-source": "/src/components/store/form-page.tsx:163:13",
+							children: [
+								kind === "login" ? "Create an account" : "Sign in",
+								" ",
+								/* @__PURE__ */ _jsxDEV(FontAwesomeIcon, {
+									icon: faArrowRight,
+									className: "inline size-3",
+									"data-tsd-source": "/src/components/store/form-page.tsx:165:15"
+								}, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 165,
+									columnNumber: 15
+								}, this)
+							]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 163,
+							columnNumber: 13
+						}, this)
+					]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 161,
+					columnNumber: 11
+				}, this)
+			]
+		}, void 0, true, {
+			fileName: _jsxFileName,
+			lineNumber: 33,
+			columnNumber: 7
+		}, this)
+	}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 32,
+		columnNumber: 5
+	}, this);
+}
+_s(FormPage, "L+dFGWozrGIThVcI7BMJv2NMENU=");
+_c = FormPage;
+var _c;
+$RefreshReg$(_c, "FormPage");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
+import * as __vite_react_currentExports from "/src/components/store/form-page.tsx";
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+
+  const currentExports = __vite_react_currentExports;
+  queueMicrotask(() => {
+    RefreshRuntime.registerExportsForReactRefresh("C:/Users/User/Desktop/Projects/VYRA/vyra-store/src/components/store/form-page.tsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("C:/Users/User/Desktop/Projects/VYRA/vyra-store/src/components/store/form-page.tsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) { return RefreshRuntime.register(type, "C:/Users/User/Desktop/Projects/VYRA/vyra-store/src/components/store/form-page.tsx" + ' ' + id); }
+function $RefreshSig$() { return RefreshRuntime.createSignatureFunctionForTransform(); }
+
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUE7QUFDQTtBQUNBO0FBQ0E7QUFDQTtBQUNBOzs7O0FBQ0E7O0NBQ0E7Q0FDQTtDQUNBLGNBQ0EscUJBQ0Esc0JBQ0EsbUJBQ0Esa0JBQ0E7Q0FDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7R0FDQTtHQUNBO0dBQ0E7RUFDQTtFQUNBO0VBQ0EsY0FDQSx3RkFDQTtDQUNBO0NBQ0EsT0FDQTtFQUFBO0VBQUE7WUFDQTtHQUFBO0dBQUE7YUFBQTtJQUNBO0tBQUE7S0FBQTtlQUNBO0lBQ0E7Ozs7O0lBQ0E7S0FBQTtlQUFXO0lBQUE7Ozs7O0lBQ1g7S0FBQTtLQUFBO2VBQ0EscUJBQ0EscUZBQ0EsbUJBQ0Esd0RBQ0E7SUFDQTs7Ozs7SUFDQSxZQUNBO0tBQUE7S0FBQTtLQUFBO2VBQUE7TUFDQTtPQUFBO09BQUE7TUFBa0Q7Ozs7O01BQ2xEO09BQUE7aUJBQWU7TUFBQTs7Ozs7TUFDZjtPQUFBO09BQUE7aUJBQ0EscUJBQ0Esc0VBQ0E7TUFDQTs7Ozs7TUFDQTtPQUFBO09BQUE7T0FBQTtPQUFBO2lCQUEwRjtNQUUxRjs7Ozs7S0FDQTs7Ozs7ZUFFQTtLQUFBO0tBQUE7S0FBQTtlQUFBO01BQ0Esb0JBQ0E7T0FBQTtpQkFBQSxDQUFvQixhQUVwQjtRQUNBO1FBQ0E7UUFDQTtRQUNBO1FBQ0E7UUFDQTtRQUNBO09BQWdCOzs7O2VBQ2hCOzs7Ozs7TUFFQTtPQUFBO2lCQUFBLENBQWtCLGlCQUVsQjtRQUNBO1FBQ0E7UUFDQTtRQUNBO1FBQ0E7UUFDQTtRQUNBO09BQWM7Ozs7ZUFDZDs7Ozs7O01BQ0EscUJBQ0EsZ0RBQ0E7T0FBQTtpQkFBQSxDQUFzQixXQUV0QjtRQUFBO1FBQUE7UUFBQTtrQkFBQTtTQUNBO1VBQUE7b0JBQTJCO1NBQUE7Ozs7O1NBQzNCO1VBQUE7b0JBQTJCO1NBQUE7Ozs7O1NBQzNCO1VBQUE7b0JBQTJCO1NBQUE7Ozs7O1FBQzNCOzs7OztlQUNBOzs7OztnQkFDQTtPQUFBO2lCQUFBLENBQXNCLGdCQUV0QjtRQUNBO1FBQ0E7UUFDQTtRQUNBO1FBQ0E7UUFDQTtPQUFrQjs7OztlQUNsQjs7Ozs7Y0FDQTs7OztpQkFFQSxnREFDQTtPQUFBO2lCQUFBLENBQXNCLFlBRXRCO1FBQ0E7UUFDQTtRQUNBO1FBQ0E7UUFDQTtRQUNBO1FBQ0E7UUFDQTtPQUFrQjs7OztlQUNsQjs7Ozs7Z0JBQ0EsdUJBQ0E7T0FBQTtpQkFBQSxDQUF3QixvQkFFeEI7UUFDQTtRQUNBO1FBQ0E7UUFDQTtRQUNBO1FBQ0E7UUFDQTtRQUNBO09BQW9COzs7O2VBQ3BCOzs7OztjQUVBOzs7OztNQUVBLFNBQ0E7T0FBQTtPQUFBO09BQUE7aUJBQ0E7TUFDQTs7Ozs7TUFFQTtPQUFBO09BQUE7T0FBQTtpQkFBQSxDQUNBLHFCQUNBLGdEQUNBO1FBQUE7UUFBQTtPQUFxRDs7OztpQkFBQSxtQkFFckQ7Ozs7a0JBQ0EsbUJBQ0EsaUJBRUEsdUJBRUE7UUFBQTtRQUFBO09BQW1EOzs7O2VBQ25EOzs7Ozs7TUFDQTtPQUFBO09BQUE7aUJBQ0EscUJBQ0EsNENBQ0E7TUFDQTs7Ozs7S0FDQTs7Ozs7O0lBRUEsc0JBQ0E7S0FBQTtLQUFBO2VBQUE7TUFDQTtNQUFBO01BQ0E7T0FBQTtPQUFBO09BQUE7aUJBQUE7UUFDQTtRQUFBO1FBQ0E7U0FBQTtTQUFBO1NBQUE7UUFBNkU7Ozs7O09BQzdFOzs7Ozs7S0FDQTs7Ozs7O0dBRUE7Ozs7OztDQUNBOzs7OztBQUVBIiwibmFtZXMiOltdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJmb3JtLXBhZ2UudHN4Il0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB7IHVzZVN0YXRlLCB0eXBlIEZvcm1FdmVudCB9IGZyb20gXCJyZWFjdFwiO1xuaW1wb3J0IHsgTGluayB9IGZyb20gXCJAdGFuc3RhY2svcmVhY3Qtcm91dGVyXCI7XG5pbXBvcnQgeyBGb250QXdlc29tZUljb24gfSBmcm9tIFwiQGZvcnRhd2Vzb21lL3JlYWN0LWZvbnRhd2Vzb21lXCI7XG5pbXBvcnQgeyBmYUFycm93UmlnaHQsIGZhQ2lyY2xlQ2hlY2ssIGZhRW52ZWxvcGUgfSBmcm9tIFwiQGZvcnRhd2Vzb21lL2ZyZWUtc29saWQtc3ZnLWljb25zXCI7XG5pbXBvcnQgeyB0b2FzdCB9IGZyb20gXCJzb25uZXJcIjtcbmltcG9ydCB7IEJ1dHRvbiB9IGZyb20gXCJAL2NvbXBvbmVudHMvdWkvYnV0dG9uXCI7XG5leHBvcnQgZnVuY3Rpb24gRm9ybVBhZ2UoeyBraW5kIH06IHsga2luZDogXCJjb250YWN0XCIgfCBcImxvZ2luXCIgfCBcInJlZ2lzdGVyXCIgfSkge1xuICBjb25zdCBbc3VibWl0dGVkLCBzZXRTdWJtaXR0ZWRdID0gdXNlU3RhdGUoZmFsc2UpO1xuICBjb25zdCBbZXJyb3IsIHNldEVycm9yXSA9IHVzZVN0YXRlKFwiXCIpO1xuICBjb25zdCB0aXRsZSA9XG4gICAga2luZCA9PT0gXCJjb250YWN0XCJcbiAgICAgID8gXCJMZXTigJlzIHRhbGsgZ2FtZXMuXCJcbiAgICAgIDoga2luZCA9PT0gXCJsb2dpblwiXG4gICAgICAgID8gXCJXZWxjb21lIGJhY2suXCJcbiAgICAgICAgOiBcIkpvaW4gdGhlIG5leHQgYWR2ZW50dXJlLlwiO1xuICBmdW5jdGlvbiBzdWJtaXQoZTogRm9ybUV2ZW50PEhUTUxGb3JtRWxlbWVudD4pIHtcbiAgICBlLnByZXZlbnREZWZhdWx0KCk7XG4gICAgc2V0RXJyb3IoXCJcIik7XG4gICAgY29uc3QgZGF0YSA9IG5ldyBGb3JtRGF0YShlLmN1cnJlbnRUYXJnZXQpO1xuICAgIGNvbnN0IHBhc3N3b3JkID0gU3RyaW5nKGRhdGEuZ2V0KFwicGFzc3dvcmRcIikgPz8gXCJcIik7XG4gICAgaWYgKGtpbmQgPT09IFwicmVnaXN0ZXJcIiAmJiBwYXNzd29yZCAhPT0gZGF0YS5nZXQoXCJjb25maXJtXCIpKSB7XG4gICAgICBzZXRFcnJvcihcIllvdXIgcGFzc3dvcmRzIGRvbuKAmXQgbWF0Y2guXCIpO1xuICAgICAgdG9hc3QuZXJyb3IoXCJZb3VyIHBhc3N3b3JkcyBkb27igJl0IG1hdGNoLlwiKTtcbiAgICAgIHJldHVybjtcbiAgICB9XG4gICAgc2V0U3VibWl0dGVkKHRydWUpO1xuICAgIHRvYXN0LnN1Y2Nlc3MoXG4gICAgICBraW5kID09PSBcImNvbnRhY3RcIiA/IFwiTWVzc2FnZSB2YWxpZGF0ZWQg4oCUIGRlbW8gb25seS5cIiA6IFwiRGV0YWlscyB2YWxpZGF0ZWQg4oCUIGRlbW8gb25seS5cIixcbiAgICApO1xuICB9XG4gIHJldHVybiAoXG4gICAgPHNlY3Rpb24gY2xhc3NOYW1lPVwiY29udGFpbmVyLXN0b3JlIHBhZ2UtY29udGVudFwiPlxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJmb3JtLXBhZ2VcIj5cbiAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwiZXllYnJvd1wiPlxuICAgICAgICAgIHtraW5kID09PSBcImNvbnRhY3RcIiA/IFwiSGVyZSBmb3Igb3VyIHBsYXllcnNcIiA6IFwiVGhlIFZZUkEgY29tbXVuaXR5XCJ9XG4gICAgICAgIDwvc3Bhbj5cbiAgICAgICAgPGgxPnt0aXRsZX08L2gxPlxuICAgICAgICA8cCBjbGFzc05hbWU9XCJ0ZXh0LW11dGVkLWZvcmVncm91bmQgdGV4dC1zbSBsZWFkaW5nLTdcIj5cbiAgICAgICAgICB7a2luZCA9PT0gXCJjb250YWN0XCJcbiAgICAgICAgICAgID8gXCJBIHF1ZXN0aW9uLCBhIHJlY29tbWVuZGF0aW9uLCBvciB5b3VyIG5leHQgZmF2b3VyaXRlIGdhbWUuIFdl4oCZZCBsb3ZlIHRvIGhlYXIgaXQuXCJcbiAgICAgICAgICAgIDoga2luZCA9PT0gXCJsb2dpblwiXG4gICAgICAgICAgICAgID8gXCJZb3VyIG5leHQgZmF2b3VyaXRlIGdhbWUgaXMganVzdCBhcm91bmQgdGhlIGNvcm5lci5cIlxuICAgICAgICAgICAgICA6IFwiT25lIHBsYWNlIGZvciBhbGwgdGhlIHdvcmxkcyB5b3Ugd2FudCB0byBleHBsb3JlLlwifVxuICAgICAgICA8L3A+XG4gICAgICAgIHtzdWJtaXR0ZWQgPyAoXG4gICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJmb3JtLXN0YXR1cyBtdC04XCIgcm9sZT1cInN0YXR1c1wiPlxuICAgICAgICAgICAgPEZvbnRBd2Vzb21lSWNvbiBpY29uPXtmYUNpcmNsZUNoZWNrfSAvPlxuICAgICAgICAgICAgPGgyPntraW5kID09PSBcImNvbnRhY3RcIiA/IFwiWW91ciBtZXNzYWdlIGxvb2tzIGdyZWF0LlwiIDogXCJZb3VyIGRldGFpbHMgbG9vayBncmVhdC5cIn08L2gyPlxuICAgICAgICAgICAgPHAgY2xhc3NOYW1lPVwiZGVtby1ub3RlXCI+XG4gICAgICAgICAgICAgIHtraW5kID09PSBcImNvbnRhY3RcIlxuICAgICAgICAgICAgICAgID8gXCJUaGlzIGlzIGEgZnJvbnRlbmQgZGVtby4gWW91ciBtZXNzYWdlIHdhcyB2YWxpZGF0ZWQgYnV0IG5vdCBzZW50LlwiXG4gICAgICAgICAgICAgICAgOiBcIlRoaXMgaXMgYSBmcm9udGVuZCBkZW1vLiBObyBhY2NvdW50IHdhcyBjcmVhdGVkIGFuZCB5b3UgYXJlIG5vdCBzaWduZWQgaW4uXCJ9XG4gICAgICAgICAgICA8L3A+XG4gICAgICAgICAgICA8QnV0dG9uIHZhcmlhbnQ9XCJvdXRsaW5lXCIgY2xhc3NOYW1lPVwibXQtNFwiIG9uQ2xpY2s9eygpID0+IHNldFN1Ym1pdHRlZChmYWxzZSl9PlxuICAgICAgICAgICAgICBCYWNrIHRvIGZvcm1cbiAgICAgICAgICAgIDwvQnV0dG9uPlxuICAgICAgICAgIDwvZGl2PlxuICAgICAgICApIDogKFxuICAgICAgICAgIDxmb3JtIGNsYXNzTmFtZT1cInN0b3JlLWZvcm1cIiBvblN1Ym1pdD17c3VibWl0fT5cbiAgICAgICAgICAgIHtraW5kICE9PSBcImxvZ2luXCIgJiYgKFxuICAgICAgICAgICAgICA8bGFiZWw+XG4gICAgICAgICAgICAgICAgWW91ciBuYW1lXG4gICAgICAgICAgICAgICAgPGlucHV0XG4gICAgICAgICAgICAgICAgICBjbGFzc05hbWU9XCJmaWVsZFwiXG4gICAgICAgICAgICAgICAgICBuYW1lPVwibmFtZVwiXG4gICAgICAgICAgICAgICAgICByZXF1aXJlZFxuICAgICAgICAgICAgICAgICAgbWluTGVuZ3RoPXsyfVxuICAgICAgICAgICAgICAgICAgYXV0b0NvbXBsZXRlPVwibmFtZVwiXG4gICAgICAgICAgICAgICAgICBwbGFjZWhvbGRlcj1cIkFsZXggTW9yZ2FuXCJcbiAgICAgICAgICAgICAgICAvPlxuICAgICAgICAgICAgICA8L2xhYmVsPlxuICAgICAgICAgICAgKX1cbiAgICAgICAgICAgIDxsYWJlbD5cbiAgICAgICAgICAgICAgRW1haWwgYWRkcmVzc1xuICAgICAgICAgICAgICA8aW5wdXRcbiAgICAgICAgICAgICAgICBjbGFzc05hbWU9XCJmaWVsZFwiXG4gICAgICAgICAgICAgICAgdHlwZT1cImVtYWlsXCJcbiAgICAgICAgICAgICAgICBuYW1lPVwiZW1haWxcIlxuICAgICAgICAgICAgICAgIHJlcXVpcmVkXG4gICAgICAgICAgICAgICAgYXV0b0NvbXBsZXRlPVwiZW1haWxcIlxuICAgICAgICAgICAgICAgIHBsYWNlaG9sZGVyPVwieW91QGV4YW1wbGUuY29tXCJcbiAgICAgICAgICAgICAgLz5cbiAgICAgICAgICAgIDwvbGFiZWw+XG4gICAgICAgICAgICB7a2luZCA9PT0gXCJjb250YWN0XCIgPyAoXG4gICAgICAgICAgICAgIDw+XG4gICAgICAgICAgICAgICAgPGxhYmVsPlxuICAgICAgICAgICAgICAgICAgU3ViamVjdFxuICAgICAgICAgICAgICAgICAgPHNlbGVjdCBuYW1lPVwic3ViamVjdFwiIGNsYXNzTmFtZT1cImZpZWxkXCI+XG4gICAgICAgICAgICAgICAgICAgIDxvcHRpb24+R2VuZXJhbCBxdWVzdGlvbjwvb3B0aW9uPlxuICAgICAgICAgICAgICAgICAgICA8b3B0aW9uPkdhbWUgcmVjb21tZW5kYXRpb25zPC9vcHRpb24+XG4gICAgICAgICAgICAgICAgICAgIDxvcHRpb24+T3JkZXIgc3VwcG9ydDwvb3B0aW9uPlxuICAgICAgICAgICAgICAgICAgPC9zZWxlY3Q+XG4gICAgICAgICAgICAgICAgPC9sYWJlbD5cbiAgICAgICAgICAgICAgICA8bGFiZWw+XG4gICAgICAgICAgICAgICAgICBZb3VyIG1lc3NhZ2VcbiAgICAgICAgICAgICAgICAgIDx0ZXh0YXJlYVxuICAgICAgICAgICAgICAgICAgICBjbGFzc05hbWU9XCJmaWVsZFwiXG4gICAgICAgICAgICAgICAgICAgIG5hbWU9XCJtZXNzYWdlXCJcbiAgICAgICAgICAgICAgICAgICAgcmVxdWlyZWRcbiAgICAgICAgICAgICAgICAgICAgbWluTGVuZ3RoPXsxMH1cbiAgICAgICAgICAgICAgICAgICAgcGxhY2Vob2xkZXI9XCJXaGF04oCZcyBvbiB5b3VyIG1pbmQ/XCJcbiAgICAgICAgICAgICAgICAgIC8+XG4gICAgICAgICAgICAgICAgPC9sYWJlbD5cbiAgICAgICAgICAgICAgPC8+XG4gICAgICAgICAgICApIDogKFxuICAgICAgICAgICAgICA8PlxuICAgICAgICAgICAgICAgIDxsYWJlbD5cbiAgICAgICAgICAgICAgICAgIFBhc3N3b3JkXG4gICAgICAgICAgICAgICAgICA8aW5wdXRcbiAgICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPVwiZmllbGRcIlxuICAgICAgICAgICAgICAgICAgICBuYW1lPVwicGFzc3dvcmRcIlxuICAgICAgICAgICAgICAgICAgICB0eXBlPVwicGFzc3dvcmRcIlxuICAgICAgICAgICAgICAgICAgICByZXF1aXJlZFxuICAgICAgICAgICAgICAgICAgICBtaW5MZW5ndGg9ezh9XG4gICAgICAgICAgICAgICAgICAgIGF1dG9Db21wbGV0ZT17a2luZCA9PT0gXCJsb2dpblwiID8gXCJjdXJyZW50LXBhc3N3b3JkXCIgOiBcIm5ldy1wYXNzd29yZFwifVxuICAgICAgICAgICAgICAgICAgICBwbGFjZWhvbGRlcj1cIkF0IGxlYXN0IDggY2hhcmFjdGVyc1wiXG4gICAgICAgICAgICAgICAgICAvPlxuICAgICAgICAgICAgICAgIDwvbGFiZWw+XG4gICAgICAgICAgICAgICAge2tpbmQgPT09IFwicmVnaXN0ZXJcIiAmJiAoXG4gICAgICAgICAgICAgICAgICA8bGFiZWw+XG4gICAgICAgICAgICAgICAgICAgIENvbmZpcm0gcGFzc3dvcmRcbiAgICAgICAgICAgICAgICAgICAgPGlucHV0XG4gICAgICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPVwiZmllbGRcIlxuICAgICAgICAgICAgICAgICAgICAgIHR5cGU9XCJwYXNzd29yZFwiXG4gICAgICAgICAgICAgICAgICAgICAgbmFtZT1cImNvbmZpcm1cIlxuICAgICAgICAgICAgICAgICAgICAgIHJlcXVpcmVkXG4gICAgICAgICAgICAgICAgICAgICAgbWluTGVuZ3RoPXs4fVxuICAgICAgICAgICAgICAgICAgICAgIGF1dG9Db21wbGV0ZT1cIm5ldy1wYXNzd29yZFwiXG4gICAgICAgICAgICAgICAgICAgICAgcGxhY2Vob2xkZXI9XCJFbnRlciB5b3VyIHBhc3N3b3JkIGFnYWluXCJcbiAgICAgICAgICAgICAgICAgICAgLz5cbiAgICAgICAgICAgICAgICAgIDwvbGFiZWw+XG4gICAgICAgICAgICAgICAgKX1cbiAgICAgICAgICAgICAgPC8+XG4gICAgICAgICAgICApfVxuICAgICAgICAgICAge2Vycm9yICYmIChcbiAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPVwidGV4dC1kZXN0cnVjdGl2ZSB0ZXh0LXhzXCIgcm9sZT1cImFsZXJ0XCI+XG4gICAgICAgICAgICAgICAge2Vycm9yfVxuICAgICAgICAgICAgICA8L3A+XG4gICAgICAgICAgICApfVxuICAgICAgICAgICAgPEJ1dHRvbiB2YXJpYW50PVwiY2luZW1hdGljXCIgdHlwZT1cInN1Ym1pdFwiPlxuICAgICAgICAgICAgICB7a2luZCA9PT0gXCJjb250YWN0XCIgPyAoXG4gICAgICAgICAgICAgICAgPD5cbiAgICAgICAgICAgICAgICAgIDxGb250QXdlc29tZUljb24gaWNvbj17ZmFFbnZlbG9wZX0gLz5cbiAgICAgICAgICAgICAgICAgIFNlbmQgZGVtbyBtZXNzYWdlXG4gICAgICAgICAgICAgICAgPC8+XG4gICAgICAgICAgICAgICkgOiBraW5kID09PSBcImxvZ2luXCIgPyAoXG4gICAgICAgICAgICAgICAgXCJEZW1vIHNpZ24gaW5cIlxuICAgICAgICAgICAgICApIDogKFxuICAgICAgICAgICAgICAgIFwiQ3JlYXRlIGRlbW8gYWNjb3VudFwiXG4gICAgICAgICAgICAgICl9XG4gICAgICAgICAgICAgIDxGb250QXdlc29tZUljb24gaWNvbj17ZmFBcnJvd1JpZ2h0fSAvPlxuICAgICAgICAgICAgPC9CdXR0b24+XG4gICAgICAgICAgICA8cCBjbGFzc05hbWU9XCJkZW1vLW5vdGVcIj5cbiAgICAgICAgICAgICAge2tpbmQgPT09IFwiY29udGFjdFwiXG4gICAgICAgICAgICAgICAgPyBcIkRlbW8gZm9ybSDigJQgbWVzc2FnZXMgYXJlIG5vdCBkZWxpdmVyZWQuXCJcbiAgICAgICAgICAgICAgICA6IFwiRGVtbyBleHBlcmllbmNlIOKAlCBubyByZWFsIGFjY291bnRzIG9yIGF1dGhlbnRpY2F0aW9uLlwifVxuICAgICAgICAgICAgPC9wPlxuICAgICAgICAgIDwvZm9ybT5cbiAgICAgICAgKX1cbiAgICAgICAge2tpbmQgIT09IFwiY29udGFjdFwiICYmIChcbiAgICAgICAgICA8cCBjbGFzc05hbWU9XCJtdC02IHRleHQtY2VudGVyIHRleHQteHMgdGV4dC1tdXRlZC1mb3JlZ3JvdW5kXCI+XG4gICAgICAgICAgICB7a2luZCA9PT0gXCJsb2dpblwiID8gXCJOZXcgdG8gVllSQT9cIiA6IFwiQWxyZWFkeSBwYXJ0IG9mIHRoZSBjcmV3P1wifXtcIiBcIn1cbiAgICAgICAgICAgIDxMaW5rIGNsYXNzTmFtZT1cInRleHQtcm9zZVwiIHRvPXtraW5kID09PSBcImxvZ2luXCIgPyBcIi9yZWdpc3RlclwiIDogXCIvbG9naW5cIn0+XG4gICAgICAgICAgICAgIHtraW5kID09PSBcImxvZ2luXCIgPyBcIkNyZWF0ZSBhbiBhY2NvdW50XCIgOiBcIlNpZ24gaW5cIn17XCIgXCJ9XG4gICAgICAgICAgICAgIDxGb250QXdlc29tZUljb24gaWNvbj17ZmFBcnJvd1JpZ2h0fSBjbGFzc05hbWU9XCJpbmxpbmUgc2l6ZS0zXCIgLz5cbiAgICAgICAgICAgIDwvTGluaz5cbiAgICAgICAgICA8L3A+XG4gICAgICAgICl9XG4gICAgICA8L2Rpdj5cbiAgICA8L3NlY3Rpb24+XG4gICk7XG59XG4iXSwiZmlsZSI6IkM6L1VzZXJzL1VzZXIvRGVza3RvcC9Qcm9qZWN0cy9WWVJBL3Z5cmEtc3RvcmUvc3JjL2NvbXBvbmVudHMvc3RvcmUvZm9ybS1wYWdlLnRzeCJ9
