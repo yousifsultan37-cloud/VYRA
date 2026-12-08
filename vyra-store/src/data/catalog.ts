@@ -37,6 +37,9 @@ export interface Game {
   screenshots: string[];
 }
 export const games: Game[] = catalog;
+const gamesById = new Map(games.map((g) => [g.id, g]));
+export const getGameById = (id: string): Game | undefined => gamesById.get(id);
+
 // One reusable formatter: constructing Intl.NumberFormat is expensive and money() is called
 // for every price on every render.
 const usdFormatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -47,14 +50,19 @@ export function addCartItem(cart: CartItem[], id: string): CartItem[] {
     ? cart.map((item) => (item.id === id ? { ...item, quantity: item.quantity + 1 } : item))
     : [...cart, { id, quantity: 1 }];
 }
-export function subtotal(cart: CartItem[], products: Game[] = games) {
+export function subtotal(cart: CartItem[], products?: Game[]) {
   return cart.reduce(
-    (sum, item) => sum + (products.find((game) => game.id === item.id)?.price ?? 0) * item.quantity,
+    (sum, item) =>
+      sum +
+      ((products ? products.find((game) => game.id === item.id) : gamesById.get(item.id))?.price ??
+        0) *
+        item.quantity,
     0,
   );
 }
 export function searchGames(query: string) {
   const term = query.trim().toLowerCase();
+  if (!term) return games;
   return games.filter((game) =>
     [
       game.title,
@@ -66,6 +74,17 @@ export function searchGames(query: string) {
       ...game.supportedPlatforms,
     ].some((value) => value.toLowerCase().includes(term)),
   );
+}
+
+export function formatReleaseDate(game: Pick<Game, "releaseDate" | "releaseStatus">): string {
+  if (game.releaseStatus === "Release date TBA" || !/^\d{4}-\d{2}-\d{2}$/.test(game.releaseDate)) {
+    return "Release date TBA";
+  }
+  return new Date(`${game.releaseDate}T12:00:00`).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
 }
 export function pageHead(title: string, description: string, image?: string) {
   return {

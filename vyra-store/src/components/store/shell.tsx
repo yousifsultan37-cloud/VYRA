@@ -30,7 +30,8 @@ import {
   faYoutube,
 } from "@fortawesome/free-brands-svg-icons";
 import { Button } from "@/components/ui/button";
-import { games, money, searchGames, subtotal } from "@/data/catalog";
+import { getGameById, money, searchGames, subtotal } from "@/data/catalog";
+import { prefersReducedMotion } from "@/lib/utils";
 import { GameImage, ProductActions } from "./game-card";
 import { useStore } from "./store-context";
 const platforms = [
@@ -54,8 +55,7 @@ export function Logo() {
       onClick={(e) => {
         if (location.pathname === "/" && typeof window !== "undefined" && window.scrollY > 0) {
           e.preventDefault();
-          const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
         }
       }}
     >
@@ -129,12 +129,18 @@ function SearchBox() {
   const optionId = (id: string) => `${uid}-suggestion-${id}`;
   const inputRef = useRef<HTMLInputElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const blurTimerRef = useRef<number | undefined>(undefined);
   // Same algorithm and data source as before — only the presentation changed.
-  const results = searchGames(query).slice(0, 5);
+  const results = query.trim() ? searchGames(query).slice(0, 5) : [];
   const activeResult = results[active];
   useEffect(() => {
     if (open) inputRef.current?.focus();
   }, [open]);
+  useEffect(() => {
+    return () => {
+      if (blurTimerRef.current !== undefined) window.clearTimeout(blurTimerRef.current);
+    };
+  }, []);
   const close = () => {
     setOpen(false);
     setFocus(false);
@@ -184,8 +190,14 @@ function SearchBox() {
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={focus && activeResult ? optionId(activeResult.id) : undefined}
-          onFocus={() => setFocus(true)}
-          onBlur={() => setTimeout(() => setFocus(false), 180)}
+          onFocus={() => {
+            if (blurTimerRef.current !== undefined) window.clearTimeout(blurTimerRef.current);
+            setFocus(true);
+          }}
+          onBlur={() => {
+            if (blurTimerRef.current !== undefined) window.clearTimeout(blurTimerRef.current);
+            blurTimerRef.current = window.setTimeout(() => setFocus(false), 180);
+          }}
           onChange={(e) => {
             setQuery(e.target.value);
             setActive(0);
@@ -282,9 +294,7 @@ function Header() {
   }, []);
   useEffect(() => setMobile(false), [location.pathname]);
   return (
-    <header
-      className={`site-header ${scrolled ? "scrolled" : ""} ${location.pathname !== "/" ? "inner" : ""}`}
-    >
+    <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
       <div className="container-store header-content">
         <Logo />
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -586,7 +596,7 @@ function StoreOverlays() {
               <>
                 <div className="cart-lines">
                   {store.cart.map((item) => {
-                    const game = games.find((g) => g.id === item.id);
+                    const game = getGameById(item.id);
                     if (!game) return null;
                     return (
                       <div className="cart-line" key={item.id}>

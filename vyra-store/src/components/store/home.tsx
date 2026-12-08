@@ -13,11 +13,38 @@ import {
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { games, money } from "@/data/catalog";
+import { prefersReducedMotion } from "@/lib/utils";
 import { GameImage, GameSection } from "./game-card";
 import { useStore } from "./store-context";
 const heroIds = ["3764200", "4115450", "vyra-gta-vi"];
 // Bright hero artwork reads best with dark text; dark artwork keeps the default light text.
 const darkTextHeroIds = new Set(["3764200"]);
+const HERO_SLIDE_COPY: Record<
+  string,
+  { eyebrow: string; titleMain: string; titleSub: string; description: string }
+> = {
+  "3764200": {
+    eyebrow: "Requiem for the dead.",
+    titleMain: "RESIDENT EVIL",
+    titleSub: "REQUIEM",
+    description:
+      "Nightmare for the living. Prepare to escape death in a heart-stopping survival horror experience that will chill you to your core.",
+  },
+  "4115450": {
+    eyebrow: "66 days to live.",
+    titleMain: "PHANTOM BLADE",
+    titleSub: "ZERO",
+    description:
+      "An elite assassin framed for murder with 66 days to live. Master lightning-fast martial arts across a grim kung-fu punk world.",
+  },
+  "vyra-gta-vi": {
+    eyebrow: "Welcome to Leonida.",
+    titleMain: "GRAND THEFT AUTO",
+    titleSub: "VI",
+    description:
+      "Head to the state of Leonida — home to the neon-soaked streets of Vice City and beyond in the biggest evolution of the Grand Theft Auto series yet.",
+  },
+};
 function Hero() {
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -26,11 +53,12 @@ function Hero() {
   const slides = heroIds.map((id) => games.find((g) => g.id === id)).filter((g) => g !== undefined);
   const game = slides[slide];
   useEffect(() => {
-    if (paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (paused || prefersReducedMotion()) return;
     const timer = setInterval(() => setSlide((i) => (i + 1) % slides.length), 7500);
     return () => clearInterval(timer);
   }, [paused, slides.length]);
   if (!game) return null;
+  const copy = HERO_SLIDE_COPY[game.id];
   const next = (delta: number) => setSlide((i) => (i + delta + slides.length) % slides.length);
   return (
     <section
@@ -52,13 +80,7 @@ function Hero() {
     >
       <GameImage key={game.id} game={game} hero eager className="hero-art" />
       <div className="container-store hero-content" key={`text-${game.id}`}>
-        <div className="eyebrow">
-          {slide === 0
-            ? "Requiem for the dead."
-            : slide === 1
-              ? "66 days to live."
-              : "Welcome to Leonida."}
-        </div>
+        <div className="eyebrow">{copy?.eyebrow}</div>
         <div className="hero-labels">
           <span className="tag">
             <FontAwesomeIcon icon={faGamepad} className="text-[12px]" />
@@ -67,27 +89,16 @@ function Hero() {
           <span className="tag">{game.category} adventure</span>
         </div>
         <h1 className="hero-title">
-          {slide === 0 ? (
+          {copy ? (
             <>
-              RESIDENT EVIL<span className="sub-title">REQUIEM</span>
-            </>
-          ) : slide === 1 ? (
-            <>
-              PHANTOM BLADE<span className="sub-title">ZERO</span>
+              {copy.titleMain}
+              <span className="sub-title">{copy.titleSub}</span>
             </>
           ) : (
-            <>
-              GRAND THEFT AUTO<span className="sub-title">VI</span>
-            </>
+            game.title
           )}
         </h1>
-        <p className="hero-description">
-          {slide === 0
-            ? "Nightmare for the living. Prepare to escape death in a heart-stopping survival horror experience that will chill you to your core."
-            : slide === 1
-              ? "An elite assassin framed for murder with 66 days to live. Master lightning-fast martial arts across a grim kung-fu punk world."
-              : "Head to the state of Leonida — home to the neon-soaked streets of Vice City and beyond in the biggest evolution of the Grand Theft Auto series yet."}
-        </p>
+        <p className="hero-description">{copy?.description ?? game.description}</p>
         <div className="hero-price">
           <strong>{money(game.price)}</strong>
           {game.isOnSale && <span className="old-price">{money(game.originalPrice)}</span>}

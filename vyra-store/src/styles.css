@@ -192,8 +192,7 @@ textarea {
     inset 0 1px 0 rgba(255, 255, 255, 0);
   backdrop-filter: blur(0px);
 }
-.site-header.scrolled,
-.site-header.inner {
+.site-header.scrolled {
   /* Same box as the top state — only the glass surface and this 10px settle
      difference. */
   top: 14px;
@@ -330,7 +329,7 @@ textarea {
   color: var(--primary);
   background: rgba(214, 90, 120, 0.14);
 }
-.site-header:not(.scrolled):not(.inner) .desktop-nav a.active {
+.site-header:not(.scrolled) .desktop-nav a.active {
   color: var(--cinematic);
   background: rgba(214, 90, 120, 0.28);
 }
@@ -420,7 +419,7 @@ textarea {
   font-weight: 400;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
-.site-header:not(.scrolled):not(.inner) .desktop-nav a.nav-platform.active {
+.site-header:not(.scrolled) .desktop-nav a.nav-platform.active {
   color: var(--cinematic);
   background-color: rgba(214, 90, 120, 0.32);
 }
@@ -863,9 +862,9 @@ textarea {
    section (its existing per-slide state), so :has() lets the Navbar read that
    same information without a competing state system and without flicker (it is
    present in the server-rendered markup). Scoped to
-   .site-header:not(.scrolled):not(.inner) so the scrolled glass state, geometry,
+   .site-header:not(.scrolled) so the scrolled glass state, geometry,
    transparency and all other behaviour stay untouched. */
-.site-header:not(.scrolled):not(.inner) {
+.site-header:not(.scrolled) {
   /* Same 800ms easing/duration as the base so scrolling up reverses the settle +
      glass symmetrically; colour (adaptive contrast) keeps its own gentler timing. */
   transition:
@@ -876,81 +875,100 @@ textarea {
     backdrop-filter 800ms cubic-bezier(0.16, 1, 0.3, 1),
     color 0.45s ease;
 }
-:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) {
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled) {
   color: #281620;
 }
 :root:has(.hero[data-contrast="dark"])
-  .site-header:not(.scrolled):not(.inner)
+  .site-header:not(.scrolled)
   .desktop-nav
   a.active {
   color: #281620;
 }
 :root:has(.hero[data-contrast="dark"])
-  .site-header:not(.scrolled):not(.inner)
+  .site-header:not(.scrolled)
   .desktop-nav
   a.nav-platform {
   color: rgba(40, 22, 32, 0.72);
 }
 :root:has(.hero[data-contrast="dark"])
-  .site-header:not(.scrolled):not(.inner)
+  .site-header:not(.scrolled)
   .desktop-nav
   a.nav-platform:hover,
 :root:has(.hero[data-contrast="dark"])
-  .site-header:not(.scrolled):not(.inner)
+  .site-header:not(.scrolled)
   .desktop-nav
   a.nav-platform:focus-visible,
 :root:has(.hero[data-contrast="dark"])
-  .site-header:not(.scrolled):not(.inner)
+  .site-header:not(.scrolled)
   .desktop-nav
   a.nav-platform.active {
   color: #281620;
 }
-:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-toggle {
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled) .search-toggle {
   color: rgba(40, 22, 32, 0.72);
 }
-:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-toggle:hover,
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled) .search-toggle:hover,
 :root:has(.hero[data-contrast="dark"])
-  .site-header:not(.scrolled):not(.inner)
+  .site-header:not(.scrolled)
   .search-toggle:focus-visible {
   color: #281620;
 }
-:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled):not(.inner) .search-expand {
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled) .search-expand {
   border-color: rgba(40, 22, 32, 0.32);
   background: rgba(255, 255, 255, 0.24);
 }
 :root:has(.hero[data-contrast="dark"])
-  .site-header:not(.scrolled):not(.inner)
+  .site-header:not(.scrolled)
   .search-expand
   input {
   color: #281620;
 }
 :root:has(.hero[data-contrast="dark"])
-  .site-header:not(.scrolled):not(.inner)
+  .site-header:not(.scrolled)
   .search-expand
   input::placeholder {
   color: rgba(40, 22, 32, 0.55);
 }
 :root:has(.hero[data-contrast="dark"])
-  .site-header:not(.scrolled):not(.inner)
+  .site-header:not(.scrolled)
   .nav-actions
   .icon-control {
   color: rgba(40, 22, 32, 0.72);
 }
 :root:has(.hero[data-contrast="dark"])
-  .site-header:not(.scrolled):not(.inner)
+  .site-header:not(.scrolled)
   .nav-actions
   .icon-control:hover,
 :root:has(.hero[data-contrast="dark"])
-  .site-header:not(.scrolled):not(.inner)
+  .site-header:not(.scrolled)
   .nav-actions
   .icon-control:focus-visible {
   color: #281620;
+}
+/* Pages with no Hero (catalog / platform / offers / wishlist, cart, forms) sit
+   directly on the page background, so the transparent top state can't keep the
+   cinematic (always-light) Hero treatment — in light mode it would be invisible.
+   It follows the theme foreground instead (dark on light, light on dark), the
+   same theme-aware token the scrolled glass state already uses. Pages that do
+   have a dark Hero (Home, Game Details) keep the cinematic treatment above.
+   Scoped to the transparent state only; glass state and geometry are untouched. */
+:root:not(:has(.hero)):not(:has(.details-hero)) .site-header:not(.scrolled) {
+  color: var(--foreground);
+}
+/* Transparent-state active links use the cinematic colour on Hero pages; on
+   Hero-less pages keep the primary rose, which reads on both themes. */
+:root:not(:has(.hero)):not(:has(.details-hero)) .site-header:not(.scrolled) .desktop-nav a.active,
+:root:not(:has(.hero)):not(:has(.details-hero))
+  .site-header:not(.scrolled)
+  .desktop-nav
+  a.nav-platform.active {
+  color: var(--primary);
 }
 /* Respect reduced-motion: apply the scrolled/top states instantly. Placed after
    the header transition rules so it wins at equal specificity. */
 @media (prefers-reduced-motion: reduce) {
   .site-header,
-  .site-header:not(.scrolled):not(.inner) {
+  .site-header:not(.scrolled) {
     transition: none;
   }
 }
@@ -2011,20 +2029,29 @@ textarea {
 .details-hero {
   position: relative;
   overflow: hidden;
-  background: #120d10;
+  /* Sits on the page background so the artwork's lower edge blends into the
+     sections below with no seam (#120d10 in dark equals --background). */
+  background: var(--background);
   color: var(--cinematic);
   --foreground: var(--cinematic);
   --muted-foreground: var(--cinematic-muted);
   --border: rgba(245, 237, 239, 0.16);
-}
-:root[data-theme="light"] .details-hero {
-  background: #f5edef;
+  /* Overlap composition: fraction of the content container (.details-layout =
+     cover + information card) that sits ABOVE the artwork's bottom edge, so the
+     remaining 1 - ratio hangs below it. Responsive knob (desktop / tablet /
+     mobile) and the pre-hydration fallback for --details-hero-art, which the
+     Game Details route refines from the measured layout. */
+  --details-overlap-ratio: 0.65;
+  --details-hero-art: 100%;
 }
 .details-hero-bg {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  /* Height is the overlap composition: starts at the hero top and ends at the
+     chosen fraction of the content container, so the container overlaps it. */
+  height: var(--details-hero-art);
   object-fit: cover;
   object-position: center;
   animation: art-in 0.8s ease;
@@ -2597,6 +2624,10 @@ textarea {
     height: 710px;
     min-height: 650px;
   }
+  .details-hero {
+    /* Tablet keeps the overlap, with a touch more of the container over the art. */
+    --details-overlap-ratio: 0.6;
+  }
   .details-layout {
     gap: 36px;
   }
@@ -2619,8 +2650,7 @@ textarea {
     top: -2px;
     height: 62px;
   }
-  .site-header.scrolled,
-  .site-header.inner {
+  .site-header.scrolled {
     top: 8px;
   }
   .header-content {
@@ -2833,6 +2863,11 @@ textarea {
   }
   .drawer {
     padding: 24px;
+  }
+  .details-hero {
+    /* Mobile stacks the container, so less of it sits over the art — the layered
+       concept stays without clipping the tall stacked card. */
+    --details-overlap-ratio: 0.45;
   }
   .details-layout {
     grid-template-columns: 1fr;

@@ -1,7 +1,8 @@
+import { useLayoutEffect, useRef } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
-import { games, pageHead } from "@/data/catalog";
+import { formatReleaseDate, games, pageHead } from "@/data/catalog";
 import { GameAbout, GameImage, GameSection, ProductActions } from "@/components/store/game-card";
 import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/game/$slug")({
@@ -32,10 +33,43 @@ function GameNotFound() {
 function Page() {
   const { slug } = Route.useParams();
   const game = games.find((g) => g.slug === slug);
+  const heroRef = useRef<HTMLElement>(null);
+  const layoutRef = useRef<HTMLDivElement>(null);
+
+  /* Overlap composition. The hero artwork starts at the hero top and ends at
+     the awaited fraction (--details-overlap-ratio) of the content container, so
+     the container overlaps it: 65% of it above the artwork's bottom edge, 35%
+     below on desktop (responsive ratios for tablet / mobile). Measured from the
+     live layout so it holds at every width and when .page-content's
+     min-height:70vh (or a taller viewport) stretches the hero. Only the artwork
+     height is written; the container stays in normal flow, so every section
+     below keeps its spacing and nothing is transformed. */
+  useLayoutEffect(() => {
+    const hero = heroRef.current;
+    const layout = layoutRef.current;
+    if (!hero || !layout) return;
+
+    const sync = () => {
+      const heroTop = hero.getBoundingClientRect().top;
+      const layoutRect = layout.getBoundingClientRect();
+      const ratio =
+        parseFloat(getComputedStyle(hero).getPropertyValue("--details-overlap-ratio")) || 0.65;
+      const art = layoutRect.top - heroTop + layoutRect.height * ratio;
+      const clamped = Math.max(0, Math.min(art, hero.getBoundingClientRect().height));
+      hero.style.setProperty("--details-hero-art", `${clamped}px`);
+    };
+
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(hero);
+    observer.observe(layout);
+    return () => observer.disconnect();
+  }, [slug]);
+
   if (!game) return <GameNotFound />;
   return (
     <>
-      <section className="details-hero">
+      <section className="details-hero" ref={heroRef}>
         <GameImage
           key={`bg-${game.id}`}
           game={game}
@@ -49,7 +83,7 @@ function Page() {
             <FontAwesomeIcon icon={faArrowLeft} />
             Back to games
           </Link>
-          <div className="details-layout">
+          <div className="details-layout" ref={layoutRef}>
             <GameImage
               key={`cover-${game.id}`}
               game={game}
@@ -66,15 +100,11 @@ function Page() {
               <ProductActions game={game} />
               <div className="details-meta">
                 <p className="details-release">
-                  {game.releaseStatus === "Release date TBA" || !/^\d{4}-\d{2}-\d{2}$/.test(game.releaseDate)
-                    ? "Release date TBA"
-                    : `${game.releaseStatus === "Upcoming" ? "Releases" : "Released"} ${new Date(
-                        `${game.releaseDate}T12:00:00`,
-                      ).toLocaleDateString("en-US", {
-                        month: "long",
-                        day: "numeric",
-                        year: "numeric",
-                      })}`}
+                  {(() => {
+                    const formatted = formatReleaseDate(game);
+                    if (formatted === "Release date TBA") return formatted;
+                    return `${game.releaseStatus === "Upcoming" ? "Releases" : "Released"} ${formatted}`;
+                  })()}
                 </p>
               </div>
             </div>
