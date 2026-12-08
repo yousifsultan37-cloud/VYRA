@@ -1,0 +1,10 @@
+﻿# Temporary Chromium browser profiles
+/.tmp-verify/profile/
+/.tmp-verify/profile3/
+/.tmp-verify/scoped_dir*/
+
+# Temporary browser files
+/.tmp-verify/*.tmp
+
+# Temporary verification artifacts
+/.tmp-verify/
