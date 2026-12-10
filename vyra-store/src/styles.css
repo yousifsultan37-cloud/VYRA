@@ -38,12 +38,15 @@
   --foreground: #f5edef;
   --primary: #d65a78;
   --primary-hover: #e47791;
-  --primary-foreground: #f5edef;
+  /* Dark ink on the rose fill: 3.26:1 with the old light foreground, 4.73:1 here. */
+  --primary-foreground: #241318;
   --secondary: #271820;
   --muted: #1e1319;
   --muted-foreground: #bdaab0;
   --accent: #e47791;
   --rose: #d65a78;
+  /* Decorative-only rose (hairlines, watermark symbols), not for text. */
+  --rose-soft: #e47791;
   --card: #271820;
   --border: rgba(245, 237, 239, 0.12);
   --destructive: oklch(0.63 0.22 25);
@@ -78,9 +81,13 @@
   --muted: oklch(0.95 0.024 350);
   --muted-foreground: oklch(0.52 0.035 350);
   --accent: oklch(0.51 0.16 354);
-  --rose: oklch(0.76 0.09 352);
+  /* AA text/accent rose: 5.19:1 on the page, 4.89:1 on secondary surfaces. */
+  --rose: oklch(0.53 0.14 354);
+  /* Decorative-only rose (hairlines, watermark symbols), not for text. */
+  --rose-soft: oklch(0.76 0.09 352);
   --card: oklch(1 0 0);
   --border: oklch(0.4 0.05 350 / 0.16);
+  --destructive: oklch(0.5 0.2 25);
   --cinematic: oklch(0.98 0.009 350);
   --cinematic-muted: oklch(0.8 0.016 350);
   --overlay: oklch(0.07 0.015 345 / 0.78);
@@ -983,7 +990,7 @@ textarea {
   --hero-text: var(--cinematic);
   --hero-text-muted: rgba(245, 237, 239, 0.82);
   --hero-text-shadow: 0 1px 18px rgba(10, 6, 9, 0.45);
-  --hero-price: #7d2b43;
+  --hero-price: var(--cinematic);
   --hero-accent: #e47791;
   --hero-chip-bg: rgba(18, 13, 16, 0.24);
   --hero-chip-border: rgba(245, 237, 239, 0.26);
@@ -1002,6 +1009,8 @@ textarea {
   --hero-text: #281620;
   --hero-text-muted: rgba(40, 22, 32, 0.78);
   --hero-text-shadow: none;
+  /* Price follows the slide's text treatment, so bright artwork keeps dark ink. */
+  --hero-price: #281620;
   --hero-accent: #8e2a47;
   --hero-chip-bg: rgba(255, 255, 255, 0.35);
   --hero-chip-border: rgba(40, 22, 32, 0.28);
@@ -1048,7 +1057,7 @@ textarea {
   content: "";
   width: 22px;
   height: 1px;
-  background: var(--rose);
+  background: var(--rose-soft);
 }
 .hero .eyebrow {
   color: var(--hero-accent);
@@ -1123,7 +1132,7 @@ textarea {
   color: var(--hero-text-muted);
 }
 .discount {
-  color: var(--rose);
+  color: var(--accent);
   font-weight: 700;
   font-size: 10px;
   background: oklch(0.55 0.16 354 / 0.18);
@@ -1364,7 +1373,8 @@ textarea {
   height: 9px;
 }
 .card-badge.badge-new {
-  background: rgba(214, 90, 120, 0.94);
+  /* Darker rose so the 9.5px label clears 4.5:1 over any artwork. */
+  background: rgba(167, 51, 108, 0.94);
   color: #f5edef;
   border: 1px solid rgba(255, 255, 255, 0.25);
 }
@@ -1528,7 +1538,7 @@ textarea {
   height: 105px;
   right: 12px;
   top: 16px;
-  color: var(--rose);
+  color: var(--rose-soft);
   opacity: 0.14;
   transform: rotate(-12deg);
 }
@@ -2131,6 +2141,11 @@ textarea {
     20px 26px 50px rgba(18, 10, 15, 0.42),
     6px 10px 20px rgba(18, 10, 15, 0.26),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+/* The information panel is dark glass in both themes, so it keeps the rose
+   shade that reads on dark surfaces even when the page uses light mode. */
+:root[data-theme="light"] .details-info {
+  --rose: #e47791;
 }
 .details-layout h1 {
   margin: 14px 0 16px;

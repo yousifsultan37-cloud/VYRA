@@ -1,18 +1,17 @@
 # Graph Report - VYRA  (2026-12-10)
 
 ## Corpus Check
-- 57 files · ~36,538 words
+- 87 files · ~53,893 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 148 file(s) not represented in the graph (top: .avif 140, (none) 4, .lock 1)
-- WARNING: 148 of 351 files seen (42%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- Unclassified: 7 file(s) not represented in the graph (top: (none) 4, .lock 1, .toml 1)
 
 ## Summary
-- 409 nodes · 747 edges · 28 communities (23 shown, 5 thin omitted)
+- 683 nodes · 991 edges · 57 communities (52 shown, 5 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 17 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d9064d47`
+- Built from commit: `879032a3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,7 +31,7 @@
 - Ponytail Help
 - scripts
 - vitest
-- art.ts
+- Attention Mechanics Deep Dive
 - ponytail-audit/SKILL.md
 - Ponytail Gain
 - ponytail-review/SKILL.md
@@ -45,6 +44,35 @@
 - overrides
 - Routes
 - roadmap.md
+- Advanced Evaluation: LLM-as-a-Judge Techniques
+- Context Compression Strategies
+- Context Degradation Patterns
+- Context Optimization Techniques
+- Detailed Topics
+- Detailed Topics
+- Detailed Topics
+- Detailed Topics
+- Detailed Topics
+- BDI Mental State Modeling
+- Context Engineering Fundamentals
+- Evaluation Frameworks for Agent Systems
+- Hosted Agent Infrastructure
+- Latent Briefing via KV Cache Compaction
+- Multi-Agent Architecture Patterns
+- Detailed Detection Checklists
+- Pattern Catalog
+- BDI Ontology Reference
+- Coordination Protocol Templates
+- Compression Strategy Reference
+- Budget Allocation Templates
+- Implementation Patterns
+- LLM-as-Judge Reference
+- Evaluation Framework Reference
+- Harness Pattern Reference
+- Sandbox Architecture Reference
+- KV Cache Compaction Reference
+- Pipeline Architecture Reference
+- Tool Contract Reference
 
 ## God Nodes (most connected - your core abstractions)
 1. `pageHead()` - 23 edges
@@ -53,35 +81,35 @@
 4. `Button` - 20 edges
 5. `CatalogPage()` - 18 edges
 6. `useStore()` - 14 edges
-7. `react` - 13 edges
-8. `money()` - 13 edges
+7. `money()` - 13 edges
+8. `react` - 13 edges
 9. `CartPage()` - 11 edges
 10. `GameImage()` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Page()` --calls--> `CartPage()`  [EXTRACTED]
   vyra-store/src/routes/cart.tsx → vyra-store/src/components/store/cart-page.tsx
-- `CatalogPage()` --calls--> `GameCard`  [EXTRACTED]
-  vyra-store/src/components/store/catalog-page.tsx → vyra-store/src/components/store/game-card.tsx
+- `RootComponent()` --calls--> `StoreShell()`  [EXTRACTED]
+  vyra-store/src/routes/__root.tsx → vyra-store/src/components/store/shell.tsx
+- `handleMouseEnter()` --calls--> `prefersReducedMotion()`  [EXTRACTED]
+  vyra-store/src/components/store/game-card.tsx → vyra-store/src/lib/utils.ts
+- `SearchBox()` --calls--> `searchGames()`  [EXTRACTED]
+  vyra-store/src/components/store/shell.tsx → vyra-store/src/data/catalog.ts
 - `CatalogPage()` --calls--> `useStore()`  [EXTRACTED]
   vyra-store/src/components/store/catalog-page.tsx → vyra-store/src/components/store/store-context.tsx
-- `CatalogPage()` --calls--> `Button`  [EXTRACTED]
-  vyra-store/src/components/store/catalog-page.tsx → vyra-store/src/components/ui/button.tsx
-- `CatalogPage()` --calls--> `money()`  [EXTRACTED]
-  vyra-store/src/components/store/catalog-page.tsx → vyra-store/src/data/catalog.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (28 total, 5 thin omitted)
+## Communities (57 total, 5 thin omitted)
 
 ### Community 0 - "catalog.ts"
 Cohesion: 0.09
-Nodes (48): @fortawesome/free-regular-svg-icons, @fortawesome/free-solid-svg-icons, @fortawesome/react-fontawesome, react, CartPage(), GameAbout(), GameCard, GameCardComponent() (+40 more)
+Nodes (48): @fortawesome/free-regular-svg-icons, @fortawesome/free-solid-svg-icons, @fortawesome/react-fontawesome, react, sonner, CartPage(), GameAbout(), GameCard (+40 more)
 
 ### Community 1 - "routeTree.gen.ts"
 Cohesion: 0.06
-Nodes (48): @tanstack/react-router, CatalogPage(), FormPage(), pageHead(), getRouter(), Page(), Route, Page() (+40 more)
+Nodes (53): @tanstack/react-router, CatalogPage(), FormPage(), addCartItem(), games, gamesById, pageHead(), searchGames() (+45 more)
 
 ### Community 2 - "Core Rules"
 Cohesion: 0.07
@@ -89,7 +117,7 @@ Nodes (28): Algorithm Explanation, Anti-Pattern 1: Telegraphic Ambiguity, Anti-P
 
 ### Community 3 - "dependencies"
 Cohesion: 0.07
-Nodes (28): class-variance-authority, clsx, @fortawesome/fontawesome-svg-core, @fortawesome/free-brands-svg-icons, @radix-ui/react-slot, react-dom, tailwind-merge, tailwindcss (+20 more)
+Nodes (29): class-variance-authority, clsx, @fortawesome/fontawesome-svg-core, @fortawesome/free-brands-svg-icons, @radix-ui/react-slot, tailwind-merge, tailwindcss, @tailwindcss/vite (+21 more)
 
 ### Community 4 - "server.ts"
 Cohesion: 0.13
@@ -101,27 +129,27 @@ Nodes (23): compilerOptions, allowImportingTsExtensions, exactOptionalPropertyTy
 
 ### Community 6 - "devDependencies"
 Cohesion: 0.10
-Nodes (21): eslint, eslint-config-prettier, jsdom, nitro, sharp, @testing-library/react, @types/react, @types/react-dom (+13 more)
+Nodes (21): eslint, eslint-config-prettier, jsdom, nitro, @testing-library/react, @types/node, @types/react, @types/react-dom (+13 more)
 
 ### Community 7 - "components.json"
 Cohesion: 0.11
 Nodes (18): aliases, components, hooks, lib, ui, utils, iconLibrary, registries (+10 more)
 
 ### Community 8 - "__root.tsx"
-Cohesion: 0.15
-Nodes (10): sonner, sonner@^2.0.7, StoreProvider(), describeThrown(), LovableErrorOptions, LovableEvents, reportLovableError(), Window (+2 more)
+Cohesion: 0.17
+Nodes (8): StoreProvider(), describeThrown(), LovableErrorOptions, LovableEvents, reportLovableError(), Window, ErrorComponent(), RootComponent()
 
 ### Community 9 - "package.json"
 Cohesion: 0.13
-Nodes (14): prettier, @radix-ui/react-dialog, tw-animate-css, @types/node, wrangler, @radix-ui/react-dialog@^1.1.15, tw-animate-css@^1.3.4, prettier@^3.7.3 (+6 more)
+Nodes (14): prettier, @radix-ui/react-dialog, react-dom, sharp, vite, @radix-ui/react-dialog@^1.1.15, react-dom@^19.2.0, prettier@^3.7.3 (+6 more)
 
 ### Community 10 - "eslint.config.js"
 Cohesion: 0.15
 Nodes (12): @eslint/js, eslint-plugin-prettier, eslint-plugin-react-hooks, eslint-plugin-react-refresh, globals, typescript-eslint, @eslint/js@^9.32.0, eslint-plugin-prettier@^5.2.6 (+4 more)
 
 ### Community 11 - "Project rules"
-Cohesion: 0.22
-Nodes (8): Before you write, Caveman compression rules, Caveman skill (default), Graphify skill (default), Ponytail, lazy senior dev mode, Ponytail skill (default), Project rules, The smallest complete change
+Cohesion: 0.20
+Nodes (9): Before you write, Caveman compression rules, Caveman skill (default), Context Management skills (default), Graphify skill (default), Ponytail, lazy senior dev mode, Ponytail skill (default), Project rules (+1 more)
 
 ### Community 12 - "Ponytail Help"
 Cohesion: 0.22
@@ -135,9 +163,9 @@ Nodes (9): scripts, build, build:dev, dev, format, lint, preview, test (+1 more)
 Cohesion: 0.33
 Nodes (4): @vitejs/plugin-react, vitest, @vitejs/plugin-react@^5.2.0, vitest@^4.1.12
 
-### Community 15 - "art.ts"
-Cohesion: 0.40
-Nodes (4): ArtEntry, artFor(), ArtSource, buildSrcSet()
+### Community 15 - "Attention Mechanics Deep Dive"
+Cohesion: 0.15
+Nodes (12): Attention Mechanics Deep Dive, Cross-Model Consistency, Effective vs. Raw Context Capacity, Estimated Effective Capacities, Experimental Evidence, Factors Reducing Effective Capacity, Multi-Needle-in-a-Haystack Tests, Practical Implications (+4 more)
 
 ### Community 16 - "ponytail-audit/SKILL.md"
 Cohesion: 0.40
@@ -167,6 +195,122 @@ Nodes (3): Build with Lovable, Development, Screenshot Perfect
 Cohesion: 0.67
 Nodes (3): overrides, rolldown, shell-quote
 
+### Community 28 - "Advanced Evaluation: LLM-as-a-Judge Techniques"
+Cohesion: 0.17
+Nodes (11): Advanced Evaluation: LLM-as-a-Judge Techniques, Bias Mitigation, Core Concepts, Detailed Topics, Direct Scoring, Evaluator Reliability, Gotchas, Integration (+3 more)
+
+### Community 29 - "Context Compression Strategies"
+Cohesion: 0.17
+Nodes (11): Compaction Triggers, Compression Quality Verification, Context Compression Strategies, Core Concepts, Detailed Topics, Gotchas, Handoff Summaries, Hierarchical Summarization (+3 more)
+
+### Community 30 - "Context Degradation Patterns"
+Cohesion: 0.17
+Nodes (11): Context Clash: Conflict Resolution Protocols, Context Confusion: Task Isolation, Context Degradation Patterns, Context Distraction: Curation Over Accumulation, Context Poisoning: Prevention and Recovery, Core Concepts, Detailed Topics, Gotchas (+3 more)
+
+### Community 31 - "Context Optimization Techniques"
+Cohesion: 0.17
+Nodes (11): Budget Allocation, Context Optimization Techniques, Context Partitioning, Core Concepts, Detailed Topics, Format Optimization, Gotchas, Integration (+3 more)
+
+### Community 32 - "Detailed Topics"
+Cohesion: 0.17
+Nodes (11): Core Concepts, Detailed Topics, Dynamic Context Discovery, Filesystem-Based Context Management, Gotchas, Integration, Plan Persistence, Scratch Pad Pattern (+3 more)
+
+### Community 33 - "Detailed Topics"
+Cohesion: 0.17
+Nodes (11): Core Concepts, Detailed Topics, Gotchas, Harness Engineering for Autonomous Agents, Human Approval Boundaries, Integration, Locked Metrics, Novelty Gates (+3 more)
+
+### Community 34 - "Detailed Topics"
+Cohesion: 0.17
+Nodes (11): Core Concepts, Detailed Topics, Entity Tracking, File-System-as-Memory Pattern, Gotchas, Integration, Knowledge Graph Memory, Memory Selection Guide (+3 more)
+
+### Community 35 - "Detailed Topics"
+Cohesion: 0.17
+Nodes (11): Batch Processing, Core Concepts, Cost Estimation, Detailed Topics, Gotchas, Integration, LLM Project Development, Pipeline Architecture (+3 more)
+
+### Community 36 - "Detailed Topics"
+Cohesion: 0.17
+Nodes (11): Architectural Reduction, Core Concepts, Detailed Topics, Error Design, Gotchas, Integration, MCP Server Design, The Consolidation Principle (+3 more)
+
+### Community 37 - "BDI Mental State Modeling"
+Cohesion: 0.18
+Nodes (10): BDI Mental State Modeling, Core Concepts, Detailed Topics, Explainable Decision Traces, From Context to Mental States, Gotchas, Integration, Plan Libraries (+2 more)
+
+### Community 38 - "Context Engineering Fundamentals"
+Cohesion: 0.18
+Nodes (10): Attention Mechanics and the U-Curve, Context Engineering Fundamentals, Core Concepts, Detailed Topics, Gotchas, Integration, References, The Anatomy of Context (+2 more)
+
+### Community 39 - "Evaluation Frameworks for Agent Systems"
+Cohesion: 0.18
+Nodes (10): Core Concepts, Detailed Topics, Deterministic Evaluation, Evaluation Frameworks for Agent Systems, Evaluation Pipeline Architecture, Gotchas, Integration, Metric Design (+2 more)
+
+### Community 40 - "Hosted Agent Infrastructure"
+Cohesion: 0.18
+Nodes (10): Core Concepts, Detailed Topics, Gotchas, Hosted Agent Infrastructure, Integration, Pre-Built Environment Images, Self-Spawning Patterns, Session Persistence (+2 more)
+
+### Community 41 - "Latent Briefing via KV Cache Compaction"
+Cohesion: 0.20
+Nodes (9): Core Concepts, Detailed Topics, Gotchas, Integration, KV Cache Compaction, Latent Briefing via KV Cache Compaction, Prefix Construction, When to Activate (+1 more)
+
+### Community 42 - "Multi-Agent Architecture Patterns"
+Cohesion: 0.20
+Nodes (9): Architectural Patterns, Coordination Protocols, Core Concepts, Detailed Topics, Gotchas, Integration, Multi-Agent Architecture Patterns, When to Activate (+1 more)
+
+### Community 43 - "Detailed Detection Checklists"
+Cohesion: 0.22
+Nodes (8): Clash Checklist, Confusion Checklist, Degradation Pattern Reference, Detailed Detection Checklists, Distraction Checklist, Lost-in-Middle Checklist, Pattern Taxonomy, Poisoning Checklist
+
+### Community 44 - "Pattern Catalog"
+Cohesion: 0.22
+Nodes (8): 1. Scratch Pad (Working Memory Extension), 2. Plan File (Task Orchestration), 3. Knowledge Directory (Structured Reference), 4. Tool Output Archive (Offloaded Results), 5. Communication Channel (Agent-to-Agent), Discovery Primitives, Filesystem Context Patterns Reference, Pattern Catalog
+
+### Community 45 - "BDI Ontology Reference"
+Cohesion: 0.25
+Nodes (7): BDI Ontology Reference, BDI Reasoning Cycle, Belief Structure, Core BDI Components, Desire Structure, Intention Structure, RDF-to-BDI Mapping
+
+### Community 46 - "Coordination Protocol Templates"
+Cohesion: 0.25
+Nodes (7): Coordination Protocol Templates, Hierarchical Protocol, Multi-Agent Coordination Protocols, Pattern Selection Decision Tree, Supervisor Protocol, Swarm Protocol, Token Cost Benchmarks
+
+### Community 47 - "Compression Strategy Reference"
+Cohesion: 0.29
+Nodes (6): Agent-to-Agent Handoff, Compression Quality Metrics, Compression Strategy Reference, Handoff Summary Templates, Session-to-Session Handoff, Strategy Comparison Matrix
+
+### Community 48 - "Budget Allocation Templates"
+Cohesion: 0.33
+Nodes (5): Budget Allocation Templates, Chat Agent (128K context), Optimization Techniques Reference, Research Agent (200K context), Technique Comparison
+
+### Community 49 - "Implementation Patterns"
+Cohesion: 0.33
+Nodes (5): Architecture Decision Matrix, Implementation Patterns, Memory Architecture Reference, Memory Lifecycle, Tiered Memory Architecture
+
+### Community 50 - "LLM-as-Judge Reference"
+Cohesion: 0.40
+Nodes (4): Evaluator Bias Taxonomy, LLM-as-Judge Reference, Reliability Measurement, Rubric Design Template
+
+### Community 51 - "Evaluation Framework Reference"
+Cohesion: 0.40
+Nodes (4): Common Evaluation Pitfalls, Evaluation Framework Reference, Evaluation Layer Stack, Regression Test Fixture Format
+
+### Community 52 - "Harness Pattern Reference"
+Cohesion: 0.40
+Nodes (4): Approval Boundary Framework, Harness Component Checklist, Harness Pattern Reference, Logging Schema
+
+### Community 53 - "Sandbox Architecture Reference"
+Cohesion: 0.40
+Nodes (4): Resource Limits Template, Sandbox Architecture Reference, Sandbox Lifecycle States, Security Considerations
+
+### Community 54 - "KV Cache Compaction Reference"
+Cohesion: 0.40
+Nodes (4): Compaction Quality Metrics, Comparison with Text-Based Alternatives, KV Cache Compaction Reference, When Latent Briefing is Feasible
+
+### Community 55 - "Pipeline Architecture Reference"
+Cohesion: 0.40
+Nodes (4): Cost Estimation Formula, Pipeline Architecture Reference, Pipeline Selection Guide, Task-Model Fit Scorecard
+
+### Community 56 - "Tool Contract Reference"
+Cohesion: 0.40
+Nodes (4): Error Response Template, Naming Convention Guide, Tool Contract Reference, Tool Description Checklist
+
 ## Knowledge Gaps
 - **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -174,16 +318,16 @@ Nodes (3): overrides, rolldown, shell-quote
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `@tanstack/react-router` connect `routeTree.gen.ts` to `catalog.ts`, `package.json`, `dependencies`, `__root.tsx`?**
-  _High betweenness centrality (0.085) - this node is a cross-community bridge._
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Should `catalog.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.09335038363171355 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08738277919863598 - nodes in this community are weakly interconnected._
 - **Why does `devDependencies` connect `devDependencies` to `package.json`, `eslint.config.js`, `vitest`, `@lovable.dev/vite-tanstack-config`, `@testing-library/jest-dom`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Should `routeTree.gen.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.061057692307692306 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.056338028169014086 - nodes in this community are weakly interconnected._
 - **Why does `@tanstack/react-start` connect `server.ts` to `package.json`?**
-  _High betweenness centrality (0.038) - this node is a cross-community bridge._
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
 - **Should `Core Rules` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
 - **Should `dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.07142857142857142 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06896551724137931 - nodes in this community are weakly interconnected._
