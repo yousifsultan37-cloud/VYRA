@@ -1161,8 +1161,15 @@ textarea {
   transform: translateY(-1px);
   box-shadow: 0 12px 26px rgba(214, 90, 120, 0.3);
 }
+/* The glass CTA sits straight on the slide artwork. At 40% of --overlay a white
+   label falls to 1.8:1 over a bright image, so this control uses a denser wash:
+   85% keeps it >=6:1 on white while the blur and translucency stay. */
+.hero-cta .hero-view {
+  background-color: color-mix(in oklab, var(--overlay) 85%, transparent);
+}
 .hero-cta .hero-view:hover {
   transform: translateY(-1px);
+  background-color: var(--overlay);
 }
 .hero[data-contrast="dark"] .hero-cta .hero-view {
   border-color: rgba(40, 22, 32, 0.3);
@@ -1412,7 +1419,9 @@ textarea {
   top: 8px;
   z-index: 3;
   background: var(--overlay) !important;
-  color: #d65a78 !important;
+  /* Soft rose instead of #d65a78: over the 80% scrim on white artwork the
+     darker rose only reaches 2.8:1, this one 3.7:1 (4.4:1 in light mode). */
+  color: var(--rose-soft) !important;
   border: 1px solid var(--border);
   transition:
     transform 0.2s ease,
@@ -1424,8 +1433,8 @@ textarea {
   border-color: var(--card-edge);
 }
 .card-wish.saved svg {
-  fill: #d65a78;
-  color: #d65a78;
+  fill: var(--rose-soft);
+  color: var(--rose-soft);
 }
 .wish-heart {
   color: #d65a78;
