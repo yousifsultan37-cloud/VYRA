@@ -9,11 +9,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/capsule_616x353.jpg",
     "backgroundImage": "/images/games/god-of-war-ragnarök-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PS4",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PS4", "PC"],
     "price": 39.99,
     "originalPrice": 69.99,
     "discountPercentage": 43,
@@ -29,12 +25,7 @@
     "about": "God of War Ragnarök continues Kratos and Atreus as Fimbulwinter gives way to the prophesied end of the Nine Realms. The action-adventure sequel blends cinematic storytelling with combo-driven combat against Norse gods and monsters. Players travel between distinct realms, solve environmental puzzles, and upgrade weapons and skills.",
     "developer": "Santa Monica Studio",
     "publisher": "Sony Interactive Entertainment",
-    "tags": [
-      "Action",
-      "Adventure",
-      "Norse Mythology",
-      "Single Player"
-    ]
+    "tags": ["Action", "Adventure", "Norse Mythology", "Single Player"]
   },
   {
     "id": "2651280",
@@ -46,9 +37,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/header.jpg?t=1763569811",
     "backgroundImage": "/images/games/marvels-spider-man-2-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5"
-    ],
+    "supportedPlatforms": ["PS5"],
     "price": 49.99,
     "originalPrice": 69.99,
     "discountPercentage": 29,
@@ -64,12 +53,7 @@
     "about": "Marvel's Spider-Man 2 puts players in control of both Peter Parker and Miles Morales as they defend an expanded New York City. The open-world action game adds symbiote abilities and new gadgets alongside adversaries such as Kraven the Hunter and Venom. Players swing across the city, take on side activities, and switch heroes between missions.",
     "developer": "Insomniac Games",
     "publisher": "Sony Interactive Entertainment",
-    "tags": [
-      "Action",
-      "Open World",
-      "Superhero",
-      "Single Player"
-    ]
+    "tags": ["Action", "Open World", "Superhero", "Single Player"]
   },
   {
     "id": "1245620",
@@ -81,13 +65,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/capsule_616x353.jpg",
     "backgroundImage": "/images/games/elden-ring-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PS4",
-      "Xbox Series X|S",
-      "Xbox One",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PS4", "Xbox Series X|S", "Xbox One", "PC"],
     "price": 35.99,
     "originalPrice": 35.99,
     "discountPercentage": 0,
@@ -103,12 +81,7 @@
     "about": "Elden Ring is an open-world action RPG from FromSoftware, made with worldbuilding contributions from George R. R. Martin. Players explore the Lands Between on horseback, confronting punishing bosses and unravelling a fractured world. It combines Souls-like combat and exploration with a large, seamless landscape.",
     "developer": "FromSoftware",
     "publisher": "Bandai Namco Entertainment",
-    "tags": [
-      "Action RPG",
-      "Souls-like",
-      "Open World",
-      "Fantasy"
-    ]
+    "tags": ["Action RPG", "Souls-like", "Open World", "Fantasy"]
   },
   {
     "id": "1551360",
@@ -120,12 +93,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/capsule_616x353.jpg",
     "backgroundImage": "/images/games/forza-horizon-5-hero.webp",
     "platform": "Xbox Series X|S",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "Xbox One",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "Xbox One", "PC"],
     "price": 29.99,
     "originalPrice": 69.99,
     "discountPercentage": 57,
@@ -141,12 +109,7 @@
     "about": "Forza Horizon 5 is an open-world racing game set across a fictionalised Mexico of deserts, jungles, and volcanic highlands. Players join the Horizon Festival, driving hundreds of cars in races, stunts, and free roaming. The game emphasises arcade-style handling, seasonal events, and shared online play.",
     "developer": "Playground Games",
     "publisher": "Xbox Game Studios",
-    "tags": [
-      "Racing",
-      "Open World",
-      "Multiplayer",
-      "Arcade"
-    ]
+    "tags": ["Racing", "Open World", "Multiplayer", "Arcade"]
   },
   {
     "id": "1091500",
@@ -158,13 +121,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/capsule_616x353.jpg",
     "backgroundImage": "/images/games/cyberpunk-2077-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PS4",
-      "Xbox Series X|S",
-      "Xbox One",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PS4", "Xbox Series X|S", "Xbox One", "PC"],
     "price": 24.99,
     "originalPrice": 69.99,
     "discountPercentage": 64,
@@ -180,12 +137,7 @@
     "about": "Cyberpunk 2077 is a first-person open-world RPG set in Night City, a neon metropolis built on corporate power and body modification. Players take the role of mercenary V, customising skills, cyberware, and gear through a branching storyline. The game mixes gunplay, stealth, and dialogue-driven choices.",
     "developer": "CD Projekt Red",
     "publisher": "CD Projekt",
-    "tags": [
-      "RPG",
-      "Open World",
-      "Sci-Fi",
-      "Story Rich"
-    ]
+    "tags": ["RPG", "Open World", "Sci-Fi", "Story Rich"]
   },
   {
     "id": "1888930",
@@ -197,10 +149,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1888930/capsule_616x353.jpg",
     "backgroundImage": "/images/games/the-last-of-us-part-i-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PC"],
     "price": 39.99,
     "originalPrice": 39.99,
     "discountPercentage": 0,
@@ -216,12 +165,7 @@
     "about": "The Last of Us Part I is a rebuilt version of Naughty Dog's post-pandemic action-adventure, following smuggler Joel and teenager Ellie across a ruined America. Players scavenge supplies, craft items, and fight both the infected and hostile survivors. The remake updates the original's visuals and combat while keeping its story intact.",
     "developer": "Naughty Dog",
     "publisher": "Sony Interactive Entertainment",
-    "tags": [
-      "Action",
-      "Adventure",
-      "Survival",
-      "Single Player"
-    ]
+    "tags": ["Action", "Adventure", "Survival", "Single Player"]
   },
   {
     "id": "2215430",
@@ -233,11 +177,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/capsule_616x353.jpg",
     "backgroundImage": "/images/games/ghost-of-tsushima-directors-cut-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PS4",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PS4", "PC"],
     "price": 39.99,
     "originalPrice": 69.99,
     "discountPercentage": 43,
@@ -253,12 +193,7 @@
     "about": "Ghost of Tsushima Director's Cut follows samurai Jin Sakai as he defends the island of Tsushima from a Mongol invasion. The open-world action game shifts between honourable samurai combat and stealthy Ghost tactics. This edition adds the Iki Island expansion and the cooperative Legends mode.",
     "developer": "Sucker Punch Productions",
     "publisher": "Sony Interactive Entertainment",
-    "tags": [
-      "Action",
-      "Open World",
-      "Samurai",
-      "Single Player"
-    ]
+    "tags": ["Action", "Open World", "Samurai", "Single Player"]
   },
   {
     "id": "2420110",
@@ -270,11 +205,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/2420110/capsule_616x353.jpg",
     "backgroundImage": "/images/games/horizon-forbidden-west-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PS4",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PS4", "PC"],
     "price": 29.99,
     "originalPrice": 69.99,
     "discountPercentage": 57,
@@ -290,12 +221,7 @@
     "about": "Horizon Forbidden West continues Aloy's journey into the frontier lands west of the Sacred Lands. The open-world action RPG has players hunt and override machine creatures, explore varied biomes, and uncover the fate of a collapsing world. It emphasises ranged combat, crafting, and environmental exploration.",
     "developer": "Guerrilla Games",
     "publisher": "Sony Interactive Entertainment",
-    "tags": [
-      "Action RPG",
-      "Open World",
-      "Sci-Fi",
-      "Single Player"
-    ]
+    "tags": ["Action RPG", "Open World", "Sci-Fi", "Single Player"]
   },
   {
     "id": "1895880",
@@ -307,10 +233,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1895880/capsule_616x353.jpg",
     "backgroundImage": "/images/games/ratchet-and-clank-rift-apart-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PC"],
     "price": 39.99,
     "originalPrice": 39.99,
     "discountPercentage": 0,
@@ -326,12 +249,7 @@
     "about": "Ratchet & Clank: Rift Apart is a dimension-hopping action platformer starring Ratchet, Clank, and new characters Rivet and Kit. Players use rifts to leap between worlds while mixing shooting, gadgets, and platforming. It was built for the PlayStation 5 and showcases fast loading and haptic feedback.",
     "developer": "Insomniac Games",
     "publisher": "Sony Interactive Entertainment",
-    "tags": [
-      "Action",
-      "Platformer",
-      "Sci-Fi",
-      "Single Player"
-    ]
+    "tags": ["Action", "Platformer", "Sci-Fi", "Single Player"]
   },
   {
     "id": "1649240",
@@ -343,10 +261,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1649240/capsule_616x353.jpg",
     "backgroundImage": "/images/games/returnal-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PC"],
     "price": 49.99,
     "originalPrice": 69.99,
     "discountPercentage": 29,
@@ -362,12 +277,7 @@
     "about": "Returnal is a third-person roguelike shooter in which astronaut Selene crashes on the hostile planet Atropos and relives her death repeatedly. Each run rearranges the environment, weapon loadouts, and enemy encounters. The game pairs bullet-heavy combat with a psychological sci-fi story.",
     "developer": "Housemarque",
     "publisher": "Sony Interactive Entertainment",
-    "tags": [
-      "Roguelike",
-      "Third-Person Shooter",
-      "Sci-Fi",
-      "Single Player"
-    ]
+    "tags": ["Roguelike", "Third-Person Shooter", "Sci-Fi", "Single Player"]
   },
   {
     "id": "2909400",
@@ -379,10 +289,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2909400/64a1006a85342c7d3e4b1e1b8e562fee2dc86578/header.jpg?t=1793774936",
     "backgroundImage": "/images/games/final-fantasy-vii-rebirth-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PC"],
     "price": 35.99,
     "originalPrice": 69.99,
     "discountPercentage": 49,
@@ -398,12 +305,7 @@
     "about": "Final Fantasy VII Rebirth is the second chapter of the Final Fantasy VII remake saga, following Cloud and his allies beyond Midgar. The action RPG opens up the world with explorable regions, side quests, and party-based combat. It retells the middle section of the original 1997 story with modernised systems.",
     "developer": "Square Enix",
     "publisher": "Square Enix",
-    "tags": [
-      "RPG",
-      "Action RPG",
-      "Fantasy",
-      "Single Player"
-    ]
+    "tags": ["RPG", "Action RPG", "Fantasy", "Single Player"]
   },
   {
     "id": "3489700",
@@ -415,10 +317,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3489700/header.jpg?t=1776466244",
     "backgroundImage": "/images/games/stellar-blade-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PC"],
     "price": 29.99,
     "originalPrice": 29.99,
     "discountPercentage": 0,
@@ -434,12 +333,7 @@
     "about": "Stellar Blade is an action game from Shift Up in which protagonist Eve battles the Naytiba to reclaim a ruined Earth. Combat focuses on timing-based parries, dodges, and combos with a variety of weapons. Players explore post-apocalyptic environments and steadily upgrade Eve's abilities.",
     "developer": "Shift Up",
     "publisher": "Sony Interactive Entertainment",
-    "tags": [
-      "Action",
-      "Hack and Slash",
-      "Sci-Fi",
-      "Single Player"
-    ]
+    "tags": ["Action", "Hack and Slash", "Sci-Fi", "Single Player"]
   },
   {
     "id": "1659420",
@@ -451,10 +345,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1659420/capsule_616x353.jpg",
     "backgroundImage": "/images/games/uncharted-legacy-of-thieves-collection-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PC"],
     "price": 24.99,
     "originalPrice": 69.99,
     "discountPercentage": 64,
@@ -470,12 +361,7 @@
     "about": "Uncharted: Legacy of Thieves Collection bundles remastered versions of Uncharted 4: A Thief's End and Uncharted: The Lost Legacy. The action-adventure games follow treasure hunters Nathan Drake and Chloe Frazer through cinematic set-pieces and puzzles. This collection updates the visuals and performance for newer hardware.",
     "developer": "Naughty Dog",
     "publisher": "Sony Interactive Entertainment",
-    "tags": [
-      "Action",
-      "Adventure",
-      "Story Rich",
-      "Single Player"
-    ]
+    "tags": ["Action", "Adventure", "Story Rich", "Single Player"]
   },
   {
     "id": "1240440",
@@ -487,11 +373,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1240440/capsule_616x353.jpg",
     "backgroundImage": "/images/games/halo-infinite-hero.webp",
     "platform": "Xbox Series X|S",
-    "supportedPlatforms": [
-      "Xbox Series X|S",
-      "Xbox One",
-      "PC"
-    ],
+    "supportedPlatforms": ["Xbox Series X|S", "Xbox One", "PC"],
     "price": 39.99,
     "originalPrice": 69.99,
     "discountPercentage": 43,
@@ -507,12 +389,7 @@
     "about": "Halo Infinite returns Master Chief to the shattered ring of Zeta Halo in 343 Industries' continuation of the Halo saga. The first-person shooter pairs a more open campaign structure with the series' signature multiplayer. Players use weapons, vehicles, and equipment to fight the Banished.",
     "developer": "343 Industries",
     "publisher": "Xbox Game Studios",
-    "tags": [
-      "Shooter",
-      "FPS",
-      "Sci-Fi",
-      "Multiplayer"
-    ]
+    "tags": ["Shooter", "FPS", "Sci-Fi", "Multiplayer"]
   },
   {
     "id": "1716740",
@@ -524,10 +401,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1716740/capsule_616x353.jpg",
     "backgroundImage": "/images/games/starfield-hero.webp",
     "platform": "Xbox Series X|S",
-    "supportedPlatforms": [
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["Xbox Series X|S", "PC"],
     "price": 39.99,
     "originalPrice": 39.99,
     "discountPercentage": 0,
@@ -543,12 +417,7 @@
     "about": "Starfield is a space-set role-playing game from Bethesda Game Studios spanning a galaxy of more than a thousand explorable planets. Players join the Constellation explorer group, build ships and outposts, and shape their character through skills and choices. It mixes first-person combat, exploration, and ship-to-ship spaceflight.",
     "developer": "Bethesda Game Studios",
     "publisher": "Bethesda Softworks",
-    "tags": [
-      "RPG",
-      "Open World",
-      "Sci-Fi",
-      "Space"
-    ]
+    "tags": ["RPG", "Open World", "Sci-Fi", "Space"]
   },
   {
     "id": "1097840",
@@ -560,11 +429,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1097840/capsule_616x353.jpg",
     "backgroundImage": "/images/games/gears-5-hero.webp",
     "platform": "Xbox Series X|S",
-    "supportedPlatforms": [
-      "Xbox Series X|S",
-      "Xbox One",
-      "PC"
-    ],
+    "supportedPlatforms": ["Xbox Series X|S", "Xbox One", "PC"],
     "price": 29.99,
     "originalPrice": 69.99,
     "discountPercentage": 57,
@@ -580,12 +445,7 @@
     "about": "Gears 5 is a third-person shooter that follows Kait Diaz as she investigates her family's connection to the Locust. The campaign blends squad-based cover shooting with open-ended exploration in skiff sections. It also includes competitive multiplayer and the cooperative Horde and Escape modes.",
     "developer": "The Coalition",
     "publisher": "Xbox Game Studios",
-    "tags": [
-      "Shooter",
-      "Third-Person Shooter",
-      "Co-op",
-      "Sci-Fi"
-    ]
+    "tags": ["Shooter", "Third-Person Shooter", "Co-op", "Sci-Fi"]
   },
   {
     "id": "1172620",
@@ -597,12 +457,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1172620/capsule_616x353.jpg",
     "backgroundImage": "/images/games/sea-of-thieves-hero.webp",
     "platform": "Xbox Series X|S",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "Xbox One",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "Xbox One", "PC"],
     "price": 39.99,
     "originalPrice": 69.99,
     "discountPercentage": 43,
@@ -618,12 +473,7 @@
     "about": "Sea of Thieves is a shared-world adventure in which players crew pirate ships, hunt treasure, and battle rivals on the open sea. The game blends exploration, sailing, and cooperative tasks across a persistent online sandbox. Players can team up or compete as they pursue voyages and rewards.",
     "developer": "Rare",
     "publisher": "Xbox Game Studios",
-    "tags": [
-      "Adventure",
-      "Multiplayer",
-      "Open World",
-      "Pirates"
-    ]
+    "tags": ["Adventure", "Multiplayer", "Open World", "Pirates"]
   },
   {
     "id": "1250410",
@@ -635,10 +485,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1250410/capsule_616x353.jpg",
     "backgroundImage": "/images/games/microsoft-flight-simulator-hero.webp",
     "platform": "Xbox Series X|S",
-    "supportedPlatforms": [
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["Xbox Series X|S", "PC"],
     "price": 49.99,
     "originalPrice": 49.99,
     "discountPercentage": 0,
@@ -654,12 +501,7 @@
     "about": "Microsoft Flight Simulator recreates the planet using streamed satellite data, real-time weather, and detailed aircraft. Players pilot a range of planes, from small propeller craft to airliners, across accurate global terrain and airports. The simulation supports both free flight and structured challenges.",
     "developer": "Asobo Studio",
     "publisher": "Xbox Game Studios",
-    "tags": [
-      "Simulation",
-      "Flight",
-      "Open World",
-      "Realistic"
-    ]
+    "tags": ["Simulation", "Flight", "Open World", "Realistic"]
   },
   {
     "id": "1817230",
@@ -671,11 +513,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817230/capsule_616x353.jpg",
     "backgroundImage": "/images/games/hi-fi-rush-hero.webp",
     "platform": "Xbox Series X|S",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 35.99,
     "originalPrice": 69.99,
     "discountPercentage": 49,
@@ -691,12 +529,7 @@
     "about": "Hi-Fi Rush is a rhythm-based action game in which every hit and movement lands on the beat. Players control Chai, who fights through a colourful world with a soundtrack tied to combat timing. The game mixes stylish brawling, platforming, and a cartoon-style presentation.",
     "developer": "Tango Gameworks",
     "publisher": "Bethesda Softworks",
-    "tags": [
-      "Action",
-      "Rhythm",
-      "Hack and Slash",
-      "Single Player"
-    ]
+    "tags": ["Action", "Rhythm", "Hack and Slash", "Single Player"]
   },
   {
     "id": "2677660",
@@ -708,11 +541,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/2677660/capsule_616x353.jpg",
     "backgroundImage": "/images/games/indiana-jones-and-the-great-circle-hero.webp",
     "platform": "Xbox Series X|S",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 29.99,
     "originalPrice": 69.99,
     "discountPercentage": 57,
@@ -728,12 +557,7 @@
     "about": "Indiana Jones and the Great Circle is a first-person adventure from MachineGames set in 1937. Players step into the role of the archaeologist as he races Nazi forces to uncover a global mystery tied to ancient sites. It combines exploration, puzzle-solving, and improvised combat.",
     "developer": "MachineGames",
     "publisher": "Bethesda Softworks",
-    "tags": [
-      "Adventure",
-      "First-Person",
-      "Puzzle",
-      "Single Player"
-    ]
+    "tags": ["Adventure", "First-Person", "Puzzle", "Single Player"]
   },
   {
     "id": "2461850",
@@ -745,11 +569,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/2461850/capsule_616x353.jpg",
     "backgroundImage": "/images/games/senuas-saga-hellblade-ii-hero.webp",
     "platform": "Xbox Series X|S",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 24.99,
     "originalPrice": 24.99,
     "discountPercentage": 0,
@@ -765,12 +585,7 @@
     "about": "Senua's Saga: Hellblade II is a cinematic action-adventure from Ninja Theory that follows Senua through Viking-era Iceland. Players journey across harsh landscapes to confront Norse mythology and hostile forces while grappling with Senua's psychosis. It emphasises immersive audio, close combat, and narrative.",
     "developer": "Ninja Theory",
     "publisher": "Xbox Game Studios",
-    "tags": [
-      "Action",
-      "Adventure",
-      "Narrative",
-      "Dark Fantasy"
-    ]
+    "tags": ["Action", "Adventure", "Narrative", "Dark Fantasy"]
   },
   {
     "id": "962130",
@@ -782,13 +597,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/962130/capsule_616x353.jpg",
     "backgroundImage": "/images/games/grounded-hero.webp",
     "platform": "Xbox Series X|S",
-    "supportedPlatforms": [
-      "PS5",
-      "PS4",
-      "Xbox Series X|S",
-      "Xbox One",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PS4", "Xbox Series X|S", "Xbox One", "PC"],
     "price": 39.99,
     "originalPrice": 69.99,
     "discountPercentage": 43,
@@ -804,12 +613,7 @@
     "about": "Grounded is a survival adventure in which players are shrunk to the size of an ant and must endure a suburban backyard. It can be played solo or in co-op, with crafting, base building, and combat against oversized insects. Players gather resources by day and defend against threats at night.",
     "developer": "Obsidian Entertainment",
     "publisher": "Xbox Game Studios",
-    "tags": [
-      "Survival",
-      "Co-op",
-      "Adventure",
-      "Crafting"
-    ]
+    "tags": ["Survival", "Co-op", "Adventure", "Crafting"]
   },
   {
     "id": "1057090",
@@ -821,11 +625,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1057090/capsule_616x353.jpg",
     "backgroundImage": "/images/games/ori-and-the-will-of-the-wisps-hero.webp",
     "platform": "Xbox Series X|S",
-    "supportedPlatforms": [
-      "Xbox Series X|S",
-      "Xbox One",
-      "PC"
-    ],
+    "supportedPlatforms": ["Xbox Series X|S", "Xbox One", "PC"],
     "price": 39.99,
     "originalPrice": 69.99,
     "discountPercentage": 43,
@@ -841,12 +641,7 @@
     "about": "Ori and the Will of the Wisps is a Metroidvania platformer from Moon Studios that follows the spirit Ori through a hand-painted forest. Players gain new movement abilities, solve environmental challenges, and fight enemies in fluid combat. It continues the story begun in Ori and the Blind Forest.",
     "developer": "Moon Studios",
     "publisher": "Xbox Game Studios",
-    "tags": [
-      "Platformer",
-      "Metroidvania",
-      "Adventure",
-      "Single Player"
-    ]
+    "tags": ["Platformer", "Metroidvania", "Adventure", "Single Player"]
   },
   {
     "id": "271590",
@@ -858,13 +653,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/capsule_616x353.jpg",
     "backgroundImage": "/images/games/grand-theft-auto-v-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PS4",
-      "Xbox Series X|S",
-      "Xbox One",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PS4", "Xbox Series X|S", "Xbox One", "PC"],
     "price": 29.99,
     "originalPrice": 29.99,
     "discountPercentage": 0,
@@ -880,12 +669,7 @@
     "about": "Grand Theft Auto V is an open-world crime game set in the fictional state of San Andreas and its city of Los Santos. Players switch between three criminals—Michael, Franklin, and Trevor—as they plan and carry out heists. It also includes Grand Theft Auto Online, a shared multiplayer world.",
     "developer": "Rockstar North",
     "publisher": "Rockstar Games",
-    "tags": [
-      "Action",
-      "Open World",
-      "Crime",
-      "Multiplayer"
-    ]
+    "tags": ["Action", "Open World", "Crime", "Multiplayer"]
   },
   {
     "id": "1174180",
@@ -897,11 +681,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/capsule_616x353.jpg",
     "backgroundImage": "/images/games/red-dead-redemption-2-hero.webp",
     "platform": "PS4",
-    "supportedPlatforms": [
-      "PS4",
-      "Xbox One",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS4", "Xbox One", "PC"],
     "price": 39.99,
     "originalPrice": 69.99,
     "discountPercentage": 43,
@@ -917,12 +697,7 @@
     "about": "Red Dead Redemption 2 is an open-world western following outlaw Arthur Morgan and the Van der Linde gang in late-1800s America. Players hunt, rob, and survive across a detailed frontier as the gang faces the decline of the outlaw era. It combines a story-driven campaign with a shared online mode.",
     "developer": "Rockstar Games",
     "publisher": "Rockstar Games",
-    "tags": [
-      "Action",
-      "Open World",
-      "Western",
-      "Story Rich"
-    ]
+    "tags": ["Action", "Open World", "Western", "Story Rich"]
   },
   {
     "id": "990080",
@@ -934,13 +709,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/990080/capsule_616x353.jpg",
     "backgroundImage": "/images/games/hogwarts-legacy-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PS4",
-      "Xbox Series X|S",
-      "Xbox One",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PS4", "Xbox Series X|S", "Xbox One", "PC"],
     "price": 49.99,
     "originalPrice": 69.99,
     "discountPercentage": 29,
@@ -956,12 +725,7 @@
     "about": "Hogwarts Legacy is an open-world action RPG set in the wizarding world of the 1800s. Players enrol as a student at Hogwarts, attend classes, and explore the surrounding highlands while learning spells and brewing potions. The story follows the effort to uncover an ancient secret tied to magic.",
     "developer": "Avalanche Software",
     "publisher": "Warner Bros. Games",
-    "tags": [
-      "Action RPG",
-      "Open World",
-      "Fantasy",
-      "Single Player"
-    ]
+    "tags": ["Action RPG", "Open World", "Fantasy", "Single Player"]
   },
   {
     "id": "1971870",
@@ -973,11 +737,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1971870/capsule_616x353.jpg",
     "backgroundImage": "/images/games/mortal-kombat-1-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 35.99,
     "originalPrice": 35.99,
     "discountPercentage": 0,
@@ -993,12 +753,7 @@
     "about": "Mortal Kombat 1 reboots the series with a reimagined timeline overseen by Fire God Liu Kang. The fighting game introduces a Kameo system that pairs fighters with assist characters, alongside returning Fatalities and online modes. It retells familiar rivalries with a fresh roster and story.",
     "developer": "NetherRealm Studios",
     "publisher": "Warner Bros. Games",
-    "tags": [
-      "Fighting",
-      "Multiplayer",
-      "Competitive",
-      "Single Player"
-    ]
+    "tags": ["Fighting", "Multiplayer", "Competitive", "Single Player"]
   },
   {
     "id": "2050650",
@@ -1010,12 +765,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/capsule_616x353.jpg",
     "backgroundImage": "/images/games/resident-evil-4-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PS4",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PS4", "Xbox Series X|S", "PC"],
     "price": 29.99,
     "originalPrice": 69.99,
     "discountPercentage": 57,
@@ -1031,12 +781,7 @@
     "about": "Resident Evil 4 is Capcom's remake of the survival-horror classic, following agent Leon S. Kennedy into a rural Spanish village overrun by a cult. The game blends third-person shooting, resource management, and tense exploration. It rebuilds the original's combat and encounters for modern hardware.",
     "developer": "Capcom",
     "publisher": "Capcom",
-    "tags": [
-      "Survival Horror",
-      "Third-Person Shooter",
-      "Action",
-      "Single Player"
-    ]
+    "tags": ["Survival Horror", "Third-Person Shooter", "Action", "Single Player"]
   },
   {
     "id": "3159330",
@@ -1048,11 +793,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/header.jpg?t=1792778493",
     "backgroundImage": "/images/games/assassins-creed-shadows-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 24.99,
     "originalPrice": 69.99,
     "discountPercentage": 64,
@@ -1068,12 +809,7 @@
     "about": "Assassin's Creed Shadows is an open-world action-adventure set in feudal Japan. Players control two protagonists—the shinobi Naoe and the samurai Yasuke—as they navigate a country in conflict. The game mixes stealth, combat, and exploration across seasonal environments.",
     "developer": "Ubisoft Quebec",
     "publisher": "Ubisoft",
-    "tags": [
-      "Action",
-      "Open World",
-      "Stealth",
-      "Historical"
-    ]
+    "tags": ["Action", "Open World", "Stealth", "Historical"]
   },
   {
     "id": "1903340",
@@ -1085,11 +821,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1903340/capsule_616x353.jpg",
     "backgroundImage": "/images/games/clair-obscur-expedition-33-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 39.99,
     "originalPrice": 39.99,
     "discountPercentage": 0,
@@ -1105,12 +837,7 @@
     "about": "Clair Obscur: Expedition 33 is a turn-based role-playing game set in a Belle Époque-inspired world. Players lead a party on a final expedition against the Paintress, whose yearly painting dooms the old. It combines tactical combat with real-time dodge, parry, and aiming mechanics.",
     "developer": "Sandfall Interactive",
     "publisher": "Kepler Interactive",
-    "tags": [
-      "RPG",
-      "Turn-Based",
-      "Fantasy",
-      "Single Player"
-    ]
+    "tags": ["RPG", "Turn-Based", "Fantasy", "Single Player"]
   },
   {
     "id": "3017860",
@@ -1122,11 +849,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/3017860/capsule_616x353.jpg",
     "backgroundImage": "/images/games/doom-the-dark-ages-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 39.99,
     "originalPrice": 69.99,
     "discountPercentage": 43,
@@ -1142,12 +865,7 @@
     "about": "DOOM: The Dark Ages is a first-person shooter from id Software that serves as a prequel to the modern DOOM games. Players wield a shield and an arsenal of brutal weapons against demonic forces in a medieval-era setting. It emphasises aggressive, fast-paced combat.",
     "developer": "id Software",
     "publisher": "Bethesda Softworks",
-    "tags": [
-      "Shooter",
-      "FPS",
-      "Action",
-      "Single Player"
-    ]
+    "tags": ["Shooter", "FPS", "Action", "Single Player"]
   },
   {
     "id": "2001120",
@@ -1159,11 +877,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/header.jpg?t=1763484567",
     "backgroundImage": "/images/games/split-fiction-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 29.99,
     "originalPrice": 69.99,
     "discountPercentage": 57,
@@ -1179,12 +893,7 @@
     "about": "Split Fiction is a co-op action-adventure from Hazelight Studios designed for two players. The story follows writers Mio and Zoe, who become trapped inside their own fictional worlds and must work together to escape. Players swap between sci-fi and fantasy scenarios, each with its own mechanics.",
     "developer": "Hazelight Studios",
     "publisher": "Electronic Arts",
-    "tags": [
-      "Adventure",
-      "Co-op",
-      "Action",
-      "Multiplayer"
-    ]
+    "tags": ["Adventure", "Co-op", "Action", "Multiplayer"]
   },
   {
     "id": "1086940",
@@ -1196,11 +905,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/capsule_616x353.jpg",
     "backgroundImage": "/images/games/baldurs-gate-3-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 39.99,
     "originalPrice": 39.99,
     "discountPercentage": 0,
@@ -1216,12 +921,7 @@
     "about": "Baldur's Gate 3 is a party-based role-playing game from Larian Studios based on the Dungeons & Dragons ruleset. Players create a character, recruit companions, and make choices that shape a branching story. Combat is turn-based and rewards creativity through spells, environments, and dialogue.",
     "developer": "Larian Studios",
     "publisher": "Larian Studios",
-    "tags": [
-      "RPG",
-      "Turn-Based",
-      "Party-Based",
-      "Story Rich"
-    ]
+    "tags": ["RPG", "Turn-Based", "Party-Based", "Story Rich"]
   },
   {
     "id": "2531310",
@@ -1233,10 +933,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2531310/header.jpg?t=1750959180",
     "backgroundImage": "/images/games/the-last-of-us-part-ii-remastered-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PC"],
     "price": 49.99,
     "originalPrice": 69.99,
     "discountPercentage": 29,
@@ -1252,12 +949,7 @@
     "about": "The Last of Us Part II Remastered is an enhanced version of Naughty Dog's post-apocalyptic action-adventure. It follows Ellie's journey of revenge through a fractured, overgrown America. This edition adds improved visuals, the No Return roguelike mode, and extra content.",
     "developer": "Naughty Dog",
     "publisher": "Sony Interactive Entertainment",
-    "tags": [
-      "Action",
-      "Adventure",
-      "Survival",
-      "Single Player"
-    ]
+    "tags": ["Action", "Adventure", "Survival", "Single Player"]
   },
   {
     "id": "3764200",
@@ -1268,11 +960,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1779840172",
     "backgroundImage": "/images/games/resident-evil-requiem-hero.webp",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 69.99,
     "originalPrice": 69.99,
     "discountPercentage": 0,
@@ -1288,12 +976,7 @@
     "about": "Resident Evil Requiem is the next mainline entry in Capcom's survival-horror series. It introduces FBI analyst Grace Ashcroft as a new protagonist in a story shaped around investigation and fear. The game continues the series' blend of tense exploration and cinematic horror.",
     "developer": "Capcom",
     "publisher": "Capcom",
-    "tags": [
-      "Survival Horror",
-      "Single Player",
-      "Action",
-      "Story Rich"
-    ]
+    "tags": ["Survival Horror", "Single Player", "Action", "Story Rich"]
   },
   {
     "id": "vyra-gta-vi",
@@ -1305,10 +988,7 @@
     "detailsArt": "https://image.api.playstation.com/vulcan/ap/rnd/202606/1818/4a35c9a8490c69fe89af0f52d4ac0249b230b4fdb12e8469.jpg",
     "backgroundImage": "https://gmedia.playstation.com/is/image/SIEPDC/Grand-Theft-Auto-VI-pre-order-hero-desktop-03-19jun25$en?$1600px$",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S"],
     "price": 69.99,
     "originalPrice": 69.99,
     "discountPercentage": 0,
@@ -1317,21 +997,12 @@
     "releaseDate": "2026-11-19",
     "releaseStatus": "Released",
     "category": "Action-Adventure",
-    "secondaryCategories": [
-      "Open World"
-    ],
+    "secondaryCategories": ["Open World"],
     "developer": "Rockstar Games",
     "publisher": "Rockstar Games",
-    "modes": [
-      "Single-player",
-      "Online Multiplayer"
-    ],
+    "modes": ["Single-player", "Online Multiplayer"],
     "ageRating": "ESRB M (Mature 17+)",
-    "tags": [
-      "Open World",
-      "Crime",
-      "Story Rich"
-    ],
+    "tags": ["Open World", "Crime", "Story Rich"],
     "isNew": true,
     "isTrending": true,
     "isBestSeller": true,
@@ -1349,11 +1020,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4356430/9152438fde7de9f4c20b4fd9072ba69f844dacab/header.jpg?t=1796237638",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4356430/be688153a4e95ce0c0adadfc6152f252faf900f0/page_bg_raw.jpg?t=1796237638",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 69.99,
     "originalPrice": 69.99,
     "discountPercentage": 0,
@@ -1362,22 +1029,12 @@
     "releaseDate": "2026-09-04",
     "releaseStatus": "Released",
     "category": "Sports",
-    "secondaryCategories": [
-      "Simulation"
-    ],
+    "secondaryCategories": ["Simulation"],
     "developer": "Visual Concepts",
     "publisher": "2K",
-    "modes": [
-      "Single-player",
-      "Multiplayer",
-      "Online Co-op"
-    ],
+    "modes": ["Single-player", "Multiplayer", "Online Co-op"],
     "ageRating": "ESRB E (Everyone)",
-    "tags": [
-      "Basketball",
-      "Sports",
-      "Simulation"
-    ],
+    "tags": ["Basketball", "Sports", "Simulation"],
     "isNew": true,
     "isTrending": false,
     "isBestSeller": false,
@@ -1395,9 +1052,7 @@
     "detailsArt": "https://image.api.playstation.com/vulcan/ap/rnd/202605/2221/5ba04b023e0b4c4aa7fbdbf2170262a52bc0384ee44efce0.jpg",
     "backgroundImage": "https://gmedia.playstation.com/is/image/SIEPDC/marvels-wolverine-hero-desktop-01-en-30sep25?$1600px$",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5"
-    ],
+    "supportedPlatforms": ["PS5"],
     "price": 69.99,
     "originalPrice": 69.99,
     "discountPercentage": 0,
@@ -1406,20 +1061,12 @@
     "releaseDate": "2026-09-15",
     "releaseStatus": "Released",
     "category": "Action-Adventure",
-    "secondaryCategories": [
-      "Action"
-    ],
+    "secondaryCategories": ["Action"],
     "developer": "Insomniac Games",
     "publisher": "Sony Interactive Entertainment",
-    "modes": [
-      "Single-player"
-    ],
+    "modes": ["Single-player"],
     "ageRating": null,
-    "tags": [
-      "Superhero",
-      "Action",
-      "Story Rich"
-    ],
+    "tags": ["Superhero", "Action", "Story Rich"],
     "isNew": true,
     "isTrending": true,
     "isBestSeller": true,
@@ -1437,11 +1084,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3321460/236f3814be7a97d86831800691b6096d449222a8/header.jpg?t=1795743151",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3321460/3eb4fa25db870d727842f0d0a3399597b6c2d22f/page_bg_raw.jpg?t=1795743151",
     "platform": "PC",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 59.99,
     "originalPrice": 59.99,
     "discountPercentage": 0,
@@ -1450,20 +1093,12 @@
     "releaseDate": "2026-03-19",
     "releaseStatus": "Released",
     "category": "Action-Adventure",
-    "secondaryCategories": [
-      "Action RPG"
-    ],
+    "secondaryCategories": ["Action RPG"],
     "developer": "Pearl Abyss",
     "publisher": "Pearl Abyss",
-    "modes": [
-      "Single-player"
-    ],
+    "modes": ["Single-player"],
     "ageRating": null,
-    "tags": [
-      "Open World",
-      "Fantasy",
-      "Action RPG"
-    ],
+    "tags": ["Open World", "Fantasy", "Action RPG"],
     "isNew": true,
     "isTrending": true,
     "isBestSeller": false,
@@ -1481,11 +1116,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/be65391533f072e79699be70ef2d47b7b2ac57ee/header_alt_assets_5.jpg?t=1796125511",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/e8704084c7339af80e412057d6d02972aff81c79/page_bg_raw.jpg?t=1796125511",
     "platform": "PC",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 69.99,
     "originalPrice": 69.99,
     "discountPercentage": 0,
@@ -1494,20 +1125,12 @@
     "releaseDate": "2026-05-27",
     "releaseStatus": "Released",
     "category": "Action-Adventure",
-    "secondaryCategories": [
-      "Stealth"
-    ],
+    "secondaryCategories": ["Stealth"],
     "developer": "IO Interactive",
     "publisher": "IO Interactive",
-    "modes": [
-      "Single-player"
-    ],
+    "modes": ["Single-player"],
     "ageRating": null,
-    "tags": [
-      "Espionage",
-      "Stealth",
-      "Action"
-    ],
+    "tags": ["Espionage", "Stealth", "Action"],
     "isNew": true,
     "isTrending": false,
     "isBestSeller": false,
@@ -1525,11 +1148,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/0c492be3204835d71e8b454b6eb1817f8ff68c0d/header.jpg?t=1794873974",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/daf5d7dee8c89ae737aaac6b712288b934ee84dc/page_bg_raw.jpg?t=1794873974",
     "platform": "PC",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 69.99,
     "originalPrice": 69.99,
     "discountPercentage": 0,
@@ -1538,22 +1157,12 @@
     "releaseDate": "2026-10-23",
     "releaseStatus": "Released",
     "category": "Shooter",
-    "secondaryCategories": [
-      "Action"
-    ],
+    "secondaryCategories": ["Action"],
     "developer": "Infinity Ward",
     "publisher": "Activision",
-    "modes": [
-      "Single-player",
-      "Multiplayer",
-      "Co-op"
-    ],
+    "modes": ["Single-player", "Multiplayer", "Co-op"],
     "ageRating": "ESRB M (Mature 17+)",
-    "tags": [
-      "FPS",
-      "Multiplayer",
-      "Tactical"
-    ],
+    "tags": ["FPS", "Multiplayer", "Tactical"],
     "isNew": true,
     "isTrending": true,
     "isBestSeller": true,
@@ -1571,10 +1180,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/dc8c726b556e7721c4307e6734a7a573adc1c0e0/header_alt_assets_6.jpg?t=1796237970",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/5ce35cb7c29431e9c58ec2228f6eaa8842953bc2/page_bg_raw.jpg?t=1796237970",
     "platform": "Xbox Series X|S",
-    "supportedPlatforms": [
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["Xbox Series X|S", "PC"],
     "price": 69.99,
     "originalPrice": 69.99,
     "discountPercentage": 0,
@@ -1583,21 +1189,12 @@
     "releaseDate": "2026-05-19",
     "releaseStatus": "Released",
     "category": "Racing",
-    "secondaryCategories": [
-      "Open World"
-    ],
+    "secondaryCategories": ["Open World"],
     "developer": "Playground Games",
     "publisher": "Xbox Game Studios",
-    "modes": [
-      "Single-player",
-      "Online Multiplayer"
-    ],
+    "modes": ["Single-player", "Online Multiplayer"],
     "ageRating": "ESRB E (Everyone)",
-    "tags": [
-      "Racing",
-      "Open World",
-      "Cars"
-    ],
+    "tags": ["Racing", "Open World", "Cars"],
     "isNew": true,
     "isTrending": true,
     "isBestSeller": true,
@@ -1615,13 +1212,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/ff6a3779f1ca83aae8ad3878454f6c11008ea24d/header.jpg?t=1796407205",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/4954b27a73c05793e8e206b126a8187fb27adddc/page_bg_raw.jpg?t=1796407205",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PS4",
-      "Xbox Series X|S",
-      "Xbox One",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PS4", "Xbox Series X|S", "Xbox One", "PC"],
     "price": 69.99,
     "originalPrice": 69.99,
     "discountPercentage": 0,
@@ -1630,22 +1221,12 @@
     "releaseDate": "2026-09-25",
     "releaseStatus": "Released",
     "category": "Sports",
-    "secondaryCategories": [
-      "Simulation"
-    ],
+    "secondaryCategories": ["Simulation"],
     "developer": "EA Vancouver / EA Romania",
     "publisher": "EA Sports",
-    "modes": [
-      "Single-player",
-      "Multiplayer",
-      "Online Co-op"
-    ],
+    "modes": ["Single-player", "Multiplayer", "Online Co-op"],
     "ageRating": "ESRB E (Everyone)",
-    "tags": [
-      "Football",
-      "Sports",
-      "Multiplayer"
-    ],
+    "tags": ["Football", "Sports", "Multiplayer"],
     "isNew": true,
     "isTrending": false,
     "isBestSeller": true,
@@ -1663,10 +1244,7 @@
     "detailsArt": "https://cdn.cloudflare.steamstatic.com/steam/apps/3010850/capsule_616x353.jpg",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3010850/3ab525f8c362fa205da31db35102a11f05511202/page_bg_raw.jpg?t=1794241534",
     "platform": "Xbox Series X|S",
-    "supportedPlatforms": [
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["Xbox Series X|S", "PC"],
     "price": 69.99,
     "originalPrice": 69.99,
     "discountPercentage": 0,
@@ -1675,22 +1253,12 @@
     "releaseDate": "2026-10-06",
     "releaseStatus": "Released",
     "category": "Shooter",
-    "secondaryCategories": [
-      "Action"
-    ],
+    "secondaryCategories": ["Action"],
     "developer": "The Coalition",
     "publisher": "Xbox Game Studios",
-    "modes": [
-      "Single-player",
-      "Co-op",
-      "Multiplayer"
-    ],
+    "modes": ["Single-player", "Co-op", "Multiplayer"],
     "ageRating": "ESRB M (Mature 17+)",
-    "tags": [
-      "Third-Person Shooter",
-      "Co-op",
-      "Sci-Fi"
-    ],
+    "tags": ["Third-Person Shooter", "Co-op", "Sci-Fi"],
     "isNew": true,
     "isTrending": true,
     "isBestSeller": false,
@@ -1708,11 +1276,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215200/a07a9a6c0c9c1225f5b260b4f29fe40e6f099f6b/header.jpg?t=1789746326",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215200/6e38f7f240a53b5d1bcfe89d50fb161d4d28d433/page_bg_raw.jpg?t=1789746326",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 59.99,
     "originalPrice": 59.99,
     "discountPercentage": 0,
@@ -1721,21 +1285,12 @@
     "releaseDate": "2026-05-22",
     "releaseStatus": "Released",
     "category": "Action-Adventure",
-    "secondaryCategories": [
-      "Platformer"
-    ],
+    "secondaryCategories": ["Platformer"],
     "developer": "TT Games",
     "publisher": "Warner Bros. Games",
-    "modes": [
-      "Single-player",
-      "Local Co-op"
-    ],
+    "modes": ["Single-player", "Local Co-op"],
     "ageRating": "ESRB E10+ (Everyone 10+)",
-    "tags": [
-      "LEGO",
-      "Superhero",
-      "Co-op"
-    ],
+    "tags": ["LEGO", "Superhero", "Co-op"],
     "isNew": true,
     "isTrending": false,
     "isBestSeller": false,
@@ -1753,10 +1308,7 @@
     "detailsArt": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0817/589892d193c761e36c533fbe6a63e828ece64734f2bec849.jpg",
     "backgroundImage": "https://gmedia.playstation.com/is/image/SIEPDC/MLB-TheShow-26-hero-desktop-01-en-15jan26?$1600px$",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S"],
     "price": 69.99,
     "originalPrice": 69.99,
     "discountPercentage": 0,
@@ -1765,21 +1317,12 @@
     "releaseDate": "2026-03-17",
     "releaseStatus": "Released",
     "category": "Sports",
-    "secondaryCategories": [
-      "Simulation"
-    ],
+    "secondaryCategories": ["Simulation"],
     "developer": "San Diego Studio",
     "publisher": "Sony Interactive Entertainment",
-    "modes": [
-      "Single-player",
-      "Multiplayer"
-    ],
+    "modes": ["Single-player", "Multiplayer"],
     "ageRating": "ESRB E (Everyone)",
-    "tags": [
-      "Baseball",
-      "Sports",
-      "Simulation"
-    ],
+    "tags": ["Baseball", "Sports", "Simulation"],
     "isNew": true,
     "isTrending": false,
     "isBestSeller": false,
@@ -1797,11 +1340,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3940610/7ed2213f0170c1b55410b82ed89a8bab3911c6ea/header.jpg?t=1792087154",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3940610/d4c601c3ab2242729c068d2b1702d7a5b5b70439/page_bg_raw.jpg?t=1792087154",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 69.99,
     "originalPrice": 69.99,
     "discountPercentage": 0,
@@ -1810,21 +1349,12 @@
     "releaseDate": "2026-08-13",
     "releaseStatus": "Released",
     "category": "Sports",
-    "secondaryCategories": [
-      "Simulation"
-    ],
+    "secondaryCategories": ["Simulation"],
     "developer": "EA Orlando",
     "publisher": "EA Sports",
-    "modes": [
-      "Single-player",
-      "Multiplayer"
-    ],
+    "modes": ["Single-player", "Multiplayer"],
     "ageRating": "ESRB E (Everyone)",
-    "tags": [
-      "Football",
-      "NFL",
-      "Sports"
-    ],
+    "tags": ["Football", "NFL", "Sports"],
     "isNew": true,
     "isTrending": false,
     "isBestSeller": false,
@@ -1842,11 +1372,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078430/97215eb609882139ce6a28419116be23fcf5ac86/header.jpg?t=1795526138",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078430/29af2e2fc26886a89d87897cb9d966dbb6309638/page_bg_raw.jpg?t=1795526138",
     "platform": "PC",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 49.99,
     "originalPrice": 49.99,
     "discountPercentage": 0,
@@ -1855,21 +1381,12 @@
     "releaseDate": "2026-10-06",
     "releaseStatus": "Released",
     "category": "Racing",
-    "secondaryCategories": [
-      "Action"
-    ],
+    "secondaryCategories": ["Action"],
     "developer": "Fuse Games",
     "publisher": "Secret Mode",
-    "modes": [
-      "Single-player",
-      "Online Multiplayer"
-    ],
+    "modes": ["Single-player", "Online Multiplayer"],
     "ageRating": null,
-    "tags": [
-      "Racing",
-      "Sci-Fi",
-      "Arcade"
-    ],
+    "tags": ["Racing", "Sci-Fi", "Arcade"],
     "isNew": true,
     "isTrending": false,
     "isBestSeller": false,
@@ -1887,11 +1404,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3357650/e32e168b25ed68a0cf6264c220c07e96c2abfb56/header.jpg?t=1791454600",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3357650/5ed21dc307cb775de7c6143b2222b423e6258067/page_bg_raw.jpg?t=1791454600",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 69.99,
     "originalPrice": 69.99,
     "discountPercentage": 0,
@@ -1900,20 +1413,12 @@
     "releaseDate": "2026-04-17",
     "releaseStatus": "Released",
     "category": "Action-Adventure",
-    "secondaryCategories": [
-      "Sci-Fi"
-    ],
+    "secondaryCategories": ["Sci-Fi"],
     "developer": "Capcom",
     "publisher": "Capcom",
-    "modes": [
-      "Single-player"
-    ],
+    "modes": ["Single-player"],
     "ageRating": null,
-    "tags": [
-      "Sci-Fi",
-      "Action",
-      "Story Rich"
-    ],
+    "tags": ["Sci-Fi", "Action", "Story Rich"],
     "isNew": true,
     "isTrending": false,
     "isBestSeller": false,
@@ -1931,10 +1436,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3681010/a21264e9fd476dcb2901c2432b598107d024c5a8/header.jpg?t=1796351188",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3681010/17b22f17d8dd95d9c1cd251d95f3652c995d1ba1/page_bg_raw.jpg?t=1796351188",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PC"],
     "price": 69.99,
     "originalPrice": 69.99,
     "discountPercentage": 0,
@@ -1943,21 +1445,12 @@
     "releaseDate": "2026-02-06",
     "releaseStatus": "Released",
     "category": "Action RPG",
-    "secondaryCategories": [
-      "Soulslike"
-    ],
+    "secondaryCategories": ["Soulslike"],
     "developer": "Team Ninja",
     "publisher": "Koei Tecmo",
-    "modes": [
-      "Single-player",
-      "Online Co-op"
-    ],
+    "modes": ["Single-player", "Online Co-op"],
     "ageRating": "ESRB M (Mature 17+)",
-    "tags": [
-      "Soulslike",
-      "Action RPG",
-      "Dark Fantasy"
-    ],
+    "tags": ["Soulslike", "Action RPG", "Dark Fantasy"],
     "isNew": true,
     "isTrending": true,
     "isBestSeller": false,
@@ -1975,11 +1468,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3065800/c3093fec19fed6eb0750a87261c53743a5757827/header.jpg?t=1795213517",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3065800/66bd05cda7aafd1701e6571891fd9f3d255bfdf2/page_bg_raw.jpg?t=1795213517",
     "platform": "PC",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 39.99,
     "originalPrice": 39.99,
     "discountPercentage": 0,
@@ -1988,21 +1477,12 @@
     "releaseDate": "2026-03-05",
     "releaseStatus": "Released",
     "category": "Shooter",
-    "secondaryCategories": [
-      "Extraction"
-    ],
+    "secondaryCategories": ["Extraction"],
     "developer": "Bungie",
     "publisher": "Bungie",
-    "modes": [
-      "Online Multiplayer",
-      "Co-op"
-    ],
+    "modes": ["Online Multiplayer", "Co-op"],
     "ageRating": "ESRB T (Teen)",
-    "tags": [
-      "Extraction Shooter",
-      "Sci-Fi",
-      "PvP"
-    ],
+    "tags": ["Extraction Shooter", "Sci-Fi", "PvP"],
     "isNew": true,
     "isTrending": false,
     "isBestSeller": false,
@@ -2020,9 +1500,7 @@
     "detailsArt": "https://gmedia.playstation.com/is/image/SIEPDC/saros-dlc-keyart-01-25aug26?$1600px$",
     "backgroundImage": "https://gmedia.playstation.com/is/image/SIEPDC/Saros-hero-desktop-01-en-10oct25?$1600px$",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5"
-    ],
+    "supportedPlatforms": ["PS5"],
     "price": 69.99,
     "originalPrice": 69.99,
     "discountPercentage": 0,
@@ -2031,20 +1509,12 @@
     "releaseDate": "2026-04-30",
     "releaseStatus": "Released",
     "category": "Shooter",
-    "secondaryCategories": [
-      "Roguelite"
-    ],
+    "secondaryCategories": ["Roguelite"],
     "developer": "Housemarque",
     "publisher": "Sony Interactive Entertainment",
-    "modes": [
-      "Single-player"
-    ],
+    "modes": ["Single-player"],
     "ageRating": null,
-    "tags": [
-      "Roguelite",
-      "Third-Person Shooter",
-      "Sci-Fi"
-    ],
+    "tags": ["Roguelite", "Third-Person Shooter", "Sci-Fi"],
     "isNew": true,
     "isTrending": false,
     "isBestSeller": false,
@@ -2062,10 +1532,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/7f882f889630270d3d3fb93825ac6f55b55e7a6c/header.jpg?t=1793261976",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/8477e332081c0d28657885bf4b3c509823e289c9/page_bg_raw.jpg?t=1793261976",
     "platform": "PS5",
-    "supportedPlatforms": [
-      "PS5",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "PC"],
     "price": 59.99,
     "originalPrice": 59.99,
     "discountPercentage": 0,
@@ -2074,20 +1541,12 @@
     "releaseDate": "2026-10-29",
     "releaseStatus": "Released",
     "category": "Action RPG",
-    "secondaryCategories": [
-      "Hack and Slash"
-    ],
+    "secondaryCategories": ["Hack and Slash"],
     "developer": "S-Game",
     "publisher": "S-Game",
-    "modes": [
-      "Single-player"
-    ],
+    "modes": ["Single-player"],
     "ageRating": null,
-    "tags": [
-      "Wuxia",
-      "Action RPG",
-      "Fast-Paced"
-    ],
+    "tags": ["Wuxia", "Action RPG", "Fast-Paced"],
     "isNew": true,
     "isTrending": true,
     "isBestSeller": false,
@@ -2105,11 +1564,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751260/a7062f3b59d491c2678e3fd7ce2672858e480641/header.jpg?t=1795190297",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751260/368eb8bf6d11fe397375aa2fd1dce57d8c596a8b/page_bg_raw.jpg?t=1795190297",
     "platform": "PC",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 59.99,
     "originalPrice": 59.99,
     "discountPercentage": 0,
@@ -2118,20 +1573,12 @@
     "releaseDate": "2026-09-03",
     "releaseStatus": "Released",
     "category": "Action RPG",
-    "secondaryCategories": [
-      "Dark Fantasy"
-    ],
+    "secondaryCategories": ["Dark Fantasy"],
     "developer": "Rebel Wolves",
     "publisher": "Bandai Namco Entertainment",
-    "modes": [
-      "Single-player"
-    ],
+    "modes": ["Single-player"],
     "ageRating": "ESRB M (Mature 17+)",
-    "tags": [
-      "Vampires",
-      "Dark Fantasy",
-      "RPG"
-    ],
+    "tags": ["Vampires", "Dark Fantasy", "RPG"],
     "isNew": true,
     "isTrending": false,
     "isBestSeller": false,
@@ -2149,11 +1596,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2638890/ce31174fea86d0bafa21b26e853dcd0b7326e36f/header.jpg?t=1794985748",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2638890/a5a258ee02ef3fb2e14287eceb96a45aeea59cdd/page_bg_raw.jpg?t=1794985748",
     "platform": "PC",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 59.99,
     "originalPrice": 59.99,
     "discountPercentage": 0,
@@ -2162,20 +1605,12 @@
     "releaseDate": "2026-09-04",
     "releaseStatus": "Released",
     "category": "Action-Adventure",
-    "secondaryCategories": [
-      "Hack and Slash"
-    ],
+    "secondaryCategories": ["Hack and Slash"],
     "developer": "Capcom",
     "publisher": "Capcom",
-    "modes": [
-      "Single-player"
-    ],
+    "modes": ["Single-player"],
     "ageRating": "ESRB M (Mature 17+)",
-    "tags": [
-      "Samurai",
-      "Swordplay",
-      "Dark Fantasy"
-    ],
+    "tags": ["Samurai", "Swordplay", "Dark Fantasy"],
     "isNew": true,
     "isTrending": false,
     "isBestSeller": false,
@@ -2193,11 +1628,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/eafc0bd06e9872144cfe3ec344ee697c24532775/header_alt_assets_0.jpg?t=1796112708",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/4b28102e4f8702f48bfc03e099246a55a200204f/page_bg_raw.jpg?t=1796112708",
     "platform": "PC",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 59.99,
     "originalPrice": 59.99,
     "discountPercentage": 0,
@@ -2206,21 +1637,12 @@
     "releaseDate": "2026-10-02",
     "releaseStatus": "Released",
     "category": "Simulation",
-    "secondaryCategories": [
-      "Flight Action"
-    ],
+    "secondaryCategories": ["Flight Action"],
     "developer": "Bandai Namco Aces",
     "publisher": "Bandai Namco Entertainment",
-    "modes": [
-      "Single-player",
-      "Online Multiplayer"
-    ],
+    "modes": ["Single-player", "Online Multiplayer"],
     "ageRating": "ESRB T (Teen)",
-    "tags": [
-      "Flight",
-      "Combat",
-      "Jets"
-    ],
+    "tags": ["Flight", "Combat", "Jets"],
     "isNew": true,
     "isTrending": false,
     "isBestSeller": false,
@@ -2238,11 +1660,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/1e0c76e4253d347bb1304c3f213570251d924edf/header.jpg?t=1795010502",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/bcda7ae5b393697f658d82aa5ffedaac7511130d/page_bg_raw.jpg?t=1795010502",
     "platform": "PC",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 59.99,
     "originalPrice": 59.99,
     "discountPercentage": 0,
@@ -2251,20 +1669,12 @@
     "releaseDate": "2026-09-24",
     "releaseStatus": "Released",
     "category": "Action-Adventure",
-    "secondaryCategories": [
-      "Supernatural"
-    ],
+    "secondaryCategories": ["Supernatural"],
     "developer": "Remedy Entertainment",
     "publisher": "Remedy Entertainment",
-    "modes": [
-      "Single-player"
-    ],
+    "modes": ["Single-player"],
     "ageRating": "ESRB M (Mature 17+)",
-    "tags": [
-      "Supernatural",
-      "Action",
-      "Sci-Fi"
-    ],
+    "tags": ["Supernatural", "Action", "Sci-Fi"],
     "isNew": true,
     "isTrending": false,
     "isBestSeller": false,
@@ -2282,11 +1692,7 @@
     "detailsArt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2362060/955e8f3fce6d832c286ac8013657ed6fc51f1f85/header.jpg?t=1794794518",
     "backgroundImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2362060/ff0ea22a9da24ce7edf38d8c8d7df9169120ffe5/page_bg_raw.jpg?t=1794794518",
     "platform": "PC",
-    "supportedPlatforms": [
-      "PS5",
-      "Xbox Series X|S",
-      "PC"
-    ],
+    "supportedPlatforms": ["PS5", "Xbox Series X|S", "PC"],
     "price": 59.99,
     "originalPrice": 59.99,
     "discountPercentage": 0,
@@ -2295,21 +1701,12 @@
     "releaseDate": "2026-01-29",
     "releaseStatus": "Released",
     "category": "Action RPG",
-    "secondaryCategories": [
-      "Soulslike"
-    ],
+    "secondaryCategories": ["Soulslike"],
     "developer": "Bandai Namco Studios / Shift",
     "publisher": "Bandai Namco Entertainment",
-    "modes": [
-      "Single-player",
-      "Online Co-op"
-    ],
+    "modes": ["Single-player", "Online Co-op"],
     "ageRating": "ESRB M (Mature 17+)",
-    "tags": [
-      "Soulslike",
-      "Anime",
-      "Action RPG"
-    ],
+    "tags": ["Soulslike", "Anime", "Action RPG"],
     "isNew": true,
     "isTrending": false,
     "isBestSeller": false,

@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { games, money } from "@/data/catalog";
 import { prefersReducedMotion } from "@/lib/utils";
 import { GameImage, GameSection } from "./game-card";
-import { useStore } from "./store-context";
+import { useStore } from "./use-store";
 const heroIds = ["3764200", "4115450", "vyra-gta-vi"];
 // Bright hero artwork reads best with dark text; dark artwork keeps the default light text.
 const darkTextHeroIds = new Set(["3764200"]);

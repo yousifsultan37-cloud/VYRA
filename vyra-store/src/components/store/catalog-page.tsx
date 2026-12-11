@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { games, money, type Game } from "@/data/catalog";
 import { useExitAnimation } from "@/lib/use-exit-animation";
 import { GameCard } from "./game-card";
-import { useStore } from "./store-context";
+import { useStore } from "./use-store";
 export function CatalogPage({
   kind,
   initialPlatform = "",

@@ -1,30 +1,7 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { addCartItem, getGameById, type CartItem, type Game } from "@/data/catalog";
-interface Store {
-  cart: CartItem[];
-  wishlist: string[];
-  theme: string;
-  cartOpen: boolean;
-  quick: Game | null;
-  add: (game: Game) => void;
-  remove: (id: string) => void;
-  quantity: (id: string, quantity: number) => void;
-  wish: (game: Game) => void;
-  toggleTheme: () => void;
-  setCartOpen: (open: boolean) => void;
-  setQuick: (game: Game | null) => void;
-}
-const Context = createContext<Store | null>(null);
+import { StoreContext, type Store } from "./use-store";
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [wishlist, setWishlist] = useState<string[]>([]);
@@ -54,7 +31,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         );
       if (Array.isArray(savedWish))
         setWishlist(
-          savedWish.filter((id): id is string => typeof id === "string" && Boolean(getGameById(id))),
+          savedWish.filter(
+            (id): id is string => typeof id === "string" && Boolean(getGameById(id)),
+          ),
         );
       setTheme(
         localStorage.getItem("vyra-theme") ??
@@ -92,9 +71,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
   const wish = useCallback((game: Game) => {
     const removing = wishlistRef.current.includes(game.id);
-    setWishlist((w) =>
-      w.includes(game.id) ? w.filter((id) => id !== game.id) : [...w, game.id],
-    );
+    setWishlist((w) => (w.includes(game.id) ? w.filter((id) => id !== game.id) : [...w, game.id]));
     toast(removing ? "Removed from wishlist" : "Added to wishlist");
   }, []);
   const toggleTheme = useCallback(() => setTheme((t) => (t === "dark" ? "light" : "dark")), []);
@@ -115,10 +92,5 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }),
     [cart, wishlist, theme, cartOpen, quick, add, remove, quantity, wish, toggleTheme],
   );
-  return <Context.Provider value={value}>{children}</Context.Provider>;
-}
-export function useStore() {
-  const store = useContext(Context);
-  if (!store) throw new Error("Store provider is required");
-  return store;
+  return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

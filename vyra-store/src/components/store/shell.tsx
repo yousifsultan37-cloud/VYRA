@@ -33,7 +33,7 @@ import { Button } from "@/components/ui/button";
 import { getGameById, money, searchGames, subtotal } from "@/data/catalog";
 import { prefersReducedMotion } from "@/lib/utils";
 import { GameImage, ProductActions } from "./game-card";
-import { useStore } from "./store-context";
+import { useStore } from "./use-store";
 const platforms = [
   { to: "/playstation" as const, label: "PlayStation", icon: faPlaystation },
   { to: "/xbox" as const, label: "Xbox", icon: faXbox },

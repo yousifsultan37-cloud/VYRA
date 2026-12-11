@@ -885,16 +885,10 @@ textarea {
 :root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled) {
   color: #281620;
 }
-:root:has(.hero[data-contrast="dark"])
-  .site-header:not(.scrolled)
-  .desktop-nav
-  a.active {
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled) .desktop-nav a.active {
   color: #281620;
 }
-:root:has(.hero[data-contrast="dark"])
-  .site-header:not(.scrolled)
-  .desktop-nav
-  a.nav-platform {
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled) .desktop-nav a.nav-platform {
   color: rgba(40, 22, 32, 0.72);
 }
 :root:has(.hero[data-contrast="dark"])
@@ -915,19 +909,14 @@ textarea {
   color: rgba(40, 22, 32, 0.72);
 }
 :root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled) .search-toggle:hover,
-:root:has(.hero[data-contrast="dark"])
-  .site-header:not(.scrolled)
-  .search-toggle:focus-visible {
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled) .search-toggle:focus-visible {
   color: #281620;
 }
 :root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled) .search-expand {
   border-color: rgba(40, 22, 32, 0.32);
   background: rgba(255, 255, 255, 0.24);
 }
-:root:has(.hero[data-contrast="dark"])
-  .site-header:not(.scrolled)
-  .search-expand
-  input {
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled) .search-expand input {
   color: #281620;
 }
 :root:has(.hero[data-contrast="dark"])
@@ -936,16 +925,10 @@ textarea {
   input::placeholder {
   color: rgba(40, 22, 32, 0.55);
 }
-:root:has(.hero[data-contrast="dark"])
-  .site-header:not(.scrolled)
-  .nav-actions
-  .icon-control {
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled) .nav-actions .icon-control {
   color: rgba(40, 22, 32, 0.72);
 }
-:root:has(.hero[data-contrast="dark"])
-  .site-header:not(.scrolled)
-  .nav-actions
-  .icon-control:hover,
+:root:has(.hero[data-contrast="dark"]) .site-header:not(.scrolled) .nav-actions .icon-control:hover,
 :root:has(.hero[data-contrast="dark"])
   .site-header:not(.scrolled)
   .nav-actions

@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { getGameById, money, subtotal } from "@/data/catalog";
 import { useExitAnimation } from "@/lib/use-exit-animation";
 import { GameImage } from "./game-card";
-import { useStore } from "./store-context";
+import { useStore } from "./use-store";
 
 export function CartPage() {
   const store = useStore();

@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Store architecture
+
 - Keep routes on TanStack Router, with shared store chrome in the root and reusable page bodies under components/store; this preserves the supported runtime and avoids duplicated navigation.
 - Keep the demo game catalog centralized and reference verified hosted asset pointers; this keeps search, product views, and shopping consistent.
 - Hydrate demo cart, wishlist, and theme from browser storage after mount; this prevents server-rendered markup mismatches without claiming backend persistence.

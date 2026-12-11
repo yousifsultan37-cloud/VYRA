@@ -1,17 +1,17 @@
 # Graph Report - VYRA  (2026-12-10)
 
 ## Corpus Check
-- 87 files · ~53,893 words
+- 88 files · ~53,395 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 7 file(s) not represented in the graph (top: (none) 4, .lock 1, .toml 1)
+- Unclassified: 8 file(s) not represented in the graph (top: (none) 5, .lock 1, .toml 1)
 
 ## Summary
-- 683 nodes · 991 edges · 57 communities (52 shown, 5 thin omitted)
+- 684 nodes · 998 edges · 58 communities (53 shown, 5 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 17 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `879032a3`
+- Built from commit: `d8afe727`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -73,6 +73,7 @@
 - KV Cache Compaction Reference
 - Pipeline Architecture Reference
 - Tool Contract Reference
+- art.ts
 
 ## God Nodes (most connected - your core abstractions)
 1. `pageHead()` - 23 edges
@@ -81,35 +82,35 @@
 4. `Button` - 20 edges
 5. `CatalogPage()` - 18 edges
 6. `useStore()` - 14 edges
-7. `money()` - 13 edges
-8. `react` - 13 edges
+7. `react` - 14 edges
+8. `money()` - 13 edges
 9. `CartPage()` - 11 edges
 10. `GameImage()` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Page()` --calls--> `CartPage()`  [EXTRACTED]
   vyra-store/src/routes/cart.tsx → vyra-store/src/components/store/cart-page.tsx
-- `RootComponent()` --calls--> `StoreShell()`  [EXTRACTED]
-  vyra-store/src/routes/__root.tsx → vyra-store/src/components/store/shell.tsx
-- `handleMouseEnter()` --calls--> `prefersReducedMotion()`  [EXTRACTED]
-  vyra-store/src/components/store/game-card.tsx → vyra-store/src/lib/utils.ts
-- `SearchBox()` --calls--> `searchGames()`  [EXTRACTED]
-  vyra-store/src/components/store/shell.tsx → vyra-store/src/data/catalog.ts
-- `CatalogPage()` --calls--> `useStore()`  [EXTRACTED]
-  vyra-store/src/components/store/catalog-page.tsx → vyra-store/src/components/store/store-context.tsx
+- `Page()` --calls--> `CatalogPage()`  [EXTRACTED]
+  vyra-store/src/routes/offers.tsx → vyra-store/src/components/store/catalog-page.tsx
+- `Page()` --calls--> `CatalogPage()`  [EXTRACTED]
+  vyra-store/src/routes/pc.tsx → vyra-store/src/components/store/catalog-page.tsx
+- `Page()` --calls--> `CatalogPage()`  [EXTRACTED]
+  vyra-store/src/routes/playstation.tsx → vyra-store/src/components/store/catalog-page.tsx
+- `Page()` --calls--> `CatalogPage()`  [EXTRACTED]
+  vyra-store/src/routes/wishlist.tsx → vyra-store/src/components/store/catalog-page.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (57 total, 5 thin omitted)
+## Communities (58 total, 5 thin omitted)
 
 ### Community 0 - "catalog.ts"
-Cohesion: 0.09
-Nodes (48): @fortawesome/free-regular-svg-icons, @fortawesome/free-solid-svg-icons, @fortawesome/react-fontawesome, react, sonner, CartPage(), GameAbout(), GameCard (+40 more)
+Cohesion: 0.08
+Nodes (55): @fortawesome/free-solid-svg-icons, @fortawesome/react-fontawesome, react, @tanstack/react-router, CartPage(), CatalogPage(), GameAbout(), GameCard (+47 more)
 
 ### Community 1 - "routeTree.gen.ts"
-Cohesion: 0.06
-Nodes (53): @tanstack/react-router, CatalogPage(), FormPage(), addCartItem(), games, gamesById, pageHead(), searchGames() (+45 more)
+Cohesion: 0.07
+Nodes (40): FormPage(), pageHead(), getRouter(), Route, Page(), Route, Route, Route (+32 more)
 
 ### Community 2 - "Core Rules"
 Cohesion: 0.07
@@ -117,7 +118,7 @@ Nodes (28): Algorithm Explanation, Anti-Pattern 1: Telegraphic Ambiguity, Anti-P
 
 ### Community 3 - "dependencies"
 Cohesion: 0.07
-Nodes (29): class-variance-authority, clsx, @fortawesome/fontawesome-svg-core, @fortawesome/free-brands-svg-icons, @radix-ui/react-slot, tailwind-merge, tailwindcss, @tailwindcss/vite (+21 more)
+Nodes (29): class-variance-authority, @fortawesome/fontawesome-svg-core, @fortawesome/free-brands-svg-icons, @fortawesome/free-regular-svg-icons, @radix-ui/react-dialog, react-dom, tailwind-merge, tailwindcss (+21 more)
 
 ### Community 4 - "server.ts"
 Cohesion: 0.13
@@ -129,19 +130,19 @@ Nodes (23): compilerOptions, allowImportingTsExtensions, exactOptionalPropertyTy
 
 ### Community 6 - "devDependencies"
 Cohesion: 0.10
-Nodes (21): eslint, eslint-config-prettier, jsdom, nitro, @testing-library/react, @types/node, @types/react, @types/react-dom (+13 more)
+Nodes (21): eslint, eslint-config-prettier, nitro, prettier, sharp, @types/node, @types/react, @types/react-dom (+13 more)
 
 ### Community 7 - "components.json"
 Cohesion: 0.11
 Nodes (18): aliases, components, hooks, lib, ui, utils, iconLibrary, registries (+10 more)
 
 ### Community 8 - "__root.tsx"
-Cohesion: 0.17
-Nodes (8): StoreProvider(), describeThrown(), LovableErrorOptions, LovableEvents, reportLovableError(), Window, ErrorComponent(), RootComponent()
+Cohesion: 0.15
+Nodes (10): sonner, sonner@^2.0.7, StoreProvider(), describeThrown(), LovableErrorOptions, LovableEvents, reportLovableError(), Window (+2 more)
 
 ### Community 9 - "package.json"
 Cohesion: 0.13
-Nodes (14): prettier, @radix-ui/react-dialog, react-dom, sharp, vite, @radix-ui/react-dialog@^1.1.15, react-dom@^19.2.0, prettier@^3.7.3 (+6 more)
+Nodes (14): clsx, jsdom, @radix-ui/react-slot, @testing-library/react, vite, clsx@^2.1.1, @radix-ui/react-slot@^1.2.4, jsdom@^20.0.3 (+6 more)
 
 ### Community 10 - "eslint.config.js"
 Cohesion: 0.15
@@ -311,22 +312,26 @@ Nodes (4): Cost Estimation Formula, Pipeline Architecture Reference, Pipeline Se
 Cohesion: 0.40
 Nodes (4): Error Response Template, Naming Convention Guide, Tool Contract Reference, Tool Description Checklist
 
+### Community 57 - "art.ts"
+Cohesion: 0.40
+Nodes (4): ArtEntry, artFor(), ArtSource, buildSrcSet()
+
 ## Knowledge Gaps
 - **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `@tanstack/react-router` connect `routeTree.gen.ts` to `catalog.ts`, `package.json`, `dependencies`, `__root.tsx`?**
+- **Why does `@tanstack/react-router` connect `catalog.ts` to `__root.tsx`, `package.json`, `dependencies`, `routeTree.gen.ts`?**
   _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Should `catalog.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.08738277919863598 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07591553060678963 - nodes in this community are weakly interconnected._
 - **Why does `devDependencies` connect `devDependencies` to `package.json`, `eslint.config.js`, `vitest`, `@lovable.dev/vite-tanstack-config`, `@testing-library/jest-dom`?**
   _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Should `routeTree.gen.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.056338028169014086 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06567992599444958 - nodes in this community are weakly interconnected._
 - **Why does `@tanstack/react-start` connect `server.ts` to `package.json`?**
-  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Should `Core Rules` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
 - **Should `dependencies` be split into smaller, more focused modules?**

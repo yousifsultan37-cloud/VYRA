@@ -20,7 +20,7 @@ import { Button } from "@/components/ui/button";
 import { artFor } from "@/data/art";
 import { formatReleaseDate, money, type Game } from "@/data/catalog";
 import { prefersReducedMotion } from "@/lib/utils";
-import { useStore } from "./store-context";
+import { useStore } from "./use-store";
 const CARD_SIZES = "(max-width: 760px) 46vw, (max-width: 1150px) 23vw, 300px";
 export function GameImage({
   game,

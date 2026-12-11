@@ -24,15 +24,15 @@
     "semantic_hash": ""
   },
   "vyra-store/src/components/store/cart-page.tsx": {
-    "mtime": 1796689905.153961,
-    "seen": 1796936049.2210736,
-    "ast_hash": "3ed8e82f9698ce30b2d5bbacc751195b",
+    "mtime": 1796950071.7936754,
+    "seen": 1796950264.611661,
+    "ast_hash": "7ab75be343d997d6fa6c8c4e52208bb0",
     "semantic_hash": ""
   },
   "vyra-store/src/components/store/catalog-page.tsx": {
-    "mtime": 1796689905.0017178,
-    "seen": 1796936049.2210758,
-    "ast_hash": "98c49f9629055bd8903403b280db4a05",
+    "mtime": 1796950071.8626864,
+    "seen": 1796950264.611664,
+    "ast_hash": "a02e099ea3f31dd4f54c21d6220abfdd",
     "semantic_hash": ""
   },
   "vyra-store/src/components/store/form-page.tsx": {
@@ -42,39 +42,39 @@
     "semantic_hash": ""
   },
   "vyra-store/src/components/store/game-card.tsx": {
-    "mtime": 1796689801.8606024,
-    "seen": 1796936049.2210805,
-    "ast_hash": "cc306c8cef1afcb4ecdfb6564d4fcbeb",
+    "mtime": 1796950071.8647006,
+    "seen": 1796950264.6116698,
+    "ast_hash": "9a4ba2cd008e53a1ac59ff78e69ff6e4",
     "semantic_hash": ""
   },
   "vyra-store/src/components/store/home.tsx": {
-    "mtime": 1796689905.2601166,
-    "seen": 1796936049.221083,
-    "ast_hash": "91df6c4b35a0d40cbef386d25d3fd526",
+    "mtime": 1796950071.8667083,
+    "seen": 1796950264.6116724,
+    "ast_hash": "87a3453612cfb68cc2e6d16af3687395",
     "semantic_hash": ""
   },
   "vyra-store/src/components/store/shell.tsx": {
-    "mtime": 1796689815.1136665,
-    "seen": 1796936049.2210848,
-    "ast_hash": "9897357fc00d0c592b5007913eb57253",
+    "mtime": 1796950071.8716152,
+    "seen": 1796950264.6116745,
+    "ast_hash": "59d2c9e6ed6847eb0acdeb6dd5ac4acd",
     "semantic_hash": ""
   },
   "vyra-store/src/components/store/store-context.tsx": {
-    "mtime": 1796689785.9076345,
-    "seen": 1796936049.2210872,
-    "ast_hash": "ca7991efa0361b76987b881b2be83700",
+    "mtime": 1796950114.3491192,
+    "seen": 1796950264.611677,
+    "ast_hash": "8e4c5ed70716607cc920bd26e4403b6f",
     "semantic_hash": ""
   },
   "vyra-store/src/components/ui/button.tsx": {
-    "mtime": 1796175382.2685933,
-    "seen": 1796936049.2210896,
-    "ast_hash": "fd3f6739f6ad0760fc9b0b1976f6df4d",
+    "mtime": 1796950069.5574136,
+    "seen": 1796950264.611683,
+    "ast_hash": "f5d08f6e941f3efc77672da629cfdf45",
     "semantic_hash": ""
   },
   "vyra-store/src/data/art-manifest.json": {
-    "mtime": 1796188893.7884681,
-    "seen": 1796936049.2210917,
-    "ast_hash": "a44292510e84a884c7d71337fb240fb8",
+    "mtime": 1796950114.4240417,
+    "seen": 1796950264.6116855,
+    "ast_hash": "ed0b8dd583677c3854c422d37387cb40",
     "semantic_hash": ""
   },
   "vyra-store/src/data/art.ts": {
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "vyra-store/src/data/games.json": {
-    "mtime": 1796680245.3524778,
-    "seen": 1796936049.2210982,
-    "ast_hash": "729f3c6b1f842c47dad8eda147fee57d",
+    "mtime": 1796950114.4936872,
+    "seen": 1796950264.6116936,
+    "ast_hash": "e171fbb9a6ecb466822910ef31d8a441",
     "semantic_hash": ""
   },
   "vyra-store/src/lib/error-capture.ts": {
@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "vyra-store/src/lib/utils.ts": {
-    "mtime": 1796689774.9626105,
-    "seen": 1796936049.221109,
-    "ast_hash": "3ea4e2f974feb75da22ec4e734955810",
+    "mtime": 1796950114.5057428,
+    "seen": 1796950264.611707,
+    "ast_hash": "f2600a64e3717e4f802882689b6dd6f7",
     "semantic_hash": ""
   },
   "vyra-store/src/routeTree.gen.ts": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "vyra-store/src/routes/game.$slug.tsx": {
-    "mtime": 1796689815.2191727,
-    "seen": 1796936049.2211225,
-    "ast_hash": "fce6ade685d8eb66e9b2ada4e707b50c",
+    "mtime": 1796949891.5682478,
+    "seen": 1796950264.6117232,
+    "ast_hash": "b583223fcf08600cd5e1e97ee44353cf",
     "semantic_hash": ""
   },
   "vyra-store/src/routes/index.tsx": {
@@ -222,9 +222,9 @@
     "semantic_hash": ""
   },
   "vyra-store/src/styles.css": {
-    "mtime": 1796948917.7500753,
-    "seen": 1796949164.46266,
-    "ast_hash": "fc94998021230e920cfd88453abbe78b",
+    "mtime": 1796950115.048113,
+    "seen": 1796950264.6117518,
+    "ast_hash": "6073fe31892762b28b073ed905e793fd",
     "semantic_hash": ""
   },
   "vyra-store/src/test/app-routing.test.tsx": {
@@ -234,9 +234,9 @@
     "semantic_hash": ""
   },
   "vyra-store/src/test/catalog.test.ts": {
-    "mtime": 1796690017.156692,
-    "seen": 1796936049.2211504,
-    "ast_hash": "8293ba40affb8a32e59942f005d4c325",
+    "mtime": 1796950115.0728874,
+    "seen": 1796950264.611757,
+    "ast_hash": "d2454ffd172d640a6ba1bb95662ee096",
     "semantic_hash": ""
   },
   "vyra-store/src/test/setup.ts": {
@@ -270,51 +270,51 @@
     "semantic_hash": ""
   },
   ".agents/skills/caveman/references/SPEC.md": {
-    "mtime": 1796935431.7382457,
-    "seen": 1796936049.2211642,
-    "ast_hash": "182d4a08141456bf487a3ccc99d4b149",
+    "mtime": 1796949891.465089,
+    "seen": 1796950264.6117823,
+    "ast_hash": "a6808f43c9149d1011c807bbc39c9514",
     "semantic_hash": ""
   },
   ".agents/skills/caveman/references/compression.txt": {
-    "mtime": 1796935431.7926314,
-    "seen": 1796936049.2211664,
-    "ast_hash": "3702655585114d5ddef27f5ce49c424f",
+    "mtime": 1796949891.465089,
+    "seen": 1796950264.6117845,
+    "ast_hash": "fdc9a9dc4da958f004d40659082165ee",
     "semantic_hash": ""
   },
   ".agents/skills/ponytail-audit/SKILL.md": {
-    "mtime": 1796934881.0359378,
-    "seen": 1796936049.2211683,
-    "ast_hash": "3c74cf12a43402931cf527ba67ea352f",
+    "mtime": 1796949891.4928744,
+    "seen": 1796950264.611838,
+    "ast_hash": "4a8ec0358488fe552500e549503771b4",
     "semantic_hash": ""
   },
   ".agents/skills/ponytail-debt/SKILL.md": {
-    "mtime": 1796934881.0359378,
-    "seen": 1796936049.2211707,
-    "ast_hash": "264761c906ba1bda3d66c6f8580c5afd",
+    "mtime": 1796949891.4928744,
+    "seen": 1796950264.611841,
+    "ast_hash": "f5ddc8835fd59d3df8eedef0e1228348",
     "semantic_hash": ""
   },
   ".agents/skills/ponytail-gain/SKILL.md": {
-    "mtime": 1796934881.0379472,
-    "seen": 1796936049.221173,
-    "ast_hash": "9898c646647eb82bd0470c4031dc4044",
+    "mtime": 1796949891.494624,
+    "seen": 1796950264.6118433,
+    "ast_hash": "9f71b76a7b488bc15d89f76afc54e2ac",
     "semantic_hash": ""
   },
   ".agents/skills/ponytail-help/SKILL.md": {
-    "mtime": 1796934881.0399537,
-    "seen": 1796936049.221175,
-    "ast_hash": "1a41061b18edaf621502403232766cbc",
+    "mtime": 1796949891.494624,
+    "seen": 1796950264.611846,
+    "ast_hash": "d3d4e52b80e65a6972d1c20378356d63",
     "semantic_hash": ""
   },
   ".agents/skills/ponytail-review/SKILL.md": {
-    "mtime": 1796934881.0399537,
-    "seen": 1796936049.2211773,
-    "ast_hash": "599ba68a9bd0134e902b4158a4efd271",
+    "mtime": 1796949891.494624,
+    "seen": 1796950264.6118479,
+    "ast_hash": "9a06da6e1f26722dd3c34b50489a1c1e",
     "semantic_hash": ""
   },
   ".agents/skills/ponytail/SKILL.md": {
-    "mtime": 1796934881.041962,
-    "seen": 1796936049.2211795,
-    "ast_hash": "1dfb5c89a3089b4ee76f314258b7a2b3",
+    "mtime": 1796949891.496633,
+    "seen": 1796950264.6118503,
+    "ast_hash": "546be8ebd490e5b8d3b291c33442641a",
     "semantic_hash": ""
   },
   "AGENTS.md": {
@@ -324,9 +324,9 @@
     "semantic_hash": ""
   },
   "vyra-store/AGENTS.md": {
-    "mtime": 1796072016.0,
-    "seen": 1796936049.2211835,
-    "ast_hash": "854d1cc80d53c05a08a9eee305af4650",
+    "mtime": 1796950114.2085204,
+    "seen": 1796950264.6118646,
+    "ast_hash": "500211b4551a39c9756f931bf08182d6",
     "semantic_hash": ""
   },
   "vyra-store/README.md": {
@@ -342,15 +342,15 @@
     "semantic_hash": ""
   },
   "vyra-store/roadmap.md": {
-    "mtime": 1796072016.0,
-    "seen": 1796936049.2211902,
-    "ast_hash": "0756327bded3a99f7e76daa21bc36ce9",
+    "mtime": 1796950114.2183106,
+    "seen": 1796950264.6118724,
+    "ast_hash": "019c7df6089b7be5218167407c5dc56f",
     "semantic_hash": ""
   },
   "vyra-store/src/routes/README.md": {
-    "mtime": 1796072016.0,
-    "seen": 1796936049.2211921,
-    "ast_hash": "b3a2f259b66fd1a11f54b6d5ac83bf57",
+    "mtime": 1796950114.5291097,
+    "seen": 1796950264.6118748,
+    "ast_hash": "0044790c298aeb33868a7525d79f1585",
     "semantic_hash": ""
   },
   "vyra-store/public/favicon.svg": {
@@ -360,183 +360,189 @@
     "semantic_hash": ""
   },
   ".agents/skills/advanced-evaluation/SKILL.md": {
-    "mtime": 1796936204.679487,
-    "seen": 1796946802.7953472,
-    "ast_hash": "85a6089b0fdb4234ee39f9f79667d608",
+    "mtime": 1796949891.4616175,
+    "seen": 1796950264.6117702,
+    "ast_hash": "873aa4c8ccdd543d2a812edf00958055",
     "semantic_hash": ""
   },
   ".agents/skills/advanced-evaluation/references/llm-as-judge.md": {
-    "mtime": 1796936204.679487,
-    "seen": 1796946802.7953496,
-    "ast_hash": "85cbfbbfba10396eb99ffe9e382f3445",
+    "mtime": 1796949891.4616175,
+    "seen": 1796950264.6117723,
+    "ast_hash": "d4a33e4185f04abb019fd84863a3dab3",
     "semantic_hash": ""
   },
   ".agents/skills/bdi-mental-states/SKILL.md": {
-    "mtime": 1796936204.679487,
-    "seen": 1796946802.795352,
-    "ast_hash": "d89f1277d7442c0a1f3df5dcd74d6765",
+    "mtime": 1796949891.4616175,
+    "seen": 1796950264.6117747,
+    "ast_hash": "c120a0fcbf0569897e9dc5ea6ba159a0",
     "semantic_hash": ""
   },
   ".agents/skills/bdi-mental-states/references/bdi-ontology.md": {
-    "mtime": 1796936204.6814947,
-    "seen": 1796946802.7953544,
-    "ast_hash": "22ba48087fec5b9aebae978701a2c53e",
+    "mtime": 1796949891.4637885,
+    "seen": 1796950264.6117773,
+    "ast_hash": "235f011c7b5e7c8d611c39291f5e396f",
     "semantic_hash": ""
   },
   ".agents/skills/context-compression/SKILL.md": {
-    "mtime": 1796936204.6814947,
-    "seen": 1796946802.7953649,
-    "ast_hash": "8d9d8c29fcbe7c6e7b84a50c32a37a4d",
+    "mtime": 1796949891.465089,
+    "seen": 1796950264.6117868,
+    "ast_hash": "6e6c51e2ae4689946ebf7c2ae1130c3a",
     "semantic_hash": ""
   },
   ".agents/skills/context-compression/references/compression-strategies.md": {
-    "mtime": 1796936204.6835015,
-    "seen": 1796946802.7953675,
-    "ast_hash": "02f29c170cd0bca9e9f8e0d3d132dad6",
+    "mtime": 1796949891.4667368,
+    "seen": 1796950264.6117892,
+    "ast_hash": "ca84a146254e10b5ab65f8d22a38805b",
     "semantic_hash": ""
   },
   ".agents/skills/context-degradation/SKILL.md": {
-    "mtime": 1796936204.6835015,
-    "seen": 1796946802.7953694,
-    "ast_hash": "e41e7e377ab956b55c91b8ee5dac2e5a",
+    "mtime": 1796949891.4667368,
+    "seen": 1796950264.6117916,
+    "ast_hash": "0f9ea0747588457648adeb36027d5ab2",
     "semantic_hash": ""
   },
   ".agents/skills/context-degradation/references/degradation-patterns.md": {
-    "mtime": 1796936204.6852477,
-    "seen": 1796946802.7953718,
-    "ast_hash": "22605b7b2f1691589992677ab9600c72",
+    "mtime": 1796949891.4667368,
+    "seen": 1796950264.6117938,
+    "ast_hash": "18b1e671f885c939f67bffcfdcb1b235",
     "semantic_hash": ""
   },
   ".agents/skills/context-fundamentals/SKILL.md": {
-    "mtime": 1796936204.687332,
-    "seen": 1796946802.7953742,
-    "ast_hash": "c7fdc0a15042de8652240b3f8c15264b",
+    "mtime": 1796949891.4687443,
+    "seen": 1796950264.611796,
+    "ast_hash": "e194603c1c6c5b65cb6d34442df1fb9e",
     "semantic_hash": ""
   },
   ".agents/skills/context-fundamentals/references/attention-mechanics.md": {
-    "mtime": 1796936204.687332,
-    "seen": 1796946802.795376,
-    "ast_hash": "60397463bc7641dc3be0ebb4908f27a9",
+    "mtime": 1796949891.4687443,
+    "seen": 1796950264.6117983,
+    "ast_hash": "273c219ef17b9f4f29f9c8b8e8c485b4",
     "semantic_hash": ""
   },
   ".agents/skills/context-optimization/SKILL.md": {
-    "mtime": 1796936204.689466,
-    "seen": 1796946802.7953784,
-    "ast_hash": "ad9f64d2ea7444cf034457cb262c14af",
+    "mtime": 1796949891.4687443,
+    "seen": 1796950264.6118007,
+    "ast_hash": "e4d223d0398af56ed6a2c3ff163af535",
     "semantic_hash": ""
   },
   ".agents/skills/context-optimization/references/optimization-techniques.md": {
-    "mtime": 1796936204.689466,
-    "seen": 1796946802.7953806,
-    "ast_hash": "cdb59a2fce3cd7579da3acf3debaa4dd",
+    "mtime": 1796949891.4687443,
+    "seen": 1796950264.6118028,
+    "ast_hash": "d31f723d87adbb327f641859b06778b7",
     "semantic_hash": ""
   },
   ".agents/skills/evaluation/SKILL.md": {
-    "mtime": 1796936204.689466,
-    "seen": 1796946802.7953827,
-    "ast_hash": "5f0bbf708c9bcfd5425fd236e2c6973e",
+    "mtime": 1796949891.4707544,
+    "seen": 1796950264.6118052,
+    "ast_hash": "ea3d8181cebfae9309759c36408c10c6",
     "semantic_hash": ""
   },
   ".agents/skills/evaluation/references/evaluation-frameworks.md": {
-    "mtime": 1796936204.6954837,
-    "seen": 1796946802.7953851,
-    "ast_hash": "656a7d150d2a57800716cd562bced71d",
+    "mtime": 1796949891.4707544,
+    "seen": 1796950264.6118076,
+    "ast_hash": "ff2cfd7c9f608cda806b0734e32169ca",
     "semantic_hash": ""
   },
   ".agents/skills/filesystem-context/SKILL.md": {
-    "mtime": 1796936204.6954837,
-    "seen": 1796946802.7953875,
-    "ast_hash": "8172d95a4ec6f262b71d59ad0b1b2df0",
+    "mtime": 1796949891.472761,
+    "seen": 1796950264.61181,
+    "ast_hash": "89e605ccc7772adc56691614e58d624b",
     "semantic_hash": ""
   },
   ".agents/skills/filesystem-context/references/filesystem-patterns.md": {
-    "mtime": 1796936204.697489,
-    "seen": 1796946802.7953897,
-    "ast_hash": "aae57e570e39d7afe02487359af97d57",
+    "mtime": 1796949891.472761,
+    "seen": 1796950264.6118124,
+    "ast_hash": "29b58228d01859e00542f4dc83e2f987",
     "semantic_hash": ""
   },
   ".agents/skills/harness-engineering/SKILL.md": {
-    "mtime": 1796936204.697489,
-    "seen": 1796946802.7953918,
-    "ast_hash": "12aad96eee0f51289108a8c32cc19d9d",
+    "mtime": 1796949891.486851,
+    "seen": 1796950264.611815,
+    "ast_hash": "5d215bdd32a7f71c9c7f50b273113159",
     "semantic_hash": ""
   },
   ".agents/skills/harness-engineering/references/harness-patterns.md": {
-    "mtime": 1796936204.6994958,
-    "seen": 1796946802.795394,
-    "ast_hash": "dec8fe03d119111934b5911da14a361a",
+    "mtime": 1796949891.486851,
+    "seen": 1796950264.6118171,
+    "ast_hash": "07a15f11643d22e54042666f0d636f9a",
     "semantic_hash": ""
   },
   ".agents/skills/hosted-agents/SKILL.md": {
-    "mtime": 1796936204.6994958,
-    "seen": 1796946802.795396,
-    "ast_hash": "bfa6aaf458867e466e3c8a6a204b8766",
+    "mtime": 1796949891.4888601,
+    "seen": 1796950264.6118195,
+    "ast_hash": "884d28f7244c9d3b8d48d09c927e0b68",
     "semantic_hash": ""
   },
   ".agents/skills/hosted-agents/references/sandbox-architecture.md": {
-    "mtime": 1796936204.701504,
-    "seen": 1796946802.7953982,
-    "ast_hash": "2cbb7ab16a0190fb808663da72d4b7e1",
+    "mtime": 1796949891.4888601,
+    "seen": 1796950264.611822,
+    "ast_hash": "59289f42200dae0cc1af4242df6b0588",
     "semantic_hash": ""
   },
   ".agents/skills/latent-briefing/SKILL.md": {
-    "mtime": 1796936204.701504,
-    "seen": 1796946802.7954001,
-    "ast_hash": "bd3f1e82f4480e664435728c79538ae9",
+    "mtime": 1796949891.4888601,
+    "seen": 1796950264.611824,
+    "ast_hash": "ef3b84b3869a5fa96b924853409b9393",
     "semantic_hash": ""
   },
   ".agents/skills/latent-briefing/references/kv-cache-compaction.md": {
-    "mtime": 1796936204.704651,
-    "seen": 1796946802.7954025,
-    "ast_hash": "d6c3c1a206ebc2256b5e4ea3d4046670",
+    "mtime": 1796949891.490868,
+    "seen": 1796950264.6118267,
+    "ast_hash": "f99e3830838418a834cf086edd58d9ff",
     "semantic_hash": ""
   },
   ".agents/skills/memory-systems/SKILL.md": {
-    "mtime": 1796936204.704651,
-    "seen": 1796946802.795405,
-    "ast_hash": "45a245ed019a667f2408aa1c17894d63",
+    "mtime": 1796949891.490868,
+    "seen": 1796950264.611829,
+    "ast_hash": "975034c8fbc23226c697f157c0b14fd2",
     "semantic_hash": ""
   },
   ".agents/skills/memory-systems/references/memory-architectures.md": {
-    "mtime": 1796936204.7066588,
-    "seen": 1796946802.795407,
-    "ast_hash": "f5a97dacafff909e3ceb1965a555d12c",
+    "mtime": 1796949891.490868,
+    "seen": 1796950264.6118312,
+    "ast_hash": "64cfa6f1c797b4e2e6722e6335e53529",
     "semantic_hash": ""
   },
   ".agents/skills/multi-agent-patterns/SKILL.md": {
-    "mtime": 1796936204.7066588,
-    "seen": 1796946802.7954094,
-    "ast_hash": "824a8fbda4b5fbdd54497431ce6e6802",
+    "mtime": 1796949891.490868,
+    "seen": 1796950264.6118336,
+    "ast_hash": "1f4b9c4c1a53991d842442bf9befee21",
     "semantic_hash": ""
   },
   ".agents/skills/multi-agent-patterns/references/coordination-protocols.md": {
-    "mtime": 1796936204.7066588,
-    "seen": 1796946802.7954113,
-    "ast_hash": "79e09baf11697d532184f4cfe6b4b2da",
+    "mtime": 1796949891.4928744,
+    "seen": 1796950264.611836,
+    "ast_hash": "683cbd5aa7b2717fd453f4d0edc92984",
     "semantic_hash": ""
   },
   ".agents/skills/project-development/SKILL.md": {
-    "mtime": 1796936204.7086656,
-    "seen": 1796946802.7954319,
-    "ast_hash": "7507bf3285f5517a18e9685ced85c0f7",
+    "mtime": 1796949891.496633,
+    "seen": 1796950264.6118526,
+    "ast_hash": "ee8737b3e45131a48a608756f90ddc74",
     "semantic_hash": ""
   },
   ".agents/skills/project-development/references/pipeline-architecture.md": {
-    "mtime": 1796936204.7086656,
-    "seen": 1796946802.7954342,
-    "ast_hash": "80401dec02a99b99d0f365b274292304",
+    "mtime": 1796949891.4979937,
+    "seen": 1796950264.611855,
+    "ast_hash": "bc3b43c75275db200df8d1608191d80f",
     "semantic_hash": ""
   },
   ".agents/skills/tool-design/SKILL.md": {
-    "mtime": 1796936204.7106726,
-    "seen": 1796946802.7954366,
-    "ast_hash": "d73ede1b0721e18f5d21f751b633f33d",
+    "mtime": 1796949891.4979937,
+    "seen": 1796950264.6118572,
+    "ast_hash": "a890c9562f01de97da563bf381004b47",
     "semantic_hash": ""
   },
   ".agents/skills/tool-design/references/tool-contracts.md": {
-    "mtime": 1796936204.7106726,
-    "seen": 1796946802.7954385,
-    "ast_hash": "76cdc9354c35b5a1dceccb97a405deb9",
+    "mtime": 1796949891.4979937,
+    "seen": 1796950264.6118596,
+    "ast_hash": "e8638aac6e0df2629cd91cf635ecbe06",
+    "semantic_hash": ""
+  },
+  "vyra-store/src/components/store/use-store.ts": {
+    "mtime": 1796950030.955146,
+    "seen": 1796950264.61168,
+    "ast_hash": "528df4088e9d43f0ded11b778ed7ad18",
     "semantic_hash": ""
   },
   "vyra-store/package-lock.json": {

@@ -1,5 +1,12 @@
 import { describe, it, expect } from "vitest";
-import { addCartItem, formatReleaseDate, games, getGameById, searchGames, subtotal } from "@/data/catalog";
+import {
+  addCartItem,
+  formatReleaseDate,
+  games,
+  getGameById,
+  searchGames,
+  subtotal,
+} from "@/data/catalog";
 describe("Store rules", () => {
   it("has at least 30 recognizable released games", () => {
     expect(games.length).toBeGreaterThanOrEqual(30);
